@@ -82,9 +82,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid curre
  <h2>Scarica le patch</h2>
  <p class="muted">I tre file sono disponibili direttamente sulla Patcher Hub.</p>
  <div class="downloads">
-  <a class="download" href="../boundless-black-2/PATCH/INGLESE/boundless-black-2-v1.1.0.xdelta" download><strong>Patch inglese · v1.1.0</strong><small>File: <code>boundless-black-2-v1.1.0.xdelta</code><br>Formato XDelta</small><span>Scarica patch ↓</span></a>
-  <a class="download" href="PATCH/ITALIANO/BB2_1.1.0_ITA.bps" download="BB2_1.1.0_ITA_v15.bps"><strong>Traduzione italiana · v1.1.0</strong><small>File: <code>BB2_1.1.0_ITA_v15.bps</code><br>Formato BPS</small><span>Scarica patch ↓</span></a>
-  <a class="download" href="PATCH/DEFINITIVE/BB2_1.1.0_DEFINITIVE.bps" download="BB2_1.1.0_DEFINITIVE_v15.bps"><strong>DEFINITIVE · v1.1.0</strong><small>File: <code>BB2_1.1.0_DEFINITIVE_v15.bps</code><br>Formato BPS · facoltativa</small><span>Scarica patch ↓</span></a>
+  <a class="download" data-patch="eng" aria-disabled="true"><strong>Patch inglese · v1.1.0</strong><small>File: <code data-patch-filename="eng">Verifica in corso…</code><br>Formato <b data-patch-format>…</b></small><span>Scarica patch ↓</span></a>
+  <a class="download" data-patch="ita" aria-disabled="true"><strong>Traduzione italiana · v1.1.0</strong><small>File: <code data-patch-filename="ita">Verifica in corso…</code><br>Formato <b data-patch-format>…</b></small><span>Scarica patch ↓</span></a>
+  <a class="download" data-patch="def" aria-disabled="true"><strong>DEFINITIVE · v1.1.0</strong><small>File: <code data-patch-filename="def">Verifica in corso…</code><br>Formato <b data-patch-format>…</b> · facoltativa</small><span>Scarica patch ↓</span></a>
  </div>
  <div class="definitive-info-row"><button type="button" class="definitive-info-link" id="definitiveInfo" aria-haspopup="dialog" aria-controls="definitiveDialog"><span aria-hidden="true">ⓘ</span> Scopri le funzionalità della DEFINITIVE</button></div>
 </section>
@@ -93,9 +93,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid curre
  <div class="steps">
   <article class="step"><div class="num">1</div><div><h3>Apri Phosphor Emulator</h3><p>Avvia l'applicazione sul tuo iPhone o iPad.</p></div></article>
   <article class="step"><div class="num">2</div><div><h3>Seleziona la ROM originale</h3><p>Premi <strong>Add</strong>, scegli <strong>Patch a Game</strong> e seleziona la ROM originale pulita di Pokémon Nero 2.</p></div></article>
-  <article class="step"><div class="num">3</div><div><h3>Applica la patch inglese</h3><p>Tieni premuto sul gioco, seleziona <strong>Apply ROM Patch</strong>, scegli esattamente <code>boundless-black-2-v1.1.0.xdelta</code> e premi <strong>Apply</strong>.</p></div></article>
-  <article class="step"><div class="num">4</div><div><h3>Applica la traduzione italiana</h3><p>Sulla ROM appena ottenuta, ripeti <strong>Apply ROM Patch</strong>, seleziona esattamente <code>BB2_1.1.0_ITA_v15.bps</code> e premi <strong>Apply</strong>.</p></div></article>
-  <article class="step"><div class="num">5</div><div><h3>Applica DEFINITIVE (facoltativo)</h3><p>Se vuoi anche questa versione, ripeti <strong>Apply ROM Patch</strong> sulla ROM italiana, seleziona esattamente <code>BB2_1.1.0_DEFINITIVE_v15.bps</code> e premi <strong>Apply</strong>. Questo passaggio è opzionale. Phosphor deve supportare il formato BPS.</p></div></article>
+  <article class="step"><div class="num">3</div><div><h3>Applica la patch inglese</h3><p>Tieni premuto sul gioco, seleziona <strong>Apply ROM Patch</strong>, scegli esattamente <code data-patch-filename="eng">Verifica in corso…</code> e premi <strong>Apply</strong>.</p></div></article>
+  <article class="step"><div class="num">4</div><div><h3>Applica la traduzione italiana</h3><p>Sulla ROM appena ottenuta, ripeti <strong>Apply ROM Patch</strong>, seleziona esattamente <code data-patch-filename="ita">Verifica in corso…</code> e premi <strong>Apply</strong>.</p></div></article>
+  <article class="step"><div class="num">5</div><div><h3>Applica DEFINITIVE (facoltativo)</h3><p>Se vuoi anche questa versione, ripeti <strong>Apply ROM Patch</strong> sulla ROM italiana, seleziona esattamente <code data-patch-filename="def">Verifica in corso…</code> e premi <strong>Apply</strong>. Questo passaggio è opzionale. Verifica che Phosphor supporti il formato indicato nella scheda della patch.</p></div></article>
   <article class="step"><div class="num">6</div><div><h3>Salva la ROM modificata</h3><p>Apri il menu del gioco, scegli <strong>Condividi</strong> e poi <strong>Salva su File</strong>. Seleziona la cartella in cui vuoi conservare il gioco.</p></div></article>
   <article class="step"><div class="num">7</div><div><h3>Avvia il gioco</h3><p>Hai terminato! Puoi giocare su Phosphor Emulator oppure trasferire la ROM su un altro emulatore compatibile.</p></div></article>
  </div>
@@ -132,5 +132,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid curre
 
 <div id="pwaHelp" hidden role="status"><strong>Installa FariVII Launcher</strong><p id="pwaInstructions"></p></div>
 <script src="../pwa-install.js"></script>
+<script src="../patch-catalog.js?v=1" defer></script>
 </body>
 </html>

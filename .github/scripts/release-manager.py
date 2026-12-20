@@ -14,6 +14,7 @@ import tempfile
 import time
 import zlib
 from zoneinfo import ZoneInfo
+from patch_index import scan, generate
 
 STATE = Path(".github/release-state.json")
 DIRS = {"eng": "INGLESE", "ita": "ITALIANO", "def": "DEFINITIVE"}
@@ -169,12 +170,6 @@ def render(game, old, new):
         s = sub_once(r'<div class="eyebrow">[^<]*</div>',
                      lambda m: update_versions(m[0], old, new), s)
         if game == "boundless-black-2":
-            for key, p in patches.items():
-                label = {"eng": "Boundless ENG", "ita": "Boundless ITA", "def": "Boundless DEFINITIVE"}[key]
-                line = f" {key}:{{path:'{game}/{p['path']}',name:'{label}',ext:'{p['format']}',size:{p['size']}}}"
-                s = sub_once(r"(?m)^ " + key + r":\{[^\n]*?\}", lambda _: line, s)
-            if "buffer.byteLength!==info.size" not in s:
-                s = s.replace("   const signature=new Uint8Array(buffer", "   if(buffer.byteLength!==info.size)throw new Error('Download incompleto: '+info.name);\n   const signature=new Uint8Array(buffer", 1)
             names = [f"Boundless Black 2 {code} {patches[k]['version']}" for k, code in
                      (("eng","ENG"),("ita","ITA"),("def","DEFINITIVE"))]
             s = sub_once(r"const chosenName=chosen==='eng'\?[^;]+;",
@@ -187,39 +182,12 @@ def render(game, old, new):
     edit(f"{game}/applica-patch.html", update_patcher_html)
     if game != "boundless-black-2":
         def patcher(s):
-            for key, code in (("eng", "ENG"), ("ita", "ITA")):
-                p = patches[key]
-                # Rebuild the stage including exact byte count and format.
-                source = "ROM originale compatibile" if key == "eng" else f"{title} {patches['eng']['version']} gia patchato"
-                line = f"{{name:'{title} {code}',path:'{p['path']}',format:'{p['format']}',size:{p['size']},sourceName:'{source}'}}"
-                s = sub_once(r"\{name:'" + re.escape(title + " " + code) + r"',path:[^\n]*?\}",
-                             lambda _: line, s)
-            s = sub_once(r"downloadLink\.download=[^;]+;",
+            return sub_once(r"downloadLink\.download=[^;]+;",
                          lambda _: "downloadLink.download=" + json.dumps(title.replace(" ", "-") + "-") +
                          "+(chosenLanguage()==='eng'?" + json.dumps(patches["eng"]["version"].replace(" ", "-")+"-ENG") +
                          ":" + json.dumps(patches["ita"]["version"].replace(" ", "-")+"-ITA") + ")+'.nds';", s)
-            return s.replace("Aprilegambe/FariVII_PatcherHub", "Mancussso/FariVII_PatcherHub")
         edit(f"{game}/patcher.js", patcher)
-    def ios(s):
-        # Replace each download card and its matching filename in instructions.
-        for key, p in patches.items():
-            previous = old["patches"][key]
-            format_name = {"bps": "BPS", "xdelta": "XDelta"}[p["format"]]
-            optional = " · facoltativa" if key == "def" else ""
-            card = f'<a class="download" href="{p["path"]}" download="{p["download"]}"><strong>{LABELS[key]} · v{p["version"]}</strong><small>File: <code>{p["download"]}</code><br>Formato {format_name}{optional}</small><span>Scarica patch ↓</span></a>'
-            s = sub_once(r'<a class="download"[^>]*><strong>' + re.escape(LABELS[key]) + r'[^<]*</strong>.*?</a>', lambda _: card, s)
-            s = s.replace(f"<code>{previous['download']}</code>", f"<code>{p['download']}</code>")
-        # Keep the requirements truthful for partial updates.
-        if game == "boundless-black-2":
-            s = sub_once(r"Le patch di Boundless Black 2 versione [^<]+",
-                         lambda _: f"Le patch di Boundless Black 2, scaricabili qui sotto.", s) if "Le patch di Boundless Black 2 versione " in s else s
-            s = s.replace(" Phosphor deve supportare il formato BPS.", "")
-        else:
-            for key, prefix in (("eng","La patch inglese versione "), ("ita","La patch della traduzione italiana versione ")):
-                s = sub_once(re.escape(prefix)+r"[^<]*\.</li>", lambda _: prefix+patches[key]["version"]+".</li>", s)
-            s = s.replace(" La patch italiana è in formato BPS: prima di procedere, verifica che Phosphor Emulator supporti questo formato.", "")
-        return s
-    edit(f"{game}/applica-patch-ios.html", ios)
+    edit(f"{game}/applica-patch-ios.html", lambda s: update_versions(s, old, new))
     edit("patch-update.js", lambda s: sub_once("'" + re.escape(game) + r"':'[^']*'",
               lambda _: "'" + game + "':'" + new["version"] + "'", s))
     crc = Path(game) / "crc.json"
@@ -233,11 +201,13 @@ def apply_plan(r, plan, state, tmp):
     require(game in NAMES and r["draft"] and r["id"] == plan["release_id"] and
             r["tag_name"] == plan["tag"], "Bozza/tag cambiato; riprogramma.")
     old = state[game]
+    # Manual uploads/renames are authoritative; keep scheduled releases compatible.
+    catalog = scan()[game]
     for key, patch in old["patches"].items():
-        require((Path(game) / patch["path"]).is_file(), "Patch esistente assente: " + patch["path"])
-        if key not in plan["assets"]:
-            require((Path(game) / patch["path"]).stat().st_size == patch["size"],
-                    "Patch non selezionata cambiata fuori dal manager: " + patch["path"])
+        actual = catalog[DIRS[key]]
+        require("error" not in actual, actual.get("error", "Cartella non valida"))
+        patch.update(path=actual["path"].split("/", 1)[1], download=actual["name"],
+                     format=actual["format"], size=actual["size"])
     new = json.loads(json.dumps(old))
     version_base(plan["version"])
     new["version"] = plan["version"]
@@ -264,6 +234,7 @@ def apply_plan(r, plan, state, tmp):
     render(game, old, new)
     state[game] = new
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n")
+    generate()
     git("diff", "--check")
 
 def check_pages():
@@ -305,7 +276,7 @@ def publish(r, plan, state, tmp, prepared=False):
                     "Allegato cambiato dopo la verifica: riprogramma.")
         git("config", "user.name", "github-actions[bot]")
         git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
-        git("add", "--", game, "index.html", "patch-update.js", str(STATE))
+        git("add", "--", game, "index.html", "patch-update.js", "patch-index.json", str(STATE))
         git("commit", "-m", f"Release {game} {plan['version']} ({plan['tag']})")
         git("push", "origin", "HEAD:main")
     else:
@@ -380,12 +351,9 @@ def main():
 def verify_installation():
     check_pages()
     releases()  # Verify API access without displaying or modifying private draft data.
-    state = json.loads(STATE.read_text())
-    for game, current in state.items():
-        for p in current["patches"].values():
-            path = Path(game) / p["path"]
-            require(path.is_file() and path.stat().st_size == p["size"],
-                    "Stato non allineato alla repository: " + str(path))
+    for folders in scan().values():
+        for entry in folders.values():
+            require("error" not in entry, entry.get("error"))
     print("Configurazione e accesso API verificati. Nessun aggiornamento pubblicato.")
 
 if __name__ == "__main__":
@@ -393,3 +361,4 @@ if __name__ == "__main__":
         verify_installation()
     else:
         main()
+

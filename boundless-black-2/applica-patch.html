@@ -180,16 +180,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 })();
 </script>
 
+<script src="../patch-catalog.js?v=1"></script>
 <script>
 const DB_NAME='rom-patcher-test-db', STORE='roms', KEY='boundless-black-2';
 const BASE='https://mancussso.github.io/FariVII_PatcherHub/';
 const FALLBACK_BASE='https://raw.githubusercontent.com/Mancussso/FariVII_PatcherHub/main/';
 const LAST_FALLBACK_BASE='https://cdn.jsdelivr.net/gh/Mancussso/FariVII_PatcherHub@main/';
-const PATCHES={
- eng:{path:'boundless-black-2/PATCH/INGLESE/boundless-black-2-v1.1.0.xdelta',name:'Boundless ENG',ext:'xdelta'},
- ita:{path:'boundless-black-2/PATCH/ITALIANO/BB2_1.1.0_ITA.bps',name:'Boundless ITA',ext:'bps'},
- def:{path:'boundless-black-2/PATCH/DEFINITIVE/BB2_1.1.0_DEFINITIVE.bps',name:'Boundless DEFINITIVE',ext:'bps'}
-};
+const PATCHES={eng:{name:'Boundless ENG'},ita:{name:'Boundless ITA'},def:{name:'Boundless DEFINITIVE'}};
 let savedRom=null,db;
 const $=id=>document.getElementById(id);
 function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
@@ -295,8 +292,7 @@ function makeWorker(){
  return worker;
 }
 async function downloadPatch(info,index,total){
- const encodedPath=info.path.split('/').map(encodeURIComponent).join('/');
- const urls=[{url:BASE+encodedPath,label:'GitHub Pages'},{url:FALLBACK_BASE+encodedPath,label:'GitHub Raw'},{url:LAST_FALLBACK_BASE+encodedPath,label:'jsDelivr CDN'}];
+ const urls=PatchCatalog.targets(info);
  let lastError;
  for(let source=0;source<urls.length;source++){
   const target=urls[source];
@@ -320,6 +316,7 @@ async function downloadPatch(info,index,total){
     }
     const joined=new Uint8Array(loaded);let offset=0;for(const chunk of chunks){joined.set(chunk,offset);offset+=chunk.length;}buffer=joined.buffer;
    }
+   if(buffer.byteLength!==info.size)throw Error('Download incompleto: '+info.name);
    const signature=new Uint8Array(buffer,0,Math.min(buffer.byteLength,4));
    const valid=info.ext==='bps'?signature.length===4&&signature[0]===66&&signature[1]===80&&signature[2]===83&&signature[3]===49:info.ext==='xdelta'?signature.length===4&&signature[0]===0xd6&&signature[1]===0xc3&&signature[2]===0xc4:false;
    if(!valid)throw new Error('File patch non valido: '+info.name+'.');
@@ -349,10 +346,13 @@ function runWorker(worker,input,patch,info,index,total){
 $('applyBtn').onclick=async()=>{
  if(!savedRom)return;
  const chosen=document.querySelector('input[name="version"]:checked').value;
- const stages=chosen==='eng'?[PATCHES.eng]:chosen==='ita'?[PATCHES.eng,PATCHES.ita]:[PATCHES.eng,PATCHES.ita,PATCHES.def];
+ const keys=chosen==='eng'?['eng']:chosen==='ita'?['eng','ita']:['eng','ita','def'];
  $('applyBtn').disabled=true;
  let worker;
  try{
+  setStatus('Ricerca delle patch aggiornate…');
+  const catalog=await PatchCatalog.load();
+  const stages=keys.map(key=>{const p=PatchCatalog.entry(catalog,key);return {...p,...PATCHES[key],ext:p.format};});
   setStatus('Avvio del motore ottimizzato…');
   worker=makeWorker();
   let buffer=await savedRom.blob.arrayBuffer();
@@ -375,3 +375,4 @@ $('applyBtn').onclick=async()=>{
 <div id="pwaHelp" hidden role="status"><strong>Installa FariVII Launcher</strong><p id="pwaInstructions"></p></div>
 <script src="../pwa-install.js"></script>
 </body></html>
+

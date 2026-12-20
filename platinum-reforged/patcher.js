@@ -16,10 +16,7 @@ function deleteSavedRom(){return new Promise((resolve,reject)=>{const tx=db.tran
 function setRomStatus(message,kind=''){const el=$('romStatus');el.textContent=message;el.className='status'+(kind?' '+kind:'');}
 function updateMemoryUI(){const tag=$('savedTag'),save=$('saveRomBtn'),remove=$('removeRomBtn');if(!tag)return;tag.textContent=selected&&selected._fromStorage?'ROM verificata':'Nessuna ROM';if(!selected)setRomStatus('La ROM rimane sul dispositivo: non viene caricata su GitHub.');save.disabled=!selected||!db||!!selected._fromStorage||selected.size>512*1024*1024;remove.disabled=!selected||!db;}
 const workerUrl=new URL('./patch-worker.js?v=20261216-originalromonly',document.currentScript.src);let selected=null,resultUrl=null,worker=null,running=false,completed=false;
-const stages=[
- {name:'Platinum Reforged ENG',path:'PATCH/INGLESE/platino_reforged_7.3eng.xdelta',format:'xdelta',sourceCrc:'',size:40354473,sourceName:'ROM originale Pokémon Platino compatibile'},
- {name:'Platinum Reforged ITA',path:'PATCH/ITALIANO/PlatinumReforgedITA.bps',format:'bps',size:24840106,sourceName:'Pokémon Platinum Reforged 7.3 già patchato'}
-];
+const stages=[{key:'eng',name:'Platinum Reforged ENG',sourceName:'ROM originale compatibile'},{key:'ita',name:'Platinum Reforged ITA',sourceName:'ROM inglese già patchata'}];
 const status=(m,t='')=>{$('status').textContent=m;$('status').className='status'+(t?' '+t:'');};
 
 async function unwrapRomFile(file){
@@ -107,8 +104,7 @@ openRomDB().then(async opened=>{db=opened;const saved=await readSavedRom();if(sa
 ['dragleave','drop'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.remove('drag');}));
 drop.addEventListener('drop',e=>choose(e.dataTransfer.files[0]));
 async function getPatch(path,stage,index,total){
- const root=new URL('../',document.baseURI).href,relativePath='platinum-reforged/'+path.split('/').map(encodeURIComponent).join('/');
- const targets=[{url:root+relativePath,label:'GitHub Pages'},{url:'https://raw.githubusercontent.com/Aprilegambe/FariVII_PatcherHub/main/'+relativePath,label:'GitHub Raw'},{url:'https://cdn.jsdelivr.net/gh/Aprilegambe/FariVII_PatcherHub@main/'+relativePath,label:'jsDelivr CDN'}];
+ const targets=PatchCatalog.targets(stage);
  let lastError;
  for(let source=0;source<targets.length;source++){
   const target=targets[source];
@@ -140,7 +136,7 @@ async function getPatch(path,stage,index,total){
 
 function apply(buffer,patch,stage,index){return new Promise((resolve,reject)=>{worker.onmessage=e=>{const d=e.data;if(d.type==='progress')progress(stage.name+' · '+d.text,Math.min(96,Math.round(index*50+d.percent*.48)));else if(d.type==='done')resolve({buffer:d.buffer});else if(d.type==='error')reject(Error(d.message));};worker.onerror=e=>reject(Error(e.message||'Errore nel motore di patch.'));worker.postMessage({source:buffer,patch,format:stage.format,sourceName:stage.sourceName},[buffer,patch]);});}
 button.addEventListener('click',async()=>{if(running||!selected)return;running=true;button.disabled=true;button.textContent='Applicazione in corso…';$('progressWrap').style.display='block';worker=new Worker(workerUrl);
-try{let buffer=await selected.arrayBuffer();const selectedStages=chosenLanguage()==='eng'?stages.slice(0,1):stages;for(let i=0;i<selectedStages.length;i++){progress('Download '+selectedStages[i].name+'…',i*50+2);const patch=await getPatch(selectedStages[i].path,selectedStages[i],i+1,selectedStages.length);const result=await apply(buffer,patch,selectedStages[i],i);buffer=result.buffer;}resultUrl=URL.createObjectURL(new Blob([buffer],{type:'application/octet-stream'}));completed=true;const downloadLink=document.createElement('a');downloadLink.href=resultUrl;downloadLink.download='Platinum-Reforged-'+(chosenLanguage()==='eng'?'ENG':'ITA')+'.nds';document.body.append(downloadLink);downloadLink.click();downloadLink.remove();progress('Operazione completata.',100);status('Completato! Il download di Platinum Reforged è stato avviato automaticamente.','success');button.textContent='Download avviato';button.disabled=true;}
+try{let buffer=await selected.arrayBuffer();status('Ricerca delle patch aggiornate…');const catalog=await PatchCatalog.load();const selectedStages=(chosenLanguage()==='eng'?stages.slice(0,1):stages).map(stage=>({...stage,...PatchCatalog.entry(catalog,stage.key),name:stage.name}));for(let i=0;i<selectedStages.length;i++){progress('Download '+selectedStages[i].name+'…',i*50+2);const patch=await getPatch(selectedStages[i].path,selectedStages[i],i+1,selectedStages.length);const result=await apply(buffer,patch,selectedStages[i],i);buffer=result.buffer;}resultUrl=URL.createObjectURL(new Blob([buffer],{type:'application/octet-stream'}));completed=true;const downloadLink=document.createElement('a');downloadLink.href=resultUrl;downloadLink.download='Platinum-Reforged-'+(chosenLanguage()==='eng'?'ENG':'ITA')+'.nds';document.body.append(downloadLink);downloadLink.click();downloadLink.remove();progress('Operazione completata.',100);status('Completato! Il download di Platinum Reforged è stato avviato automaticamente.','success');button.textContent='Download avviato';button.disabled=true;}
 catch(e){$('progressWrap').style.display='none';status('ATTENZIONE — '+e.message,'error');button.textContent='Riprova';}
 finally{if(worker)worker.terminate();worker=null;running=false;button.disabled=!selected||selected.size>512*1024*1024;if(completed)button.disabled=true;}
 });

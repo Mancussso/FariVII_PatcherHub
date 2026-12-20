@@ -1,0 +1,57 @@
+{
+  "boundless-black-2": {
+    "INGLESE": {
+      "path": "boundless-black-2/PATCH/INGLESE/boundless-black-2-v1.1.0.xdelta",
+      "name": "boundless-black-2-v1.1.0.xdelta",
+      "format": "xdelta",
+      "size": 76218083,
+      "sha": "716b91216c7b4d75230a4ccce43c3e5f34165d55"
+    },
+    "ITALIANO": {
+      "path": "boundless-black-2/PATCH/ITALIANO/BB2_1.1.0_ITA.bps",
+      "name": "BB2_1.1.0_ITA.bps",
+      "format": "bps",
+      "size": 8092842,
+      "sha": "869b4432da4e5d6b1cf5e56bebd4c12c3226d0a6"
+    },
+    "DEFINITIVE": {
+      "path": "boundless-black-2/PATCH/DEFINITIVE/BB2_1.1.0_DEFINITIVE_RADIANT.xdelta",
+      "name": "BB2_1.1.0_DEFINITIVE_RADIANT.xdelta",
+      "format": "xdelta",
+      "size": 68755832,
+      "sha": "41e3ee82f5dcbcbd10d37259182338aeb904790e"
+    }
+  },
+  "heartfelt-gold": {
+    "INGLESE": {
+      "path": "heartfelt-gold/PATCH/INGLESE/Heartfelt-Gold-v1.0.15-Patch-Zoomed-In.xdelta",
+      "name": "Heartfelt-Gold-v1.0.15-Patch-Zoomed-In.xdelta",
+      "format": "xdelta",
+      "size": 39597405,
+      "sha": "99a0509f668fcac0d9ce024f3e811bc41fc79055"
+    },
+    "ITALIANO": {
+      "path": "heartfelt-gold/PATCH/ITALIANO/HFG_1.0.15_ITA.xdelta",
+      "name": "HFG_1.0.15_ITA.xdelta",
+      "format": "xdelta",
+      "size": 13791835,
+      "sha": "f60c24faf385fbf2768ed37d50bee596e0e08d9e"
+    }
+  },
+  "platinum-reforged": {
+    "INGLESE": {
+      "path": "platinum-reforged/PATCH/INGLESE/platino_reforged_7.3eng.xdelta",
+      "name": "platino_reforged_7.3eng.xdelta",
+      "format": "xdelta",
+      "size": 40354473,
+      "sha": "e554013aec864eee68ed4a72810efb12cdf05200"
+    },
+    "ITALIANO": {
+      "path": "platinum-reforged/PATCH/ITALIANO/PlatinumReforgedITA.bps",
+      "name": "PlatinumReforgedITA.bps",
+      "format": "bps",
+      "size": 24840106,
+      "sha": "de47f2e319ea202fd29c6facfaa66901869434a3"
+    }
+  }
+}

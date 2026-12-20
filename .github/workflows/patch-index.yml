@@ -1,0 +1,39 @@
+name: FariVII - Indice automatico patch
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*/PATCH/**'
+      - '.github/scripts/patch_index.py'
+      - '.github/scripts/test_patch_index.py'
+      - '.github/workflows/patch-index.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: farivii-release-manager
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Test riconoscimento cartelle
+        run: python3 .github/scripts/test_patch_index.py
+      - name: Rileva le patch nelle cartelle dedicate
+        run: python3 .github/scripts/patch_index.py
+      - name: Pubblica indice aggiornato
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add patch-index.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Aggiorna indice automatico patch"
+            git push origin HEAD:main
+            gh api "repos/$GITHUB_REPOSITORY/pages/builds" --method POST
+          fi
