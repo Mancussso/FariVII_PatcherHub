@@ -67,6 +67,10 @@ header .intro{max-width:570px}.discord{border-radius:12px}
 @media(max-width:760px){.topbar{min-height:65px}.navlinks{gap:10px}.navlinks a:not(.nav-discord){display:none}.brand{font-size:.88rem}.brand img{width:28px;height:28px}.wrap{padding-top:20px}header{padding:38px 16px}.section-heading{max-width:460px;margin:32px auto 16px}.games{margin:0 auto}.game img{aspect-ratio:4/3}.game-info{padding:18px}.count{font-size:.62rem}}
 </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"FariVII PatcherHub","url":"https://mancussso.github.io/FariVII_PatcherHub/","inLanguage":"it-IT","description":"Scopri le traduzioni italiane di Pokémon Boundless Black 2, Heartfelt Gold e Platinum Reforged. Patcher, patch, tutorial e guide in un'unica piattaforma."}</script>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#14101f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>#pwaInstall{font:inherit;font-weight:700;color:white;background:#593ca0;border:1px solid #a68ae8;border-radius:12px;padding:12px 20px;cursor:pointer;margin:12px 0}#pwaHelp{max-width:640px;margin:12px auto;padding:14px;border:1px solid #a68ae8;border-radius:12px;line-height:1.6}#pwaInstall[hidden],#pwaHelp[hidden]{display:none}</style>
 </head>
 <body>
   <nav class="topbar" aria-label="Navigazione principale"><a class="brand" href="./"><img src="images/Favicon%20FariVII.png?v=20261218" alt=""> <span>FariVII <b>PatcherHub</b></span></a><div class="navlinks"><a href="#progetti">Progetti</a><a href="#crediti">Crediti</a><a class="nav-discord" href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a></div></nav>
@@ -76,7 +80,9 @@ header .intro{max-width:570px}.discord{border-radius:12px}
       <h1>La tua prossima<br><span class="gradient-title">avventura Pokémon.</span></h1>
       <p class="intro">Scopri le ROM hack Pokémon tradotte in italiano da Farivii. Patch, guide e tutorial, tutto in un unico posto.</p>
       <a class="discord" href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Unisciti al Discord <span aria-hidden="true">↗</span></a>
-    </header>
+    <button id="pwaInstall" type="button">Installa FariVII Launcher</button>
+<div id="pwaHelp" hidden><strong>Installa il launcher</strong><br>iPhone/iPad: apri in Safari, premi Condividi e Aggiungi alla schermata Home.<br>Android: apri il menu di Chrome e scegli Installa app o Aggiungi alla schermata Home.<br>Windows: usa l'icona di installazione nella barra degli indirizzi di Chrome o Edge, oppure il menu App.</div>
+</header>
 
     <div class="section-heading" id="progetti"><div><div class="eyebrow">Esplora la raccolta</div><h2>Scegli la tua avventura</h2></div><span class="count">03 PROGETTI</span></div>
     <section class="games" aria-label="Progetti disponibili">
@@ -121,5 +127,16 @@ header .intro{max-width:570px}.discord{border-radius:12px}
     <footer><strong>Hai bisogno di una mano?</strong><br>Se hai dubbi o riscontri problemi, chiedi supporto sul nostro Discord.<br><a class="discord" href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Chiedi su Discord ↗</a></footer>
     <div class="by-credit">By Mancussso</div>
   </main>
+<script>
+let installPrompt;
+const installButton=document.getElementById('pwaInstall');
+const installHelp=document.getElementById('pwaHelp');
+function standalone(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}
+if(standalone())installButton.hidden=true;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;});
+window.addEventListener('appinstalled',()=>{installButton.hidden=true;installHelp.hidden=true;installPrompt=null;});
+installButton.addEventListener('click',async()=>{if(installPrompt){const prompt=installPrompt;installPrompt=null;await prompt.prompt();const choice=await prompt.userChoice;if(choice.outcome==='accepted')installHelp.hidden=true;}else{installHelp.hidden=!installHelp.hidden;}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);
+</script>
 </body>
 </html>
