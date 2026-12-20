@@ -221,10 +221,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .ios-notice a:hover{background:var(--panel2);text-decoration:underline}
 @media(max-width:720px){.ios-notice{padding:14px;margin-bottom:20px}.ios-notice a{width:100%}}
 </style>
+<link rel="manifest" href="../manifest.webmanifest">
+<style>#pwaInstall{font:inherit;font-weight:700;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;padding:8px 12px;cursor:pointer;white-space:nowrap}#pwaHelp{position:fixed;top:80px;right:12px;z-index:9999;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:16px;border:1px solid #a68ae8;border-radius:12px;background:#20182e;color:#fff;box-shadow:0 8px 30px #0008;line-height:1.5}#pwaInstall[hidden],#pwaHelp[hidden]{display:none}</style>
 </head>
 <body>
 <main>
-<div class="hubbar"><a class="brand" href="../index.html"><img src="../images/Favicon%20Heartfelt%20Gold%20ITA.jpeg?v=20261216" alt=""><span>FariVII PatcherHub</span></a><nav class="hub-links"><a href="index.html">Home</a><a href="applica-patch-ios.html">iOS</a><a href="HeartfeltGoldWikiITA/" target="_blank" rel="noopener noreferrer">Wiki ↗</a><a href="tutorial.html">Tutorial</a><a href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a></nav></div>
+<div class="hubbar"><a class="brand" href="../index.html"><img src="../images/Favicon%20Heartfelt%20Gold%20ITA.jpeg?v=20261216" alt=""><span>FariVII PatcherHub</span></a><nav class="hub-links"><a href="index.html">Home</a><a href="applica-patch-ios.html">iOS</a><a href="HeartfeltGoldWikiITA/" target="_blank" rel="noopener noreferrer">Wiki ↗</a><a href="tutorial.html">Tutorial</a><a href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a><button id="pwaInstall" type="button">Installa app</button></nav></div>
 <header class="top"><div><div class="eyebrow">Heartfelt Gold · Traduzione italiana · v1.0.15</div><h1>Prepara la tua ROM.</h1><p>Carica una copia pulita e non modificata di Pokémon HeartGold (USA), versione DS. Deve essere la ROM originale, senza traduzioni, patch o altre modifiche: il patcher partirà da quella e applicherà automaticamente le patch necessarie.</p></div><img class="hero-art" src="../images/Artwork%20Heartfelt%20Gold%20ITA.png" alt="Artwork di Pokémon Heartfelt Gold ITA"></header>
 <section class="card">
  <div class="row"><h2>1. ROM originale</h2><span class="tag" id="savedTag">Controllo memoria…</span></div>
@@ -250,4 +252,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 </main>
 <script src="patcher.js?v=20261216-originalromonly" defer></script>
 <script src="../patch-update.js" defer></script>
+<div id="pwaHelp" hidden role="status"><strong>Installa FariVII Launcher</strong><p id="pwaInstructions"></p></div>
+<script src="../pwa-install.js"></script>
 </body></html>
