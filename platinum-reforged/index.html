@@ -53,6 +53,8 @@
 </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Pokémon Platinum Reforged ITA","url":"https://mancussso.github.io/FariVII_PatcherHub/platinum-reforged/","inLanguage":"it-IT","description":"Pokémon Platinum Reforged in italiano: traduzione ITA, patch, patcher online e tutorial per installare la versione italiana della ROM hack.","isPartOf":{"@type":"WebSite","name":"FariVII PatcherHub","url":"https://mancussso.github.io/FariVII_PatcherHub/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Pokémon Platinum Reforged ITA | Traduzione italiana e patch","url":"https://mancussso.github.io/FariVII_PatcherHub/platinum-reforged/index.html","inLanguage":"it-IT","description":"Pokémon Platinum Reforged in italiano: traduzione ITA, patch, patcher online e tutorial per installare la versione italiana della ROM hack.","isPartOf":{"@type":"WebSite","name":"FariVII PatcherHub","url":"https://mancussso.github.io/FariVII_PatcherHub/"}}</script>
+<link rel="manifest" href="../manifest.webmanifest">
+<style>#pwaInstall{font:inherit;font-weight:700;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;padding:8px 12px;cursor:pointer;white-space:nowrap}#pwaHelp{position:fixed;top:80px;right:12px;z-index:9999;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:16px;border:1px solid #a68ae8;border-radius:12px;background:#20182e;color:#fff;box-shadow:0 8px 30px #0008;line-height:1.5}#pwaInstall[hidden],#pwaHelp[hidden]{display:none}</style>
 </head>
 <body>
   <main class="wrap">
@@ -67,7 +69,7 @@
       
       <a href="https://smoldice.github.io/platinum-reforged-anvil/" target="_blank" rel="noopener noreferrer">Wiki ↗</a>
 <a href="tutorial.html">Tutorial</a>
-    <a href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+    <a href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a><button id="pwaInstall" type="button">Installa app</button>
 </nav>
     <section class="hero">
       <div><div class="eyebrow">Platinum Reforged · Traduzione italiana · v0.7.3</div><h1>Sinnoh,<br>nella tua lingua.</h1><p>Pokémon Platinum Reforged in italiano. Nel patcher carica la ROM originale pulita di Pokémon Platino, mai modificata o già patchata: il sito applicherà automaticamente le patch necessarie.</p></div>
@@ -92,5 +94,7 @@
     </footer>
   </main>
   <div class="credits">By Mancussso</div>
+<div id="pwaHelp" hidden role="status"><strong>Installa FariVII Launcher</strong><p id="pwaInstructions"></p></div>
+<script src="../pwa-install.js"></script>
 </body>
 </html>
