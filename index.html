@@ -70,18 +70,18 @@ header .intro{max-width:570px}.discord{border-radius:12px}
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#14101f">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<style>#pwaInstall{font:inherit;font-weight:700;color:white;background:#593ca0;border:1px solid #a68ae8;border-radius:12px;padding:12px 20px;cursor:pointer;margin:12px 0}#pwaHelp{max-width:640px;margin:12px auto;padding:14px;border:1px solid #a68ae8;border-radius:12px;line-height:1.6}#pwaInstall[hidden],#pwaHelp[hidden]{display:none}</style>
+
+<style>#pwaInstall{font:inherit;font-weight:700;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;padding:8px 12px;cursor:pointer;white-space:nowrap}#pwaHelp{position:fixed;top:80px;right:12px;z-index:9999;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:16px;border:1px solid #a68ae8;border-radius:12px;background:#20182e;color:#fff;box-shadow:0 8px 30px #0008;line-height:1.5}#pwaInstall[hidden],#pwaHelp[hidden]{display:none}</style>
 </head>
 <body>
-  <nav class="topbar" aria-label="Navigazione principale"><a class="brand" href="./"><img src="images/Favicon%20FariVII.png?v=20261218" alt=""> <span>FariVII <b>PatcherHub</b></span></a><div class="navlinks"><a href="#progetti">Progetti</a><a href="#crediti">Crediti</a><a class="nav-discord" href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a></div></nav>
+  <nav class="topbar" aria-label="Navigazione principale"><a class="brand" href="./"><img src="images/Favicon%20FariVII.png?v=20261218" alt=""> <span>FariVII <b>PatcherHub</b></span></a><div class="navlinks"><a href="#progetti">Progetti</a><a href="#crediti">Crediti</a><a class="nav-discord" href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a><button id="pwaInstall" type="button">Installa app</button></div></nav>
   <main class="wrap">
     <header>
       <div class="eyebrow">FariVII · Italian patches</div>
       <h1>La tua prossima<br><span class="gradient-title">avventura Pokémon.</span></h1>
       <p class="intro">Scopri le ROM hack Pokémon tradotte in italiano da Farivii. Patch, guide e tutorial, tutto in un unico posto.</p>
       <a class="discord" href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Unisciti al Discord <span aria-hidden="true">↗</span></a>
-    <button id="pwaInstall" type="button">Installa FariVII Launcher</button>
-<div id="pwaHelp" hidden role="status"><strong>Installa il launcher</strong><p id="pwaInstructions"></p></div>
+    
 </header>
 
     <div class="section-heading" id="progetti"><div><div class="eyebrow">Esplora la raccolta</div><h2>Scegli la tua avventura</h2></div><span class="count">03 PROGETTI</span></div>
@@ -127,39 +127,8 @@ header .intro{max-width:570px}.discord{border-radius:12px}
     <footer><strong>Hai bisogno di una mano?</strong><br>Se hai dubbi o riscontri problemi, chiedi supporto sul nostro Discord.<br><a class="discord" href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Chiedi su Discord ↗</a></footer>
     <div class="by-credit">By Mancussso</div>
   </main>
-<script>
-let installPrompt;
-const installButton=document.getElementById('pwaInstall');
-const installHelp=document.getElementById('pwaHelp');
-const displayMode=matchMedia('(display-mode: standalone)');
-function standalone(){return displayMode.matches||navigator.standalone===true;}
-function refreshInstall(){installButton.hidden=standalone();if(standalone())installHelp.hidden=true;}
-refreshInstall();
-if(displayMode.addEventListener)displayMode.addEventListener('change',refreshInstall);
-window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;});
-window.addEventListener('appinstalled',()=>{installButton.hidden=true;installHelp.hidden=true;installPrompt=null;});
-async function instructions(){
- const ua=navigator.userAgent;
- const ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- const android=/Android/i.test(ua);
- const mac=/Macintosh|Mac OS X/i.test(ua)&&!ios&&!android;
- const edge=/Edg(?:A|iOS)?\//i.test(ua);
- const opera=/OPR\/|Opera|OPiOS/i.test(ua);
- const samsung=/SamsungBrowser/i.test(ua);
- const firefox=/Firefox|FxiOS/i.test(ua);
- const chrome=/Chrome|CriOS|Chromium/i.test(ua);
- const safari=/Safari/i.test(ua)&&!chrome&&!edge&&!opera&&!firefox&&!samsung;
- let brave=false;try{brave=!!(navigator.brave&&await navigator.brave.isBrave());}catch{}
- if(ios)return safari?'In Safari, premi Condividi → Aggiungi alla schermata Home → Aggiungi. Se compare Apri come app web, attivalo.':'Apri il menu Condividi e cerca Aggiungi alla schermata Home. Se non disponibile, apri questa pagina in Safari e usa Condividi → Aggiungi alla schermata Home.';
- if(android){if(samsung)return 'Apri il menu di Samsung Internet → Aggiungi pagina a → Schermata Home, oppure usa il simbolo di installazione se presente.';if(firefox)return 'Apri il menu di Firefox → Installa oppure Aggiungi alla schermata principale, se disponibile.';return 'Apri il menu di '+(edge?'Edge':opera?'Opera':brave?'Brave':chrome?'Chrome':'del browser')+' e cerca Installa app oppure Aggiungi alla schermata Home. Se non disponibile, prova Chrome.';}
- if(mac&&safari)return 'In Safari su macOS Sonoma o successivo, scegli File → Aggiungi al Dock (oppure Condividi → Aggiungi al Dock).';
- if(edge)return 'Apri il menu di Edge → App → Installa questo sito come app, oppure usa l’icona di installazione nella barra degli indirizzi.';
- if(chrome||brave||opera)return 'Cerca l’icona di installazione nella barra degli indirizzi oppure nel menu del browser (Installa pagina come app). Se non disponibile, prova Chrome o Edge.';
- if(firefox)return 'Cerca un’opzione per installare il sito come app nella barra degli indirizzi o nel menu di Firefox. Se non disponibile nella tua versione, usa Chrome o Edge.';
- return 'Cerca Installa app o Aggiungi alla schermata Home nel menu del browser. Se non disponibile, usa Chrome o Edge, oppure Safari su dispositivi Apple.';
-}
-installButton.addEventListener('click',async()=>{if(installPrompt){const prompt=installPrompt;installPrompt=null;try{await prompt.prompt();const choice=await prompt.userChoice;if(choice.outcome==='accepted'){installHelp.hidden=true;return;}return;}catch{}}if(!installHelp.hidden){installHelp.hidden=true;return;}document.getElementById('pwaInstructions').textContent=await instructions();installHelp.hidden=false;});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);
-</script>
+
+<div id="pwaHelp" hidden role="status"><strong>Installa FariVII Launcher</strong><p id="pwaInstructions"></p></div>
+<script src="./pwa-install.js"></script>
 </body>
 </html>
