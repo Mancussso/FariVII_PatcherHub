@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "FariVII PatcherHub",
+  "short_name": "FariVII",
+  "lang": "it",
+  "description": "Launcher delle traduzioni Pokémon",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14101f",
+  "theme_color": "#14101f",
+  "icons": [
+    {
+      "src": "pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "images/Favicon%20FariVII.png",
+      "sizes": "150x150",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
