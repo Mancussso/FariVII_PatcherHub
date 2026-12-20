@@ -1,0 +1,4 @@
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+// Always use the network: never cache ROMs, patches or version metadata.
+self.addEventListener('fetch',event=>{if(event.request.mode==='navigate'&&event.request.method==='GET'){event.respondWith(fetch(event.request,{cache:'no-cache'}).catch(()=>new Response('<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FariVII offline</title><body style="background:#14101f;color:white;font:18px system-ui;padding:30px"><h1>Sei offline</h1><p>Connettiti a Internet per accedere alle patch aggiornate.</p><button onclick="location.reload()">Riprova</button></body></html>',{headers:{'Content-Type':'text/html; charset=utf-8'}})));}});
