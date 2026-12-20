@@ -160,8 +160,6 @@ def update_versions(text, old, new):
     return re.sub(pattern, lambda _: new["version"], text)
 
 def render(game, old, new):
-    patches = new["patches"]
-    title = NAMES[game]
     edit(f"{game}/index.html", lambda s: update_versions(s, old, new))
     edit("index.html", lambda s: sub_once(
         r'(<a class="game[^"]*" href="' + re.escape(game) + r'/index\.html">\s*<span class="version">)[^<]*(</span>)',
@@ -169,24 +167,12 @@ def render(game, old, new):
     def update_patcher_html(s):
         s = sub_once(r'<div class="eyebrow">[^<]*</div>',
                      lambda m: update_versions(m[0], old, new), s)
-        if game == "boundless-black-2":
-            names = [f"Boundless Black 2 {code} {patches[k]['version']}" for k, code in
-                     (("eng","ENG"),("ita","ITA"),("def","DEFINITIVE"))]
-            s = sub_once(r"const chosenName=chosen==='eng'\?[^;]+;",
-                         lambda _: f"const chosenName=chosen==='eng'?'{names[0]}':chosen==='ita'?'{names[1]}':'{names[2]}';", s)
-        else:
+        if game != "boundless-black-2":
             s = sub_once(r'src="patcher\.js(?:\?[^"]*)?"',
                          lambda _: f'src="patcher.js?v={new["revision"]}"', s)
         return s
 
     edit(f"{game}/applica-patch.html", update_patcher_html)
-    if game != "boundless-black-2":
-        def patcher(s):
-            return sub_once(r"downloadLink\.download=[^;]+;",
-                         lambda _: "downloadLink.download=" + json.dumps(title.replace(" ", "-") + "-") +
-                         "+(chosenLanguage()==='eng'?" + json.dumps(patches["eng"]["version"].replace(" ", "-")+"-ENG") +
-                         ":" + json.dumps(patches["ita"]["version"].replace(" ", "-")+"-ITA") + ")+'.nds';", s)
-        edit(f"{game}/patcher.js", patcher)
     edit(f"{game}/applica-patch-ios.html", lambda s: update_versions(s, old, new))
     edit("patch-update.js", lambda s: sub_once("'" + re.escape(game) + r"':'[^']*'",
               lambda _: "'" + game + "':'" + new["version"] + "'", s))

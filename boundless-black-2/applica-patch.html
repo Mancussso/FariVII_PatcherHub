@@ -362,7 +362,7 @@ $('applyBtn').onclick=async()=>{
    buffer=result.buffer;
    setStatus(stages[i].name+' applicata correttamente. Proseguo con il passaggio successivo…','good');
   }
-  const chosenName=chosen==='eng'?'Boundless Black 2 ENG':chosen==='ita'?'Boundless Black 2 ITA v15':'Boundless Black 2 DEFINITIVE v15';
+  const chosenName=stages[stages.length-1].path.split('/').pop().replace(/\.(bps|xdelta)$/i,'');
   const blob=new Blob([buffer],{type:'application/octet-stream'}),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download=chosenName+'.nds';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
   setStatus('Completato! '+chosenName+' è stata generata e il download è partito.','good');
