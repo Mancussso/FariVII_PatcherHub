@@ -1,4 +1,6 @@
 let installPrompt;
+const hubURL=new URL('./',document.currentScript.src);
+const onHub=location.pathname===hubURL.pathname||location.pathname===hubURL.pathname+'index.html';
 const installButton=document.getElementById('pwaInstall');
 const installHelp=document.getElementById('pwaHelp');
 const displayMode=matchMedia('(display-mode: standalone)');
@@ -28,5 +30,10 @@ async function instructions(){
  if(firefox)return 'Cerca un’opzione per installare il sito come app nella barra degli indirizzi o nel menu di Firefox. Se non disponibile nella tua versione, usa Chrome o Edge.';
  return 'Cerca Installa app o Aggiungi alla schermata Home nel menu del browser. Se non disponibile, usa Chrome o Edge, oppure Safari su dispositivi Apple.';
 }
-installButton.addEventListener('click',async()=>{if(installPrompt){const prompt=installPrompt;installPrompt=null;try{await prompt.prompt();const choice=await prompt.userChoice;if(choice.outcome==='accepted'){installHelp.hidden=true;return;}return;}catch{}}if(!installHelp.hidden){installHelp.hidden=true;return;}document.getElementById('pwaInstructions').textContent=await instructions();installHelp.hidden=false;});
+installButton.addEventListener('click',async()=>{if(installPrompt){const prompt=installPrompt;installPrompt=null;try{await prompt.prompt();const choice=await prompt.userChoice;if(choice.outcome==='accepted'){installHelp.hidden=true;return;}return;}catch{}}if(!onHub){const target=new URL(hubURL);target.searchParams.set('install','1');location.assign(target.href);return;}if(!installHelp.hidden){installHelp.hidden=true;return;}document.getElementById('pwaInstructions').textContent=await instructions();installHelp.hidden=false;});
 if('serviceWorker' in navigator)navigator.serviceWorker.register(new URL('sw.js',document.currentScript.src)).catch(console.warn);
+
+if(onHub&&new URLSearchParams(location.search).get('install')==='1'&&!standalone()){
+ const clean=new URL(location.href);clean.searchParams.delete('install');history.replaceState(null,'',clean.href);
+ instructions().then(message=>{document.getElementById('pwaInstructions').textContent='Premi Installa app per avviare l’installazione della Hub. '+message;installHelp.hidden=false;});
+}
