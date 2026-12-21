@@ -1,6 +1,6 @@
 {
   "boundless-black-2": {
-    "version": "1.1.0 v15",
+    "version": "1.1.0",
     "base": "1.1.0",
     "patches": {
       "eng": {
@@ -12,17 +12,17 @@
       },
       "ita": {
         "path": "PATCH/ITALIANO/BB2_1.1.0_ITA.bps",
-        "download": "BB2_1.1.0_ITA_v15.bps",
+        "download": "BB2_1.1.0_ITA.bps",
         "format": "bps",
         "size": 8092842,
-        "version": "1.1.0 v15"
+        "version": "1.1.0"
       },
       "def": {
-        "path": "PATCH/DEFINITIVE/BB2_1.1.0_DEFINITIVE.bps",
-        "download": "BB2_1.1.0_DEFINITIVE_v15.bps",
-        "format": "bps",
-        "size": 58894025,
-        "version": "1.1.0 v15"
+        "path": "PATCH/DEFINITIVE/BB2_1.1.0_DEFINITIVE_RADIANT.xdelta",
+        "download": "BB2_1.1.0_DEFINITIVE_RADIANT.xdelta",
+        "format": "xdelta",
+        "size": 68755832,
+        "version": "1.1.0"
       }
     }
   },

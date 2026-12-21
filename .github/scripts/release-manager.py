@@ -14,7 +14,7 @@ import tempfile
 import time
 import zlib
 from zoneinfo import ZoneInfo
-from patch_index import scan, generate
+from patch_index import scan, generate, boundless_version
 
 STATE = Path(".github/release-state.json")
 DIRS = {"eng": "INGLESE", "ita": "ITALIANO", "def": "DEFINITIVE"}
@@ -217,7 +217,14 @@ def apply_plan(r, plan, state, tmp):
             oldfile.unlink()
         new["patches"][key] = {"path": path, "download": name, "format": ext,
                                   "size": expected["size"], "version": plan["version"] if key != "eng" else new["base"]}
-    render(game, old, new)
+    if game == "boundless-black-2":
+        # The English filename, not the manually entered release label, defines the display version.
+        base = boundless_version(new["patches"]["eng"]["download"]) or old["base"]
+        new["version"] = new["base"] = base
+        for patch in new["patches"].values():
+            patch["version"] = base
+    else:
+        render(game, old, new)
     state[game] = new
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n")
     generate()
@@ -262,7 +269,8 @@ def publish(r, plan, state, tmp, prepared=False):
                     "Allegato cambiato dopo la verifica: riprogramma.")
         git("config", "user.name", "github-actions[bot]")
         git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
-        git("add", "--", game, "index.html", "patch-update.js", "patch-index.json", str(STATE))
+        git("add", "--", game, "index.html", "patch-update.js", "patch-index.json", str(STATE),
+            "boundless-black-2/index.html", "boundless-black-2/applica-patch.html", "boundless-black-2/applica-patch-ios.html")
         git("commit", "-m", f"Release {game} {plan['version']} ({plan['tag']})")
         git("push", "origin", "HEAD:main")
     else:

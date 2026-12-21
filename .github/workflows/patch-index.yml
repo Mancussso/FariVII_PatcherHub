@@ -31,7 +31,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add patch-index.json
+          git add patch-index.json index.html patch-update.js boundless-black-2/index.html boundless-black-2/applica-patch.html boundless-black-2/applica-patch-ios.html
           if ! git diff --cached --quiet; then
             git commit -m "Aggiorna indice automatico patch"
             git push origin HEAD:main

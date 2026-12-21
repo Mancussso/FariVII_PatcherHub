@@ -25,11 +25,13 @@ Premi **Run workflow** e lascia il branch `main`.
 | operation | test |
 | release_tag | boundless-1.1.0-v16 |
 | game | boundless-black-2 |
-| version | 1.1.0 v16 |
+| version | 1.1.0 |
 | publish_at | (vuoto per test) |
 | english_asset | (vuoto = inglese invariato) |
 | italian_asset | BB2_1.1.0_ITA_v16.bps |
 | definitive_asset | BB2_1.1.0_DEFINITIVE_v16.bps |
+
+Per Boundless, la versione visualizzata viene letta automaticamente dal nome della patch inglese (ad esempio `boundless-black-2-v1.2.0.xdelta`), anche in caso di caricamento diretto su main. Se il nome non contiene una versione a tre componenti, rimane l'ultima versione visualizzata. La revisione della traduzione non compare nel sito. Per gli altri giochi il campo `version` resta invariato.
 
 Premi Run workflow. Apri il run e verifica che sia verde. Il test scarica e
 verifica le patch, simula tutti gli aggiornamenti nel runner e non pubblica nulla.
