@@ -36,29 +36,94 @@
     ];
   }
   window.PatchCatalog = {load,entry,targets};
-  // iOS cards and matching instructions are populated from the very same catalog.
+  // Download the bytes, not a navigation response: Safari may otherwise
+  // save a GitHub error page or append ".html" to an XDelta filename.
+  async function fetchIOSPatch(item) {
+    if (!item.name.toLowerCase().endsWith('.'+item.format)) throw Error('Estensione patch non valida.');
+    for (const target of targets(item)) {
+      try {
+        const response = await fetch(target.url, {cache:'no-store'});
+        if (!response.ok || /(?:text\/html|application\/xhtml\+xml)/i.test(response.headers.get('content-type') || '')) {
+          throw Error('Risposta non valida');
+        }
+        const blob = await response.blob();
+        if (blob.size !== item.size) throw Error('Dimensione non valida');
+        const signature = new Uint8Array(await blob.slice(0,4).arrayBuffer());
+        const valid = item.format === 'bps'
+          ? signature.length === 4 && signature[0] === 66 && signature[1] === 80 && signature[2] === 83 && signature[3] === 49
+          : signature.length === 4 && signature[0] === 0xd6 && signature[1] === 0xc3 && signature[2] === 0xc4;
+        if (!valid) throw Error('Formato non valido');
+        // Explicit binary MIME type prevents Safari from treating it as HTML.
+        return new Blob([blob], {type:'application/octet-stream'});
+      } catch(e) {
+        console.warn('Download iOS non riuscito da '+target.label, e);
+      }
+    }
+    throw Error('Patch non disponibile o in aggiornamento. Riprova tra poco.');
+  }
+
   async function setupIOS() {
     const cards = [...document.querySelectorAll('a[data-patch]')];
     if (!cards.length) return;
+    let downloading = false;
+    function showItem(card, item) {
+      const key = card.dataset.patch;
+      card.querySelector('[data-patch-format]').textContent = item.format === 'bps' ? 'BPS' : 'XDelta';
+      document.querySelectorAll('[data-patch-filename="'+key+'"]').forEach(el => {el.textContent = item.name;});
+    }
     let catalog, error;
     try { catalog = await load(); } catch(e) { error = e; }
     for (const card of cards) {
       const key = card.dataset.patch;
+      const status = card.querySelector('span');
+      status.setAttribute('aria-live','polite');
+      let readyURL = null;
+      card.href = '#';
+      card.removeAttribute('aria-disabled');
+      card.removeAttribute('download');
       try {
         if (error) throw error;
-        const item = entry(catalog,key);
-        card.href = urlFor(root,item);
-        card.download = item.name;
-        card.removeAttribute('aria-disabled');
-        card.querySelector('[data-patch-format]').textContent = item.format === 'bps' ? 'BPS' : 'XDelta';
-        document.querySelectorAll('[data-patch-filename="'+key+'"]').forEach(el => {el.textContent = item.name;});
+        showItem(card, entry(catalog,key));
       } catch(e) {
-        card.removeAttribute('href');
-        card.setAttribute('aria-disabled','true');
-        card.querySelector('small').textContent = e.message;
-        card.querySelector('span').textContent = 'Patch non disponibile';
-        document.querySelectorAll('[data-patch-filename="'+key+'"]').forEach(el => {el.textContent = 'Patch non disponibile';});
+        status.textContent = 'Patch non disponibile · Riprova';
+        document.querySelectorAll('[data-patch-filename="'+key+'"]').forEach(el => {el.textContent = e.message;});
       }
+      card.addEventListener('click', async event => {
+        // A second real tap is also supported if Safari blocks the automatic save.
+        if (readyURL) return;
+        event.preventDefault();
+        if (downloading) return;
+        downloading = true;
+        card.setAttribute('aria-busy','true');
+        status.textContent = 'Verifica aggiornamenti…';
+        try {
+          // Re-read the catalog on every new download, even for an open tab.
+          const item = entry(await load(),key);
+          showItem(card,item);
+          status.textContent = 'Download e verifica in corso…';
+          const blob = await fetchIOSPatch(item);
+          readyURL = URL.createObjectURL(blob);
+          const savedURL = readyURL;
+          card.href = readyURL;
+          card.download = item.name;
+          status.textContent = 'File pronto · Scarica ↓';
+          setTimeout(() => {
+            URL.revokeObjectURL(savedURL);
+            if (readyURL === savedURL) {
+              readyURL = null;
+              card.href = '#';
+              card.removeAttribute('download');
+              status.textContent = 'Scarica patch ↓';
+            }
+          }, 120000);
+          card.click();
+        } catch(e) {
+          status.textContent = e.message + ' · Riprova';
+        } finally {
+          downloading = false;
+          card.removeAttribute('aria-busy');
+        }
+      });
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',setupIOS); else setupIOS();
