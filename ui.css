@@ -1,0 +1,93 @@
+/* FariVII PatcherHub — shared interface, v2.
+   Existing scripts, data attributes and visibility states remain untouched. */
+:root{color-scheme:dark;--ui-bg:#0d1017;--ui-surface:#151a24;--ui-inset:#10151e;--ui-line:#303747;--ui-text:#f2f5fa;--ui-muted:#b6c0d0;--ui-accent:#c9a7ff;--ui-ink:#17101e;--ui-radius:20px;--ui-gutter:clamp(16px,3vw,32px);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body[data-project="boundless"]{--ui-accent:#7dd8f5;--ui-ink:#08171d}
+body[data-project="gold"]{--ui-accent:#f5ca79;--ui-ink:#241706}
+body[data-project="platinum"]{--ui-accent:#ffa49f;--ui-ink:#2a1010}
+body[data-page]{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% 0%,color-mix(in srgb,var(--ui-accent) 9%,transparent),transparent 40%),var(--ui-bg);color:var(--ui-text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6;overflow-wrap:break-word}
+body[data-page] main{width:min(1180px,calc(100% - var(--ui-gutter)*2));padding:24px 0 42px;margin:0 auto}
+body[data-page] h1,body[data-page] h2,body[data-page] h3{line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
+body[data-page] h1{font-size:clamp(2rem,4.6vw,4rem);font-weight:780}
+body[data-page] h2{font-size:clamp(1.16rem,2vw,1.48rem);font-weight:750}
+body[data-page] p{line-height:1.65}
+body[data-page] .eyebrow{color:var(--ui-accent);letter-spacing:.065em;font-size:.75rem;font-weight:750}
+body[data-page] .brand{min-width:0;color:var(--ui-text);font-size:1rem;letter-spacing:-.025em;font-weight:750;display:flex;align-items:center;gap:12px}
+body[data-page] .brand img{width:42px;height:42px;flex:0 0 42px;border-radius:12px;object-fit:contain;border:1px solid var(--ui-line);background:var(--ui-inset)}
+body[data-page] .brand span{min-width:0}
+body[data-page] .hubbar,body[data-page="game"] header.top,body[data-page="tutorial"] header.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:0 0 16px;padding:0 0 18px;border-bottom:1px solid var(--ui-line)}
+body[data-page] .hubbar .hub-links{flex:1 1 540px;justify-content:flex-end}
+body[data-page] :is(.quick-nav,.hub-links,.navlinks){display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+body[data-page] .quick-nav{margin:0 0 26px;padding:6px;background:var(--ui-inset);border:1px solid var(--ui-line);border-radius:14px}
+body[data-page] :is(.quick-nav,.hub-links,.navlinks)>a,body[data-page] #pwaInstall{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 13px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--ui-muted);font:inherit;font-size:.86rem;font-weight:650;line-height:1.25;text-decoration:none;white-space:normal;transition:background .16s,border-color .16s,color .16s}
+body[data-page] :is(.quick-nav,.hub-links,.navlinks)>a:hover,body[data-page] #pwaInstall:hover{color:var(--ui-text);background:var(--ui-surface);border-color:var(--ui-line)}
+body[data-page] :is(.quick-nav,.hub-links,.navlinks)>a[aria-current="page"]{background:color-mix(in srgb,var(--ui-accent) 14%,var(--ui-inset));border-color:color-mix(in srgb,var(--ui-accent) 50%,var(--ui-line));color:var(--ui-accent);font-weight:750}
+body[data-page] #pwaInstall{border-color:var(--ui-line);color:var(--ui-text)}
+body[data-page] #pwaInstall[hidden],body[data-page] #pwaHelp[hidden]{display:none}
+body[data-page] .discord,body[data-page] .nav-discord{border-color:var(--ui-line);color:var(--ui-text);background:var(--ui-surface);border-radius:10px}
+body[data-page] :is(a,button,input,select,summary):focus-visible,body[data-page] .choice:focus-within{outline:2px solid var(--ui-accent);outline-offset:3px}
+body[data-page] .skip-to-content{position:absolute;left:16px;top:8px;z-index:10000;transform:translateY(-150%);padding:10px 16px;background:var(--ui-accent);color:var(--ui-ink);border-radius:8px;font-weight:800}
+body[data-page] .skip-to-content:focus{transform:none}
+body[data-page] .hero,body[data-page="patcher"] header.top{padding:clamp(22px,4vw,48px);margin:0 0 26px;gap:clamp(20px,4vw,48px);border:1px solid var(--ui-line);border-radius:26px;background:radial-gradient(ellipse at 95% 0%,color-mix(in srgb,var(--ui-accent) 13%,transparent),transparent 60%),var(--ui-surface);box-shadow:none}
+body[data-page="game"] .hero,body[data-page="tutorial"] .hero,body[data-page="patcher"] header.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center}
+body[data-page="ios"] .hero{display:block}
+body[data-page] .hero p,body[data-page="patcher"] .top p{color:var(--ui-muted);max-width:62ch;font-size:1rem}
+body[data-page] :is(.art,.hero-art){border:1px solid var(--ui-line);border-radius:16px;background:var(--ui-inset);box-shadow:none;object-fit:contain;max-height:340px}
+body[data-page="patcher"] .hero-art{height:clamp(170px,24vw,280px)}
+body[data-page="game"] .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+body[data-page] :is(.card,.tile,.info,.tutorial-panel){min-width:0;padding:clamp(18px,3vw,28px);border:1px solid var(--ui-line);border-radius:var(--ui-radius);background:var(--ui-surface);box-shadow:none}
+body[data-page] .card{margin:18px 0}
+body[data-page] .card h2{margin:0 0 14px}
+body[data-page] .tile{min-height:180px;transition:background .16s,border-color .16s,transform .16s}
+body[data-page] .tile:hover{background:color-mix(in srgb,var(--ui-accent) 5%,var(--ui-surface));border-color:var(--ui-accent);transform:translateY(-2px)}
+body[data-page] .tile p,body[data-page] .muted,body[data-page] .sub{color:var(--ui-muted)}
+body[data-page] .tile .go{color:var(--ui-accent);border-top:1px solid var(--ui-line);padding:12px 0 0;margin-top:auto}
+body[data-page="game"] .tile[href="applica-patch.html"]{border-color:color-mix(in srgb,var(--ui-accent) 60%,var(--ui-line));background:color-mix(in srgb,var(--ui-accent) 8%,var(--ui-surface))}
+body[data-page] .hero-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:12px;padding:10px 20px;background:var(--ui-accent);color:var(--ui-ink);font-weight:750;text-decoration:none;border-radius:11px}
+body[data-page] .hero-cta:hover{filter:brightness(1.08)}
+body[data-page] :is(.notice,.ios-notice){border:1px solid color-mix(in srgb,var(--ui-accent) 34%,var(--ui-line));border-radius:13px;background:color-mix(in srgb,var(--ui-accent) 6%,var(--ui-inset));padding:16px 18px;box-shadow:none}
+body[data-page] .ios-notice a,body[data-page] :is(.resource-link,.back-link,.text-link){color:var(--ui-accent)}
+body[data-page] .rom-warning{background:#251f15;border:1px solid #8e713f;border-left:4px solid #f5ca79;border-radius:13px}
+body[data-page] .filebox.drop{background:var(--ui-inset);border:2px dashed color-mix(in srgb,var(--ui-accent) 55%,var(--ui-line));border-radius:16px;padding:clamp(14px,3vw,24px);transition:border-color .15s,background .15s}
+body[data-page] .filebox.drop:hover,body[data-page] .filebox.drop.drag{border-color:var(--ui-accent);background:color-mix(in srgb,var(--ui-accent) 8%,var(--ui-inset))}
+body[data-page] .filebox.drop input[type=file]::file-selector-button{display:block;width:100%;min-height:48px;margin:0 0 12px;padding:12px;background:var(--ui-surface);border:1px solid var(--ui-line);border-radius:10px;color:var(--ui-text);font-weight:750}
+body[data-page] .filename{color:var(--ui-muted)}
+body[data-page] :is(.choices,.choices.language-choice){gap:12px;margin:16px 0}
+body[data-page] :is(.choices,.choices.language-choice) .choice{min-height:104px;padding:18px;border:1px solid var(--ui-line);background:var(--ui-inset);border-radius:14px;box-shadow:none}
+body[data-page] :is(.choices,.choices.language-choice) .choice:has(input:checked){border-color:var(--ui-accent);background:color-mix(in srgb,var(--ui-accent) 10%,var(--ui-inset));box-shadow:inset 0 0 0 1px var(--ui-accent)}
+body[data-page] .choice input{accent-color:var(--ui-accent);width:18px;height:18px;flex-shrink:0}
+body[data-page] .choice small{color:var(--ui-muted)}
+body[data-page] :is(#applyBtn,#patchBtn,.primary){min-height:54px;border-radius:12px;background:var(--ui-accent);color:var(--ui-ink);font-weight:800;box-shadow:none;border:1px solid transparent}
+body[data-page] :is(#applyBtn,#patchBtn,.primary):disabled{background:var(--ui-surface);color:#909bad;border-color:var(--ui-line);opacity:1;cursor:not-allowed}
+body[data-page] button:is(.secondary,.danger){min-height:44px;border-radius:10px;box-shadow:none}
+body[data-page] button.secondary{background:var(--ui-inset);border:1px solid var(--ui-line);color:var(--ui-text)}
+body[data-page] .progress-track{height:11px;background:var(--ui-line)}
+body[data-page] .progress-bar{background:var(--ui-accent)}
+body[data-page] .status:not(.error):not(.bad):not(.good):not(.success){color:var(--ui-muted);background:var(--ui-inset);border-color:var(--ui-line)}
+body[data-page] .tag{background:color-mix(in srgb,var(--ui-accent) 13%,var(--ui-inset));color:var(--ui-accent);font-variant-numeric:tabular-nums}
+body[data-page] .downloads{gap:14px}
+body[data-page] .download{min-width:0;min-height:155px;border:1px solid var(--ui-line);border-radius:14px;padding:18px;background:var(--ui-inset);color:var(--ui-text)}
+body[data-page] .download[aria-disabled=true]{cursor:default}
+body[data-page] .download:not([aria-disabled=true]):hover{border-color:var(--ui-accent);background:color-mix(in srgb,var(--ui-accent) 7%,var(--ui-inset))}
+body[data-page] .download span{margin-top:auto;color:var(--ui-accent)}
+body[data-page] .download small,body[data-page] .step p{color:var(--ui-muted)}
+body[data-page] .step{border:1px solid var(--ui-line);border-radius:14px;background:var(--ui-inset);padding:16px;grid-template-columns:auto minmax(0,1fr)}
+body[data-page] .num{background:color-mix(in srgb,var(--ui-accent) 17%,var(--ui-inset));color:var(--ui-accent);border-radius:10px}
+body[data-page] code{overflow-wrap:anywhere;white-space:normal;background:var(--ui-inset);border:1px solid var(--ui-line);color:var(--ui-text);border-radius:5px;padding:2px 6px}
+body[data-page="tutorial"] .card a{color:var(--ui-accent);text-underline-offset:3px}
+body[data-page] :is(.site-footer,footer,.foot,.by-credit){color:var(--ui-muted)}
+body[data-page="hub"] .topbar{width:min(1180px,calc(100% - var(--ui-gutter)*2));min-height:72px;border-bottom:1px solid var(--ui-line);flex-wrap:wrap}
+body[data-page="hub"] main>header{text-align:left;padding:clamp(28px,6vw,76px);margin:0 0 36px;background:radial-gradient(ellipse at 85% 20%,#6a409f30,transparent 65%),var(--ui-surface);border:1px solid var(--ui-line);box-shadow:none}
+body[data-page="hub"] main>header h1{font-size:clamp(2.4rem,5.1vw,4.5rem);max-width:15ch;margin:12px 0}
+body[data-page="hub"] .intro{margin:0;max-width:58ch;color:var(--ui-muted)}
+body[data-page="hub"] .gradient-title{background:none;-webkit-text-fill-color:initial;color:var(--ui-accent)}
+body[data-page="hub"] .games{gap:18px;max-width:none}
+body[data-page="hub"] .game{display:flex;flex-direction:column;border-radius:20px;background:var(--ui-surface);border:1px solid var(--ui-line);box-shadow:none}
+body[data-page="hub"] .game img{aspect-ratio:4/5;padding:12px;background:radial-gradient(ellipse,color-mix(in srgb,var(--accent) 15%,var(--ui-inset)),var(--ui-inset));object-fit:contain}
+body[data-page="hub"] .game-info{display:flex;flex-direction:column;flex:1;padding:20px;background:var(--ui-surface)}
+body[data-page="hub"] .game-info h2{font-size:1.2rem}
+body[data-page="hub"] .game-info p{color:var(--ui-muted);margin-bottom:20px}
+body[data-page="hub"] .action{margin-top:auto}
+body[data-page="hub"] .credits{text-align:left;padding:24px;background:var(--ui-surface);border:1px solid var(--ui-line)}
+@media(max-width:850px){body[data-page] .hubbar .hub-links{flex:1 1 100%;justify-content:flex-start}body[data-page="hub"] .games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){body[data-page] main{padding-top:16px}body[data-page] .hubbar{align-items:flex-start}body[data-page] :is(.hub-links,.quick-nav,.navlinks){justify-content:flex-start;gap:4px}body[data-page] :is(.hub-links,.quick-nav,.navlinks)>a,body[data-page] #pwaInstall{padding:8px 10px;font-size:.82rem}body[data-page="game"] .hero,body[data-page="tutorial"] .hero,body[data-page="patcher"] header.top{grid-template-columns:1fr}body[data-page] .hero,body[data-page="patcher"] header.top{padding:20px}body[data-page] :is(.art,.hero-art){max-height:260px}body[data-page="game"] .grid,body[data-page="hub"] .games{grid-template-columns:1fr}body[data-page] .tile{min-height:155px}body[data-page="hub"] .game img{aspect-ratio:4/3}body[data-page="hub"] .topbar{padding:12px 0;gap:10px}body[data-page="hub"] .navlinks a:not(.nav-discord){display:inline-flex}body[data-page="hub"] .section-heading{max-width:none}body[data-page="hub"] main>header{padding:26px 20px}body[data-page] .download{min-height:130px}}
+@media(prefers-reduced-motion:reduce){body[data-page] *,body[data-page] *::before,body[data-page] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

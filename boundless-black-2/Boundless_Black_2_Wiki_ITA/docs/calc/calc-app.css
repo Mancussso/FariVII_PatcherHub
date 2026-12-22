@@ -1439,3 +1439,9 @@ body.c-bd-side .c-wrap { max-width: 100%; }
 }
 .c-lr-chip b { color: var(--muted); font-weight: 600; }
 .c-lr-chip.boosted { color: #f5b04c; }
+
+/* Match the Hub and wiki palette without disturbing calculator controls. */
+:root{--bg:#0d1017;--card:#151a24;--ink:#f2f5fa;--muted:#b6c0d0;--line:#303747;--head:#1e2836;--soft:#1c2330;--accent:#7dd8f5;--fill:#22658a}
+.c-top{background:var(--card);border-bottom-color:var(--line)}
+:where(a,button,input,select,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
