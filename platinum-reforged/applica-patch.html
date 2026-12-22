@@ -209,10 +209,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .ios-notice a:hover{background:var(--panel2);text-decoration:underline}
 @media(max-width:720px){.ios-notice{padding:14px;margin-bottom:20px}.ios-notice a{width:100%}}
 </style>
-<link rel="manifest" href="../manifest.webmanifest"><style>#pwaInstall{font:inherit;font-weight:700;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;padding:8px 12px;cursor:pointer;white-space:nowrap}#pwaHelp{position:fixed;top:80px;right:12px;z-index:9999;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:16px;border:1px solid #a68ae8;border-radius:12px;background:#20182e;color:#fff;box-shadow:0 8px 30px #0008;line-height:1.5}#pwaInstall[hidden],#pwaHelp[hidden]{display:none}</style></head>
-<body>
-<main>
-<div class="hubbar"><a class="brand" href="../index.html"><img src="../images/Favicon%20Platinum%20Reforged%20ITA.jpg?v=20261216" alt=""><span>FariVII PatcherHub</span></a><nav class="hub-links"><a href="index.html">Home</a><a href="applica-patch-ios.html">iOS</a><a href="https://smoldice.github.io/platinum-reforged-anvil/" target="_blank" rel="noopener noreferrer">Wiki ↗</a>
+<link rel="manifest" href="../manifest.webmanifest"><style>#pwaInstall{font:inherit;font-weight:700;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;padding:8px 12px;cursor:pointer;white-space:nowrap}#pwaHelp{position:fixed;top:80px;right:12px;z-index:9999;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:16px;border:1px solid #a68ae8;border-radius:12px;background:#20182e;color:#fff;box-shadow:0 8px 30px #0008;line-height:1.5}#pwaInstall[hidden],#pwaHelp[hidden]{display:none}</style><link rel="stylesheet" href="../ui.css?v=2">
+</head>
+<body data-page="patcher" data-project="platinum">
+<a class="skip-to-content" href="#main-content">Vai al contenuto</a>
+<main id="main-content" tabindex="-1">
+<div class="hubbar"><a class="brand" href="../index.html"><img src="../images/Favicon%20Platinum%20Reforged%20ITA.jpg?v=20261216" alt=""><span>FariVII PatcherHub</span></a><nav class="hub-links" aria-label="Navigazione del progetto"><a href="index.html">Home</a><a href="applica-patch.html" aria-current="page">Applica patch</a><a href="applica-patch-ios.html">iOS</a><a href="https://smoldice.github.io/platinum-reforged-anvil/" target="_blank" rel="noopener noreferrer">Wiki ↗</a>
 <a href="tutorial.html">Tutorial</a><a href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a><button id="pwaInstall" type="button">Installa app</button></nav></div>
 <header class="top"><div><div class="eyebrow">Platinum Reforged · Traduzione italiana · v0.7.3</div><h1>Prepara la tua ROM.</h1><p>Carica una copia pulita e non modificata di Pokémon Platino, compatibile con il progetto. Deve essere la ROM originale, senza traduzioni, patch o altre modifiche: il patcher partirà da quella e applicherà automaticamente le patch necessarie.</p></div><img class="hero-art" src="../images/Artwork%20Platinum%20Reforged%20ITA.png" alt="Artwork di Pokémon Platinum Reforged"></header>
 <section class="card">
@@ -224,7 +226,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
  <div class="rom-warning"><strong>ATTENZIONE: devi caricare la ROM originale, senza modifiche.</strong><p><strong>PER ROM ORIGINALE INTENDIAMO PLATINUM REV0, NON PLATINUM REFORGED.</strong></p><p>Serve una copia pulita del gioco base, identica a quella di partenza: non deve essere già tradotta, patchata, modificata o personalizzata in alcun modo. Non caricare una ROM che hai già elaborato con altre patch o hack. Il sito applicherà tutte le modifiche necessarie partendo da zero.</p><p><strong>In breve:</strong> seleziona il file .nds originale, mai modificato. Se lo carichi in formato ZIP, all'interno deve esserci quella stessa ROM pulita.</p></div>
  <label class="filebox drop" for="rom"><input id="rom" type="file" accept=".nds,.zip,application/octet-stream"><div id="selected" class="filename">Nessuna ROM selezionata</div></label>
  <div class="row"><button id="saveRomBtn" class="secondary" type="button" disabled>Salva ROM su questo dispositivo</button><button id="removeRomBtn" class="danger" type="button" disabled>Elimina ROM salvata</button></div>
- <div id="romStatus" class="status">La ROM rimane sul dispositivo: non viene caricata su GitHub.</div>
+ <div id="romStatus" class="status" role="status" aria-live="polite">La ROM rimane sul dispositivo: non viene caricata su GitHub.</div>
 </section>
 <section class="card">
  <h2>2. Scegli la versione</h2>
@@ -234,7 +236,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   <label class="choice"><input type="radio" name="outputLanguage" value="ita" checked><span><strong>Platinum Reforged ITA</strong><small>ROM originale → inglese → italiano</small></span></label>
  </div>
  <button id="patchBtn" class="primary" type="button" data-format="pipeline" data-suffix="_ITA" disabled>Applica la versione selezionata</button>
- <div id="status" class="status">Carica o recupera una ROM salvata. Scegli la versione da applicare.</div>
+ <div id="status" class="status" role="status" aria-live="polite">Carica o recupera una ROM salvata. Scegli la versione da applicare.</div>
  <div id="progressWrap" class="progress-wrap" aria-live="polite"><div class="progress-heading"><span id="progressText">Preparazione…</span><span id="progressPercent">0%</span></div><div class="progress-track"><div id="progressBar" class="progress-bar"></div></div></div>
 </section>
 <p class="foot">Pokémon Platinum Reforged è una ROM hack di Smoldice. Traduzione italiana a cura di Farivii. Il sito distribuisce patch, non file ROM. Pokémon appartiene ai rispettivi proprietari.</p>

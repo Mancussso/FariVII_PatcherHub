@@ -72,10 +72,12 @@ header .intro{max-width:570px}.discord{border-radius:12px}
 <meta name="apple-mobile-web-app-capable" content="yes">
 
 <style>#pwaInstall{font:inherit;font-weight:700;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;padding:8px 12px;cursor:pointer;white-space:nowrap}#pwaHelp{position:fixed;top:80px;right:12px;z-index:9999;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:16px;border:1px solid #a68ae8;border-radius:12px;background:#20182e;color:#fff;box-shadow:0 8px 30px #0008;line-height:1.5}#pwaInstall[hidden],#pwaHelp[hidden]{display:none}</style>
+<link rel="stylesheet" href="ui.css?v=2">
 </head>
-<body>
+<body data-page="hub" data-project="hub">
+<a class="skip-to-content" href="#main-content">Vai al contenuto</a>
   <nav class="topbar" aria-label="Navigazione principale"><a class="brand" href="./"><img src="images/Favicon%20FariVII.png?v=20261218" alt=""> <span>FariVII <b>PatcherHub</b></span></a><div class="navlinks"><a href="#progetti">Progetti</a><a href="#crediti">Crediti</a><a class="nav-discord" href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a><button id="pwaInstall" type="button">Installa app</button></div></nav>
-  <main class="wrap">
+  <main class="wrap" id="main-content" tabindex="-1">
     <header>
       <div class="eyebrow">FariVII · Italian patches</div>
       <h1>La tua prossima<br><span class="gradient-title">avventura Pokémon.</span></h1>
@@ -84,7 +86,7 @@ header .intro{max-width:570px}.discord{border-radius:12px}
     
 </header>
 
-    <div class="section-heading" id="progetti"><div><div class="eyebrow">Esplora la raccolta</div><h2>Scegli la tua avventura</h2></div><span class="count">03 PROGETTI</span></div>
+    <div class="section-heading" id="progetti"><div><div class="eyebrow">Esplora la raccolta</div><h2>Scegli la tua avventura</h2></div></div>
     <section class="games" aria-label="Progetti disponibili">
       <a class="game available blue" href="boundless-black-2/index.html">
         <span class="version">v1.1.0</span>

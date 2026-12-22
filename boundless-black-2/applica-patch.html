@@ -121,10 +121,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 </style>
 <link rel="manifest" href="../manifest.webmanifest">
 <style>#pwaInstall{font:inherit;font-weight:700;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;padding:8px 12px;cursor:pointer;white-space:nowrap}#pwaHelp{position:fixed;top:80px;right:12px;z-index:9999;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:16px;border:1px solid #a68ae8;border-radius:12px;background:#20182e;color:#fff;box-shadow:0 8px 30px #0008;line-height:1.5}#pwaInstall[hidden],#pwaHelp[hidden]{display:none}</style>
+<link rel="stylesheet" href="../ui.css?v=2">
 </head>
-<body>
-<main>
-<div class="hubbar"><a class="brand" href="../index.html"><img src="../images/Favicon%20Boundless%20Black%202%20ITA.png?v=20261216" alt=""><span>FariVII PatcherHub</span></a><nav class="hub-links"><a href="index.html">Home</a><a href="Boundless_Black_2_Wiki_ITA/docs/it/" target="_blank" rel="noopener noreferrer">Wiki ↗</a><a href="tutorial.html">Tutorial</a><a href="applica-patch-ios.html">iOS</a><a href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a><button id="pwaInstall" type="button">Installa app</button></nav></div>
+<body data-page="patcher" data-project="boundless">
+<a class="skip-to-content" href="#main-content">Vai al contenuto</a>
+<main id="main-content" tabindex="-1">
+<div class="hubbar"><a class="brand" href="../index.html"><img src="../images/Favicon%20Boundless%20Black%202%20ITA.png?v=20261216" alt=""><span>FariVII PatcherHub</span></a><nav class="hub-links" aria-label="Navigazione del progetto"><a href="index.html">Home</a><a href="applica-patch.html" aria-current="page">Applica patch</a><a href="Boundless_Black_2_Wiki_ITA/docs/it/" target="_blank" rel="noopener noreferrer">Wiki ↗</a><a href="tutorial.html">Tutorial</a><a href="applica-patch-ios.html">iOS</a><a href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a><button id="pwaInstall" type="button">Installa app</button></nav></div>
 <header class="top"><div><div class="eyebrow">Boundless Black 2 · versione 1.1.0</div><h1>Prepara la tua ROM.</h1><p>Carica una copia pulita e non modificata di Pokémon Nero 2 / Black 2. Deve essere la ROM originale, senza traduzioni, patch o altre modifiche: il patcher partirà da quella e applicherà automaticamente tutti i passaggi necessari.</p></div><img class="hero-art" src="../images/Artwork%20Boundless%20Black%202%20ITA.png" alt="Artwork di Pokémon Boundless Black 2"></header>
 <section class="card">
  <div class="row"><h2>1. ROM originale</h2><span class="tag" id="savedTag">Controllo memoria…</span></div>
@@ -135,7 +137,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
  <div class="rom-warning"><strong>ATTENZIONE: devi caricare la ROM originale, senza modifiche.</strong><p><strong>PER ROM ORIGINALE INTENDIAMO BLACK 2 (USA,EUROPE), NON BOUNDLESS BLACK 2.</strong></p><p>Serve una copia pulita del gioco base, identica a quella di partenza: non deve essere già tradotta, patchata, modificata o personalizzata in alcun modo. Non caricare una ROM che hai già elaborato con altre patch o hack. Il sito applicherà tutte le modifiche necessarie partendo da zero.</p><p><strong>In breve:</strong> seleziona il file .nds originale, mai modificato. Se lo carichi in formato ZIP, all'interno deve esserci quella stessa ROM pulita.</p></div>
  <label class="filebox drop" for="romFile"><input id="romFile" type="file" accept=".nds,.zip,application/octet-stream"><div id="romName" class="filename">Nessuna ROM salvata</div></label>
  <div class="row"><button id="saveBtn" class="secondary" type="button" disabled>Salva ROM su questo dispositivo</button><button id="removeBtn" class="danger" type="button">Elimina ROM salvata</button></div>
- <div id="romStatus" class="status">La ROM rimane sul dispositivo: non viene caricata su GitHub.</div>
+ <div id="romStatus" class="status" role="status" aria-live="polite">La ROM rimane sul dispositivo: non viene caricata su GitHub.</div>
 </section>
 <section class="card">
  <h2>2. Scegli la versione</h2>
@@ -147,7 +149,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
  </div>
  <div class="definitive-info-row"><button type="button" class="definitive-info-link" id="definitiveInfo" aria-haspopup="dialog" aria-controls="definitiveDialog"><span aria-hidden="true">ⓘ</span> Scopri le funzionalità della DEFINITIVE</button></div>
  <button id="applyBtn" type="button" disabled>Applica la versione selezionata</button>
- <div id="status" class="status">Carica o recupera una ROM salvata per iniziare.</div>
+ <div id="status" class="status" role="status" aria-live="polite">Carica o recupera una ROM salvata per iniziare.</div>
 </section>
 <p class="foot">Le patch vengono applicate direttamente nel browser. La ROM resta sul tuo dispositivo e non viene caricata su un server.</p>
 </main>

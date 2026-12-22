@@ -728,3 +728,14 @@ img:is([src$="/008db9ad19bacbd0.png"],
  [src$="/shiny/962-2.png"],
  [src$="/shiny/962-3.png"]){width:64px;height:64px;object-fit:contain}
 /* End BB2 sprite audit v2. */
+
+/* FariVII shared visual language — keep wiki layout, filters and pixel art intact. */
+:root{--bg:#0d1017;--card:#151a24;--ink:#f2f5fa;--muted:#b6c0d0;--line:#303747;--head:#1e2836;--bar:#10151e;--bar-ink:#f2f5fa;--soft:#1c2330;--pic:#1c2330;--accent:#7dd8f5;--fill:#22658a}
+body{line-height:1.5}
+header.topbar{border-bottom:1px solid var(--line);box-shadow:none}
+.tabs{border-radius:14px;scrollbar-width:thin}
+.tabs button,.tabs a{min-height:30px;display:inline-flex;align-items:center}
+.tabs button[aria-selected="true"],.tabs a[aria-selected="true"]{font-weight:800}
+:where(a,button,input,select,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.route,.keyitems,.secret{border-radius:16px;box-shadow:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
