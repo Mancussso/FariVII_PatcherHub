@@ -537,8 +537,13 @@ function editArm(){
     }
     if(+options.shiny){
       const at=locate('5840120c48405040082801d20120704700207047')+8;
-      check([512,1024,2048,4096].includes(+options.shiny),'shiny');
-      code[at]=65536/+options.shiny;
+      check([64,128,256,512,1024,2048,4096].includes(+options.shiny),'shiny');
+      if(+options.shiny<=256){
+        // Thumb: LSR r0,r0,#8/9/10; BNE false. Equivalent to unsigned XOR < 256/512/1024.
+        const shift=16-Math.log2(+options.shiny);
+        put(code,at,0x0800|(shift<<6));
+        put(code,at+2,0xd101);
+      }else code[at]=65536/+options.shiny;
       report.push('Probabilità shiny per tentativo · 1/'+options.shiny);
     }
     if(options.tm){
