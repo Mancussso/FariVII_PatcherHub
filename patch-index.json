@@ -8,18 +8,18 @@
       "sha": "716b91216c7b4d75230a4ccce43c3e5f34165d55"
     },
     "ITALIANO": {
-      "path": "boundless-black-2/PATCH/ITALIANO/BB2_1.1.0_ITA.bps",
-      "name": "BB2_1.1.0_ITA.bps",
-      "format": "bps",
-      "size": 8092842,
-      "sha": "869b4432da4e5d6b1cf5e56bebd4c12c3226d0a6"
+      "path": "boundless-black-2/PATCH/ITALIANO/BB2 STANDARD 1.1.0 ITA.xdelta",
+      "name": "BB2 STANDARD 1.1.0 ITA.xdelta",
+      "format": "xdelta",
+      "size": 8031128,
+      "sha": "b54d63e4bbf9178140bb2853c9b0d28f6576f39b"
     },
     "DEFINITIVE": {
-      "path": "boundless-black-2/PATCH/DEFINITIVE/BB2_1.1.0_DEFINITIVE_RADIANT.xdelta",
-      "name": "BB2_1.1.0_DEFINITIVE_RADIANT.xdelta",
+      "path": "boundless-black-2/PATCH/DEFINITIVE/BB2 DEFINITIVE ITA 1.1.0.xdelta",
+      "name": "BB2 DEFINITIVE ITA 1.1.0.xdelta",
       "format": "xdelta",
-      "size": 68771872,
-      "sha": "a7fcd7c5c5d25ece6eae7fb29c2191d5e396736b"
+      "size": 68771897,
+      "sha": "2b4e9157b97aedea788d7fe6d398e6428b88ef4e"
     }
   },
   "heartfelt-gold": {
