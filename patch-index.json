@@ -15,11 +15,11 @@
       "sha": "b54d63e4bbf9178140bb2853c9b0d28f6576f39b"
     },
     "DEFINITIVE": {
-      "path": "boundless-black-2/PATCH/DEFINITIVE/BB2 DEFINITIVE 1.1.0.xdelta",
-      "name": "BB2 DEFINITIVE 1.1.0.xdelta",
-      "format": "xdelta",
-      "size": 24954588,
-      "sha": "7fd1e44375533c221f6d4e764f2a156460239d3e"
+      "path": "boundless-black-2/PATCH/DEFINITIVE/BB2 DEFINITIVE 1.1.0.bps",
+      "name": "BB2 DEFINITIVE 1.1.0.bps",
+      "format": "bps",
+      "size": 22747794,
+      "sha": "b24af84272d7bc4ff1667de9c9a301898993be4d"
     }
   },
   "heartfelt-gold": {
