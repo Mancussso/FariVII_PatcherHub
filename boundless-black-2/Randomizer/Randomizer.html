@@ -1451,7 +1451,7 @@ const checks=[...form.querySelectorAll('input[type=checkbox]')],selects=[...form
 function applySettings(options){
   resetDownload();
   for(const x of checks)x.checked=options[x.name]==='on';
-  for(const x of selects)x.value=options[x.name]??'0';
+  for(const x of selects)x.value=x.name==='shiny'?(String(options.shiny??'512')==='0'?'8192':String(options.shiny??'512')):(options[x.name]??'0');
   explainBalance();
 }
 el('clear').onclick=()=>applySettings({});
