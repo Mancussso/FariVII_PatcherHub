@@ -310,11 +310,11 @@ async function downloadPatch(info,index,total){
    const response=await fetch(target.url,{cache:'no-store'});
    if(!response.ok)throw new Error('HTTP '+response.status);
    let buffer;
-   if(!response.body)buffer=await response.arrayBuffer();
+   if(!response.body||typeof response.body.getReader!=='function')buffer=await response.arrayBuffer();
    else{
-    const reader=response.body.getReader(),chunks=[];let loaded=0,lastPaint=0,lastTime=performance.now(),lastBytes=0;
+    const reader=response.body.getReader(),joined=new Uint8Array(info.size);let loaded=0,lastPaint=0,lastTime=performance.now(),lastBytes=0;
     while(true){
-     const part=await reader.read();if(part.done)break;chunks.push(part.value);loaded+=part.value.length;
+     const part=await reader.read();if(part.done)break;if(loaded+part.value.length>joined.length){await reader.cancel();throw Error('Dimensione patch superiore a quella prevista');}joined.set(part.value,loaded);loaded+=part.value.length;
      const now=performance.now();
      if(now-lastPaint>250||!lastPaint){
       const mb=(loaded/1048576).toFixed(1),rawLength=Number(response.headers.get('content-length'))||0,totalText=rawLength?(rawLength/1048576).toFixed(1):'?';
@@ -323,7 +323,7 @@ async function downloadPatch(info,index,total){
       lastPaint=now;lastTime=now;lastBytes=loaded;
      }
     }
-    const joined=new Uint8Array(loaded);let offset=0;for(const chunk of chunks){joined.set(chunk,offset);offset+=chunk.length;}buffer=joined.buffer;
+    if(loaded!==joined.length)throw Error('Download incompleto: ricevuti '+loaded+' byte, attesi '+joined.length);buffer=joined.buffer;
    }
    if(buffer.byteLength!==info.size)throw Error('Download incompleto: '+info.name);
    const signature=new Uint8Array(buffer,0,Math.min(buffer.byteLength,4));
@@ -372,7 +372,8 @@ $('applyBtn').onclick=async()=>{
    setStatus(stages[i].name+' applicata correttamente. Proseguo con il passaggio successivo…','good');
   }
   const chosenName=stages[stages.length-1].path.split('/').pop().replace(/\.(bps|xdelta)$/i,'');
-  const blob=new Blob([buffer],{type:'application/octet-stream'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  setStatus('Preparazione del download della ROM…');
+  const blob=new Blob([buffer],{type:'application/octet-stream'});buffer=null;const url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download=chosenName+'.nds';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
   setStatus('Completato! '+chosenName+' è stata generata e il download è partito.','good');
  }catch(e){console.error(e);setStatus('Errore: '+e.message,'bad')}

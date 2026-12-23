@@ -1388,9 +1388,11 @@ form.onsubmit=async event=>{
   try{
     const problem=configurationError(options);if(problem)throw Error(problem);
     if(!seed || !Object.entries(options).some(([k,v])=>!['classic','exclude','balance','trainerBalance','wildGlobal','wildProgressive','starterPool','starterBan','starterBase','starterThree','starterBalanced','starterCustom','starterPick1','starterPick2','starterPick3','starterAttack','starterStab','wildAll','wildForms','wildTheme','wildLegend','evoBst','challengeType'].includes(k)&&v!=='0')) throw Error('Inserisci un codice e scegli almeno una modifica. Per escludere i leggendari, attiva anche i selvatici, gli incontri fissi o le squadre.');
-    if(!/\.nds$/i.test(file.name)||file.size!==536870912) throw Error('Scegli il file .nds da 512 MB che hai ottenuto dopo la traduzione.');
+    if(!file||!/\.nds$/i.test(file.name)||file.size!==536870912) throw Error('Scegli il file .nds da 512 MB che hai ottenuto dopo la traduzione.');
     el('status').textContent='Sto preparando la tua ROM…';
-    const buffer=await file.arrayBuffer();
+    let buffer=await file.arrayBuffer();
+    el('status').textContent='Randomizzazione in corso…';
+    await new Promise(resolve=>setTimeout(resolve,0));
     const log=[];
     const report=randomize(buffer, options, seed,log);
     const starterNames=STARTER_NAMES;
@@ -1409,7 +1411,10 @@ form.onsubmit=async event=>{
     spoiler.href=URL.createObjectURL(new Blob(['Boundless Black 2 · Beta 7\n'+file.name+'\nSeed '+seed+'\n'+JSON.stringify(options)+'\n'+report.join('\n')+'\n\nID interni e byte decimali, in ordine di archivio\n'+log.join('\n')],{type:'text/plain;charset=utf-8'}));
     spoiler.download='BB2_spoiler.txt';
     spoiler.hidden=false;
+    el('status').textContent='Preparazione del download della ROM…';
+    await new Promise(resolve=>setTimeout(resolve,0));
     save.href=URL.createObjectURL(new Blob([buffer],{type:'application/octet-stream'}));
+    buffer=null;
     save.download=file.name.slice(0,-4)+'_random_'+seed.replace(/[^a-z0-9_-]/gi,'_')+'.nds';
     save.hidden=false;
     el('status').textContent='La ROM è pronta. Avviala dal menu iniziale del gioco. Evita i salvataggi rapidi di altre ROM.';

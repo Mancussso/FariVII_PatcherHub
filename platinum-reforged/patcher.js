@@ -112,11 +112,11 @@ async function getPatch(path,stage,index,total){
    status('Download '+index+'/'+total+': '+stage.name+' · '+target.label+'…');
    const response=await fetch(target.url,{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);
    let buffer;
-   if(!response.body)buffer=await response.arrayBuffer();
+   if(!response.body||typeof response.body.getReader!=='function')buffer=await response.arrayBuffer();
    else{
-    const reader=response.body.getReader(),chunks=[];let loaded=0,lastPaint=0,lastTime=performance.now(),lastBytes=0;
+    const reader=response.body.getReader(),joined=new Uint8Array(stage.size);let loaded=0,lastPaint=0,lastTime=performance.now(),lastBytes=0;
     while(true){
-     const part=await reader.read();if(part.done)break;chunks.push(part.value);loaded+=part.value.length;
+     const part=await reader.read();if(part.done)break;if(loaded+part.value.length>joined.length){await reader.cancel();throw Error('Dimensione patch superiore a quella prevista');}joined.set(part.value,loaded);loaded+=part.value.length;
      const now=performance.now();
      if(now-lastPaint>250||!lastPaint){
       const speed=((loaded-lastBytes)/1048576/Math.max((now-lastTime)/1000,.001)).toFixed(1),current=(loaded/1048576).toFixed(1),length=Number(response.headers.get('content-length'))||0,totalMb=length?(length/1048576).toFixed(1):'?';
@@ -125,7 +125,7 @@ async function getPatch(path,stage,index,total){
       lastPaint=now;lastTime=now;lastBytes=loaded;
      }
     }
-    const joined=new Uint8Array(loaded);let offset=0;for(const chunk of chunks){joined.set(chunk,offset);offset+=chunk.length;}buffer=joined.buffer;
+    if(loaded!==joined.length)throw Error('Download incompleto: ricevuti '+loaded+' byte, attesi '+joined.length);buffer=joined.buffer;
    }
    if(buffer.byteLength!==stage.size)throw Error('Download incompleto o file non valido: '+stage.name+' · ricevuti '+buffer.byteLength+' byte, attesi '+stage.size+'.');
    return buffer;
@@ -136,7 +136,7 @@ async function getPatch(path,stage,index,total){
 
 function apply(buffer,patch,stage,index){return new Promise((resolve,reject)=>{worker.onmessage=e=>{const d=e.data;if(d.type==='progress')progress(stage.name+' · '+d.text,Math.min(96,Math.round(index*50+d.percent*.48)));else if(d.type==='done')resolve({buffer:d.buffer});else if(d.type==='error')reject(Error(d.message));};worker.onerror=e=>reject(Error(e.message||'Errore nel motore di patch.'));worker.postMessage({source:buffer,patch,format:stage.format,sourceName:stage.sourceName},[buffer,patch]);});}
 button.addEventListener('click',async()=>{if(running||!selected)return;running=true;button.disabled=true;button.textContent='Applicazione in corso…';$('progressWrap').style.display='block';worker=new Worker(workerUrl);
-try{let buffer=await selected.arrayBuffer();status('Ricerca delle patch aggiornate…');const catalog=await PatchCatalog.load();const selectedStages=(chosenLanguage()==='eng'?stages.slice(0,1):stages).map(stage=>({...stage,...PatchCatalog.entry(catalog,stage.key),name:stage.name}));for(let i=0;i<selectedStages.length;i++){progress('Download '+selectedStages[i].name+'…',i*50+2);const patch=await getPatch(selectedStages[i].path,selectedStages[i],i+1,selectedStages.length);const result=await apply(buffer,patch,selectedStages[i],i);buffer=result.buffer;}resultUrl=URL.createObjectURL(new Blob([buffer],{type:'application/octet-stream'}));completed=true;const downloadLink=document.createElement('a');downloadLink.href=resultUrl;downloadLink.download=selectedStages[selectedStages.length-1].path.split('/').pop().replace(/\.(bps|xdelta)$/i,'.nds');document.body.append(downloadLink);downloadLink.click();downloadLink.remove();progress('Operazione completata.',100);status('Completato! Il download di Platinum Reforged è stato avviato automaticamente.','success');button.textContent='Download avviato';button.disabled=true;}
+try{let buffer=await selected.arrayBuffer();status('Ricerca delle patch aggiornate…');const catalog=await PatchCatalog.load();const selectedStages=(chosenLanguage()==='eng'?stages.slice(0,1):stages).map(stage=>({...stage,...PatchCatalog.entry(catalog,stage.key),name:stage.name}));for(let i=0;i<selectedStages.length;i++){progress('Download '+selectedStages[i].name+'…',i*50+2);const patch=await getPatch(selectedStages[i].path,selectedStages[i],i+1,selectedStages.length);const result=await apply(buffer,patch,selectedStages[i],i);buffer=result.buffer;}status('Preparazione del download della ROM…');resultUrl=URL.createObjectURL(new Blob([buffer],{type:'application/octet-stream'}));buffer=null;completed=true;const downloadLink=document.createElement('a');downloadLink.href=resultUrl;downloadLink.download=selectedStages[selectedStages.length-1].path.split('/').pop().replace(/\.(bps|xdelta)$/i,'.nds');document.body.append(downloadLink);downloadLink.click();downloadLink.remove();progress('Operazione completata.',100);status('Completato! Il download di Platinum Reforged è stato avviato automaticamente.','success');button.textContent='Download avviato';button.disabled=true;}
 catch(e){$('progressWrap').style.display='none';status('ATTENZIONE — '+e.message,'error');button.textContent='Riprova';}
 finally{if(worker)worker.terminate();worker=null;running=false;button.disabled=!selected||selected.size>512*1024*1024;if(completed)button.disabled=true;}
 });
