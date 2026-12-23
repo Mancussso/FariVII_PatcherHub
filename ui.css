@@ -96,3 +96,9 @@ body[data-page="hub"] .credits{text-align:left;padding:24px;background:var(--ui-
 body[data-page] .hubbar,body[data-page="hub"] .topbar{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:12px;border-bottom:0;padding-bottom:0;margin-bottom:26px}
 body[data-page] .hubbar .hub-links,body[data-page="hub"] .topbar .navlinks{flex:0 0 auto;width:100%;box-sizing:border-box;justify-content:flex-start;margin:0;padding:6px;background:var(--ui-inset);border:1px solid var(--ui-line);border-radius:14px}
 body[data-page] .hubbar .brand,body[data-page="hub"] .topbar .brand{align-self:flex-start}
+
+/* Equal title-to-navigation spacing, including separate header/nav markup. */
+body[data-page="game"] header.top,body[data-page="tutorial"] header.top{margin:0 0 12px;padding:0;border-bottom:0;min-height:0}
+body[data-page] .hubbar,body[data-page="hub"] .topbar{gap:12px;padding:0;min-height:0;border-bottom:0;margin-bottom:26px}
+body[data-page] :is(.hubbar,.topbar,header.top)>.brand{margin:0;padding:0;line-height:1.25;min-height:42px}
+body[data-page] .quick-nav{margin-top:0;margin-bottom:26px}
