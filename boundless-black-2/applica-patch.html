@@ -119,14 +119,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .ios-notice a:hover{background:var(--panel2);text-decoration:underline}
 @media(max-width:720px){.ios-notice{padding:14px;margin-bottom:20px}.ios-notice a{width:100%}}
 </style>
-<link rel="manifest" href="../manifest.webmanifest">
-<style>#pwaInstall{font:inherit;font-weight:700;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;padding:8px 12px;cursor:pointer;white-space:nowrap}#pwaHelp{position:fixed;top:80px;right:12px;z-index:9999;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:16px;border:1px solid #a68ae8;border-radius:12px;background:#20182e;color:#fff;box-shadow:0 8px 30px #0008;line-height:1.5}#pwaInstall[hidden],#pwaHelp[hidden]{display:none}</style>
+
+
 <link rel="stylesheet" href="../ui.css?v=2">
 </head>
 <body data-page="patcher" data-project="boundless">
 <a class="skip-to-content" href="#main-content">Vai al contenuto</a>
 <main id="main-content" tabindex="-1">
-<div class="hubbar"><a class="brand" href="../index.html"><img src="../images/Favicon%20Boundless%20Black%202%20ITA.png?v=20261216" alt=""><span>FariVII PatcherHub</span></a><nav class="hub-links" aria-label="Navigazione del progetto"><a href="index.html">Home</a><a href="applica-patch.html" aria-current="page">Applica patch</a><a href="Boundless_Black_2_Wiki_ITA/docs/it/" target="_blank" rel="noopener noreferrer">Wiki ↗</a><a href="tutorial.html">Tutorial</a><a href="applica-patch-ios.html">iOS</a><a href="Randomizer/Randomizer.html">Randomizer</a><a href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a><button id="pwaInstall" type="button">Installa app</button></nav></div>
+<div class="hubbar"><a class="brand" href="../index.html"><img src="../images/Favicon%20Boundless%20Black%202%20ITA.png?v=20261216" alt=""><span>FariVII PatcherHub</span></a><nav class="hub-links" aria-label="Navigazione del progetto"><a href="index.html">Home</a><a href="applica-patch.html" aria-current="page">Applica patch</a><a href="Boundless_Black_2_Wiki_ITA/docs/it/" target="_blank" rel="noopener noreferrer">Wiki ↗</a><a href="tutorial.html">Tutorial</a><a href="applica-patch-ios.html">iOS</a><a href="Randomizer/Randomizer.html">Randomizer</a><a href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a></nav></div>
 <header class="top"><div><div class="eyebrow">Boundless Black 2 · versione 1.1.0</div><h1>Prepara la tua ROM.</h1><p>Carica una copia pulita e non modificata di Pokémon Nero 2 / Black 2. Deve essere la ROM originale, senza traduzioni, patch o altre modifiche: il patcher partirà da quella e applicherà automaticamente tutti i passaggi necessari.</p></div><img class="hero-art" src="../images/Artwork%20Boundless%20Black%202%20ITA.png" alt="Artwork di Pokémon Boundless Black 2"></header>
 <section class="card">
  <div class="row"><h2>1. ROM originale</h2><span class="tag" id="savedTag">Controllo memoria…</span></div>
@@ -381,7 +381,7 @@ $('applyBtn').onclick=async()=>{
 (async()=>{try{db=await openDB();const saved=await dbGet();if(saved&&saved.blob){const actual=await calculateFileCrc32(saved.blob);if(actual===EXPECTED_ROM_CRC){savedRom=saved;setRomUI();$('romStatus').textContent='ROM salvata recuperata e verificata. CRC32: '+actual.toUpperCase();$('romStatus').className='status good';setStatus('ROM recuperata dalla memoria locale e verificata. Scegli la versione da applicare.','good');}else{await dbDelete();savedRom=null;setRomUI();$('romStatus').textContent='ROM salvata non compatibile. CRC32 rilevato: '+actual.toUpperCase()+' · CRC32 richiesto: '+EXPECTED_ROM_CRC.toUpperCase();setStatus('ROM salvata rifiutata.\nCRC32 richiesto: '+EXPECTED_ROM_CRC.toUpperCase()+'\nCRC32 della ROM caricata: '+actual.toUpperCase(),'bad');}}else{setRomUI();setStatus('Carica una ROM originale per iniziare.');}}catch(e){$('savedTag').textContent='Memoria non disponibile';setStatus('Il browser non supporta la memoria locale richiesta: '+e.message,'bad')}})();
 </script>
 <script src="../patch-update.js?v=2" defer></script>
-<div id="pwaHelp" hidden role="status"><strong>Installa FariVII Launcher</strong><p id="pwaInstructions"></p></div>
-<script src="../pwa-install.js"></script>
+
+
 </body></html>
 
