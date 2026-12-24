@@ -369,13 +369,15 @@ $('applyBtn').onclick=async()=>{
   const stages=keys.map(key=>{const p=PatchCatalog.entry(catalog,key);return {...p,...PATCHES[key],ext:p.format};});
   setStatus('Avvio del motore ottimizzato…');
   worker=makeWorker();
-  let buffer=await savedRom.blob.arrayBuffer();
+  let buffer=null;
   for(let i=0;i<stages.length;i++){
    const patchBuffer=await downloadPatch(stages[i],i+1,stages.length);
+   if(buffer===null)buffer=await savedRom.blob.arrayBuffer();
    const result=await runWorker(worker,buffer,patchBuffer,stages[i],i+1,stages.length);
    buffer=result.buffer;
    setStatus(stages[i].name+' applicata correttamente. Proseguo con il passaggio successivo…','good');
   }
+  worker.terminate();worker=null;
   const chosenName=stages[stages.length-1].path.split('/').pop().replace(/\.(bps|xdelta)$/i,'');
   setStatus('Preparazione del download della ROM…');
   const blob=new Blob([buffer],{type:'application/octet-stream'});buffer=null;const url=URL.createObjectURL(blob),a=document.createElement('a');
