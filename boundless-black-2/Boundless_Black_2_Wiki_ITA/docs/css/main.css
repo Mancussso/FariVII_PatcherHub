@@ -1,4 +1,3 @@
-@import url("../../../../cartridge-fonts.css?v=1");
 
 :root{   /* the patch page's palette (templates/patch-site): dark grey, blue for what is picked */
  color-scheme:dark;
@@ -740,19 +739,3 @@ header.topbar{border-bottom:1px solid var(--line);box-shadow:none}
 :where(a,button,input,select,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .route,.keyitems,.secret{border-radius:16px;box-shadow:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-/* Cartridge Club — wiki variant. No changes to data tables, filtering or navigation. */
-:root{--cc-bg:#19172D;--cc-panel:#292347;--cc-inset:#211D38;--cc-paper:#F8F1D9;--cc-muted:#CCC4DC;--cc-line:#554B78;--cc-accent:#DFFF54;--cc-violet:#8470FF;
- --bg:var(--cc-bg);--card:var(--cc-panel);--ink:var(--cc-paper);--muted:var(--cc-muted);--line:var(--cc-line);--head:var(--cc-inset);--head-ink:var(--cc-paper);--bar:var(--cc-bg);--bar-ink:var(--cc-paper);--soft:var(--cc-inset);--pic:var(--cc-inset);--accent:var(--cc-accent);--fill:#5947be}
-body{font-family:"Space Grotesk",system-ui,sans-serif}
-body h1,body h2,body h3,body .topbar .hack{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-weight:700;letter-spacing:.015em}
-body .topbar{background:var(--cc-bg);border-bottom:2px solid var(--cc-violet)}
-body .topbar .hack{font-size:clamp(1.45rem,3vw,2rem);text-transform:uppercase;color:var(--cc-accent)}
-body .tabs{border-radius:2px;background:var(--cc-inset);border-color:var(--cc-line)}
-body .tabs :is(button,a){border-radius:2px;color:var(--cc-paper)}
-body .tabs :is(button,a)[aria-selected="true"]{background:var(--cc-accent);color:var(--cc-bg)}
-body .site-links a:hover,body .site-links a[aria-current]{color:var(--cc-accent)}
-body :is(.route,.keyitems,.pf-panel){border-radius:3px;border-color:var(--cc-line);box-shadow:3px 3px 0 #8470ff40}
-body :is(.filters,.dexbar,.starter-bar) :is(input,select,button){border-radius:2px}
-body :is(a,button,input,select,summary):focus-visible{outline:2px solid var(--cc-accent);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){body *,body *::before,body *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
