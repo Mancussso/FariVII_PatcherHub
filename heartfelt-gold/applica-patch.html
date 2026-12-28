@@ -13,7 +13,7 @@
 <meta name="twitter:title" content="Patcher Pokémon Heartfelt Gold ITA | Applica la patch">
 <meta name="twitter:description" content="Applica la patch italiana di Pokémon Heartfelt Gold con il patcher online. È necessaria una ROM originale pulita, non modificata.">
 
-  
+
   <link rel="canonical" href="https://mancussso.github.io/FariVII_PatcherHub/heartfelt-gold/applica-patch.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
@@ -79,7 +79,7 @@ button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}b
 .manual-patch a{color:var(--electric);font-weight:800;text-decoration:none}
 #status.error{color:#ff7373;border-color:#75404a}
 #status.success{color:#39c98a;border-color:#28634e}
-.choices.language-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 0}
+.choices.language-choice{display:grid;grid-template-columns:1fr;gap:14px;margin:8px 0 0}
 .choices.language-choice .choice{min-height:112px;align-items:flex-start;padding:18px;background:var(--panel2);border:1px solid var(--line);border-radius:15px;cursor:pointer}
 .choices.language-choice .choice input{margin:5px 2px 0 0;flex:0 0 auto;accent-color:var(--accent)}
 .choices.language-choice .choice strong{display:block;font-size:1rem}
@@ -230,11 +230,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <main id="main-content" tabindex="-1">
 <div class="hubbar"><a class="brand" href="../index.html"><img src="../images/Favicon%20Heartfelt%20Gold%20ITA.jpeg?v=20261216" alt=""><span>Pokémon Heartfelt Gold · ITA</span></a><nav class="hub-links" aria-label="Navigazione del progetto"><a href="index.html">Home</a><a href="applica-patch.html" aria-current="page">Applica patch</a>
 <a href="applica-patch-ios.html">iOS</a><a href="HeartfeltGoldWikiITA/" target="_blank" rel="noopener noreferrer">Wiki ↗</a><a href="tutorial.html">Tutorial</a><a href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a></nav></div>
-<header class="top"><div><div class="eyebrow">Heartfelt Gold · Traduzione italiana · v1.0.15</div><h1>Prepara la tua ROM.</h1><p>Carica una copia pulita e non modificata di Pokémon HeartGold (USA), versione DS. Deve essere la ROM originale, senza traduzioni, patch o altre modifiche: il patcher partirà da quella e applicherà automaticamente le patch necessarie.</p></div><img class="hero-art" src="../images/Artwork%20Heartfelt%20Gold%20ITA.png" alt="Artwork di Pokémon Heartfelt Gold ITA"></header>
+<header class="top"><div><div class="eyebrow">Heartfelt Gold · Traduzione italiana · v1.0.15</div><h1>Prepara la tua ROM.</h1><p>Carica una copia pulita e non modificata di Pokémon HeartGold (USA), versione DS. Deve essere la ROM originale, senza traduzioni, patch o altre modifiche: il patcher partirà da quella e applicherà automaticamente la patch italiana.</p></div><img class="hero-art" src="../images/Artwork%20Heartfelt%20Gold%20ITA.png" alt="Artwork di Pokémon Heartfelt Gold ITA"></header>
 <section class="card">
  <div class="row"><h2>1. ROM originale</h2><span class="tag" id="savedTag">Controllo memoria…</span></div>
  <aside class="ios-notice" aria-label="Avviso per iPhone e iPad">
- <p><strong>Stai usando un iPhone o un iPad?</strong> Prova ad applicare la patch più volte. Se non funziona, prova a cambiare browser e, se possibile, utilizza un altro dispositivo. In alternativa, vai nella sezione iOS e segui il tutorial dedicato.</p>
+ <p><strong>Stai usando un iPhone o un iPad?</strong> Puoi applicare la stessa patch con Phosphor Emulator.</p>
  <a href="applica-patch-ios.html">Segui il tutorial iOS →</a>
 </aside>
  <div class="rom-warning"><strong>ATTENZIONE: devi caricare la ROM originale, senza modifiche.</strong><p><strong>PER ROM ORIGINALE INTENDIAMO HEARTGOLD USA CON CRC32 C180A0E9, NON HEARTFELT GOLD.</strong></p><p>Serve una copia pulita del gioco base, identica a quella di partenza: non deve essere già tradotta, patchata, modificata o personalizzata in alcun modo. Non caricare una ROM che hai già elaborato con altre patch o hack. Il sito applicherà tutte le modifiche necessarie partendo da zero.</p><p><strong>In breve:</strong> seleziona il file .nds originale, mai modificato. Se lo carichi in formato ZIP, all'interno deve esserci quella stessa ROM pulita.</p></div>
@@ -243,23 +243,23 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
  <div id="romStatus" class="status" role="status" aria-live="polite">La ROM rimane sul dispositivo: non viene caricata su GitHub.</div>
 </section>
 <section class="card">
- <h2>2. Scegli la versione</h2>
- <p class="sub">Il sito applicherà automaticamente le patch necessarie, nell'ordine corretto.</p>
- <div class="choices language-choice" role="group" aria-label="Scegli la versione">
-  <div class="choice manual-choice"><label class="manual-select"><input type="radio" name="outputLanguage" value="eng"><span><strong>Heartfelt Gold ENG</strong><small>ROM originale → patch inglese</small></span></label><a class="manual-download" data-patch="eng" aria-disabled="true"><strong>Download manuale</strong><small>File: <code data-patch-filename="eng">Verifica in corso…</code><br>Formato <b data-patch-format>…</b></small><span>↓ Scarica patch manualmente</span></a></div>
-  <div class="choice manual-choice"><label class="manual-select"><input type="radio" name="outputLanguage" value="ita" checked><span><strong>Heartfelt Gold ITA</strong><small>ROM originale → inglese → italiano</small></span></label><a class="manual-download" data-patch="ita" aria-disabled="true"><strong>Download manuale</strong><small>File: <code data-patch-filename="ita">Verifica in corso…</code><br>Formato <b data-patch-format>…</b></small><span>↓ Scarica patch manualmente</span></a></div>
+ <h2>2. Crea la ROM italiana</h2>
+ <p class="sub">Il sito applicherà automaticamente una sola patch alla ROM originale.</p>
+ <div class="choices language-choice" role="group" aria-label="Crea la ROM italiana">
+
+  <div class="choice manual-choice"><a class="manual-download" data-patch="ita" aria-disabled="true"><strong>Download manuale</strong><small>File: <code data-patch-filename="ita">Verifica in corso…</code><br>Formato <b data-patch-format>…</b></small><span>↓ Scarica patch manualmente</span></a></div>
  </div>
  <aside class="ios-notice" aria-label="Avviso per iPhone e iPad">
- <p><strong>Stai usando un iPhone o un iPad?</strong> Prova ad applicare la patch più volte. Se non funziona, prova a cambiare browser e, se possibile, utilizza un altro dispositivo. In alternativa, vai nella sezione iOS e segui il tutorial dedicato.</p>
+ <p><strong>Stai usando un iPhone o un iPad?</strong> Puoi applicare la stessa patch con Phosphor Emulator.</p>
  <a href="applica-patch-ios.html">Segui il tutorial iOS →</a>
 </aside>
- <button id="patchBtn" class="primary" type="button" data-format="pipeline" data-suffix="_ITA" disabled>Applica la versione selezionata</button>
- <div id="status" class="status" role="status" aria-live="polite">Carica o recupera una ROM salvata. Scegli la versione da applicare.</div>
+ <button id="patchBtn" class="primary" type="button" data-format="pipeline" data-suffix="_ITA" disabled>Applica patch</button>
+ <div id="status" class="status" role="status" aria-live="polite">Carica o recupera una ROM salvata. </div>
  <div id="progressWrap" class="progress-wrap" aria-live="polite"><div class="progress-heading"><span id="progressText">Preparazione…</span><span id="progressPercent">0%</span></div><div class="progress-track"><div id="progressBar" class="progress-bar"></div></div></div></section><p class="foot">Pokémon Heartfelt Gold è una ROM hack di Trinsic72. Traduzione italiana a cura di Fari. Il sito distribuisce patch, non file ROM. Pokémon appartiene ai rispettivi proprietari.</p>
 </main>
-<script src="../patch-catalog.js?v=1" defer></script>
-<script src="patcher.js?v=20261220-patch-filename" defer></script>
-<script src="../patch-update.js" defer></script>
+<script src="../patch-catalog.js?v=3" defer></script>
+<script src="patcher.js?v=single1" defer></script>
+<script src="../patch-update.js?v=3" defer></script>
 
 
 </body></html>

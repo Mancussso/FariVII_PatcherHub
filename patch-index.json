@@ -1,29 +1,29 @@
 {
   "boundless-black-2": {
-    "INGLESE": {
-      "error": "boundless-black-2/PATCH/INGLESE: nessuna patch. Deve esserci un solo file .bps o .xdelta."
-    },
-    "ITALIANO": {
-      "error": "boundless-black-2/PATCH/ITALIANO: nessuna patch. Deve esserci un solo file .bps o .xdelta."
-    },
     "DEFINITIVE": {
-      "error": "boundless-black-2/PATCH/DEFINITIVE: nessuna patch. Deve esserci un solo file .bps o .xdelta."
+      "path": "boundless-black-2/PATCH/Boundless-Black-2-v1.1.0-Definitive-ITA.bps",
+      "name": "Boundless-Black-2-v1.1.0-Definitive-ITA.bps",
+      "format": "bps",
+      "size": 92647702,
+      "sha": "fbd039f092e58764cef80ca2b4303c89d040997a"
     }
   },
   "heartfelt-gold": {
-    "INGLESE": {
-      "error": "heartfelt-gold/PATCH/INGLESE: nessuna patch. Deve esserci un solo file .bps o .xdelta."
-    },
     "ITALIANO": {
-      "error": "heartfelt-gold/PATCH/ITALIANO: nessuna patch. Deve esserci un solo file .bps o .xdelta."
+      "path": "heartfelt-gold/PATCH/Heartfelt-Gold-v1.0.15-ITA.bps",
+      "name": "Heartfelt-Gold-v1.0.15-ITA.bps",
+      "format": "bps",
+      "size": 32466112,
+      "sha": "0f1f01ce6e47282e19a955d1e30d9e0bdad1c4dd"
     }
   },
   "platinum-reforged": {
-    "INGLESE": {
-      "error": "platinum-reforged/PATCH/INGLESE: nessuna patch. Deve esserci un solo file .bps o .xdelta."
-    },
     "ITALIANO": {
-      "error": "platinum-reforged/PATCH/ITALIANO: nessuna patch. Deve esserci un solo file .bps o .xdelta."
+      "path": "platinum-reforged/PATCH/Platinum-Reforged-ITA-v0.8.1.bps",
+      "name": "Platinum-Reforged-ITA-v0.8.1.bps",
+      "format": "bps",
+      "size": 41064442,
+      "sha": "57f546d50559b5bbb4775ac2f2e24d5b5c57eb10"
     }
   }
 }

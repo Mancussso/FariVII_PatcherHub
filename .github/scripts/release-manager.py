@@ -106,7 +106,7 @@ def build_plan(r, inputs, current):
         name = inputs.get(field, "").strip()
         if not name:
             continue
-        require(key in current[game]["patches"], "DEFINITIVE esiste soltanto per Boundless.")
+        require(key in current[game]["patches"], "Seleziona solo la patch DEFINITIVE per Boundless o quella italiana per gli altri giochi.")
         matches = [a for a in r["assets"] if a["name"] == name]
         require(len(matches) == 1, f"Allegato non trovato nella bozza: {name}")
         selected[key] = asset_info(matches[0])
@@ -207,7 +207,7 @@ def apply_plan(r, plan, state, tmp):
         name = expected["name"]
         ext = name.rsplit(".", 1)[-1].lower()
         # Immutable-by-content path avoids stale caches even when an upload reuses its name.
-        path = f"PATCH/{DIRS[key]}/{digest[:12]}-{name}"
+        path = f"PATCH/{digest[:12]}-{name}"
         oldfile = Path(game) / old["patches"][key]["path"]
         destination = Path(game) / path
         require(oldfile.is_file(), f"Patch precedente non trovata: {oldfile}. Controlla lo stato.")
@@ -218,8 +218,8 @@ def apply_plan(r, plan, state, tmp):
         new["patches"][key] = {"path": path, "download": name, "format": ext,
                                   "size": expected["size"], "version": plan["version"] if key != "eng" else new["base"]}
     if game == "boundless-black-2":
-        # The English filename, not the manually entered release label, defines the display version.
-        base = boundless_version(new["patches"]["eng"]["download"]) or old["base"]
+        # The Definitive filename, not the manually entered release label, defines the display version.
+        base = boundless_version(new["patches"]["def"]["download"]) or old["base"]
         new["version"] = new["base"] = base
         for patch in new["patches"].values():
             patch["version"] = base

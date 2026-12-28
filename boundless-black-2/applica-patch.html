@@ -128,40 +128,34 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <main id="main-content" tabindex="-1">
 <div class="hubbar"><a class="brand" href="../index.html"><img src="../images/Favicon%20Boundless%20Black%202%20ITA.png?v=20261216" alt=""><span>Pokémon Boundless Black 2 · ITA</span></a><nav class="hub-links" aria-label="Navigazione del progetto"><a href="index.html">Home</a><a href="applica-patch.html" aria-current="page">Applica patch</a>
 <a href="applica-patch-ios.html">iOS</a><a href="Boundless_Black_2_Wiki_ITA/docs/it/" target="_blank" rel="noopener noreferrer">Wiki ↗</a><a href="tutorial.html">Tutorial</a><a href="Randomizer/Randomizer.html">Randomizer</a><a href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a></nav></div>
-<header class="top"><div><div class="eyebrow">Boundless Black 2 · versione 1.1.0</div><h1>Prepara la tua ROM.</h1><p>Carica una copia pulita e non modificata di Pokémon Nero 2 / Black 2. Deve essere la ROM originale, senza traduzioni, patch o altre modifiche: il patcher partirà da quella e applicherà automaticamente tutti i passaggi necessari.</p></div><img class="hero-art" src="../images/Artwork%20Boundless%20Black%202%20ITA.png" alt="Artwork di Pokémon Boundless Black 2"></header>
+<header class="top"><div><div class="eyebrow">Boundless Black 2 · versione 1.1.0</div><h1>Prepara la tua ROM.</h1><p>Carica Pokémon Black 2 originale. Una sola patch crea Boundless Black 2 DEFINITIVE in italiano.</p></div><img class="hero-art" src="../images/Artwork%20Boundless%20Black%202%20ITA.png" alt="Artwork di Pokémon Boundless Black 2"></header>
 <section class="card">
  <div class="row"><h2>1. ROM originale</h2><span class="tag" id="savedTag">Controllo memoria…</span></div>
  <aside class="ios-notice" aria-label="Avviso per iPhone e iPad">
- <p><strong>Stai usando un iPhone o un iPad?</strong> Prova ad applicare la patch più volte. Se non funziona, prova a cambiare browser e, se possibile, utilizza un altro dispositivo. In alternativa, vai nella sezione iOS e segui il tutorial dedicato.</p>
+<p>Su iPhone e iPad puoi applicare la stessa patch con Phosphor Emulator.</p>
  <a href="applica-patch-ios.html">Segui il tutorial iOS →</a>
 </aside>
- <div class="rom-warning"><strong>ATTENZIONE: devi caricare la ROM originale, senza modifiche.</strong><p><strong>PER ROM ORIGINALE INTENDIAMO BLACK 2 (USA,EUROPE) CON CRC32 D4427FD1, NON BOUNDLESS BLACK 2.</strong></p><p>Serve una copia pulita del gioco base, identica a quella di partenza: non deve essere già tradotta, patchata, modificata o personalizzata in alcun modo. Non caricare una ROM che hai già elaborato con altre patch o hack. Il sito applicherà tutte le modifiche necessarie partendo da zero.</p><p><strong>In breve:</strong> seleziona il file .nds originale, mai modificato. Se lo carichi in formato ZIP, all'interno deve esserci quella stessa ROM pulita.</p></div>
+<div class="rom-warning"><strong>Usa Pokémon Black 2 (USA, Europe) · CRC32 D4427FD1</strong><p>Seleziona il file .nds originale o uno ZIP che lo contiene. Se hai già giocato a Boundless, riparti comunque dalla ROM originale.</p></div>
  <label class="filebox drop" for="romFile"><input id="romFile" type="file" accept=".nds,.zip,application/octet-stream"><div id="romName" class="filename">Nessuna ROM salvata</div></label>
  <div class="row"><button id="saveBtn" class="secondary" type="button" disabled>Salva ROM su questo dispositivo</button><button id="removeBtn" class="danger" type="button">Elimina ROM salvata</button></div>
  <div id="romStatus" class="status" role="status" aria-live="polite">La ROM rimane sul dispositivo: non viene caricata su GitHub.</div>
 </section>
 <section class="card">
- <h2>2. Scegli la versione</h2>
- <p class="sub">Il sito applicherà automaticamente tutte le patch precedenti, nell'ordine corretto.</p>
+<h2>2. Crea la ROM DEFINITIVE ITA</h2>
+<p class="sub">La traduzione italiana è inclusa. Per procedere nel browser, premi «Applica patch». Scarica il file della patch solo se usi un altro programma.</p>
  <div class="choices">
-  <div class="choice manual-choice"><label class="manual-select"><input type="radio" name="version" value="eng" checked><span><strong>Boundless ENG</strong><small>ROM originale → patch inglese</small></span></label><a class="manual-download" data-patch="eng" aria-disabled="true"><strong>Download manuale</strong><small>File: <code data-patch-filename="eng">Verifica in corso…</code><br>Formato <b data-patch-format>…</b></small><span>↓ Scarica patch manualmente</span></a></div>
-  <div class="choice manual-choice"><label class="manual-select"><input type="radio" name="version" value="ita"><span><strong>Boundless ITA</strong><small>ROM originale → inglese → italiano</small></span></label><a class="manual-download" data-patch="ita" aria-disabled="true"><strong>Download manuale</strong><small>File: <code data-patch-filename="ita">Verifica in corso…</code><br>Formato <b data-patch-format>…</b></small><span>↓ Scarica patch manualmente</span></a></div>
-  <div class="choice manual-choice"><label class="manual-select"><input type="radio" name="version" value="def"><span><strong>Boundless DEFINITIVE</strong><small>ROM originale → inglese → italiano → DEFINITIVE</small></span></label><a class="manual-download" data-patch="def" aria-disabled="true"><strong>Download manuale</strong><small>File: <code data-patch-filename="def">Verifica in corso…</code><br>Formato <b data-patch-format>…</b> · facoltativa</small><span>↓ Scarica patch manualmente</span></a></div>
+  <div class="choice manual-choice"><a class="manual-download" data-patch="def" aria-disabled="true"><strong>Download manuale</strong><small>File: <code data-patch-filename="def">Verifica in corso…</code><br>Formato <b data-patch-format>…</b></small><span>↓ Scarica patch manualmente</span></a></div>
  </div>
- <div class="definitive-info-row"><button type="button" class="definitive-info-link" id="definitiveInfo" aria-haspopup="dialog" aria-controls="definitiveDialog"><span aria-hidden="true">ⓘ</span> Scopri le funzionalità della DEFINITIVE</button></div>
- <aside class="ios-notice" aria-label="Avviso per iPhone e iPad">
- <p><strong>Stai usando un iPhone o un iPad?</strong> Prova ad applicare la patch più volte. Se non funziona, prova a cambiare browser e, se possibile, utilizza un altro dispositivo. In alternativa, vai nella sezione iOS e segui il tutorial dedicato.</p>
- <a href="applica-patch-ios.html">Segui il tutorial iOS →</a>
-</aside>
- <button id="applyBtn" type="button" disabled>Applica la versione selezionata</button>
+ <div class="definitive-info-row"><button type="button" class="definitive-info-link" id="definitiveInfo" aria-haspopup="dialog" aria-controls="definitiveDialog"><span aria-hidden="true">ⓘ</span> Cosa contiene la DEFINITIVE?</button></div>
+ <button id="applyBtn" type="button" disabled>Applica patch</button>
  <div id="status" class="status" role="status" aria-live="polite">Carica o recupera una ROM salvata per iniziare.</div>
 </section>
 <section class="card" aria-labelledby="randomizerTitle">
  <h2 id="randomizerTitle">Vuoi randomizzare la tua ROM?</h2>
- <p class="sub">Dopo aver applicato la patch italiana o DEFINITIVE, personalizza la tua avventura randomizzando starter, Pokémon selvatici, allenatori e molto altro.</p>
+ <p class="sub">Dopo aver applicato la patch DEFINITIVE ITA, personalizza la tua avventura randomizzando starter, Pokémon selvatici, allenatori e molto altro.</p>
  <a href="Randomizer/Randomizer.html" style="display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:10px;background:var(--ui-accent,#7dd8f5);color:#0d1017;font-weight:700;text-decoration:none">Apri il Randomizer →</a>
 </section>
-<p class="foot">Le patch vengono applicate direttamente nel browser. La ROM resta sul tuo dispositivo e non viene caricata su un server.</p>
+<p class="foot">La patch viene applicata direttamente nel browser. La ROM resta sul tuo dispositivo e non viene caricata su un server.</p>
 </main>
 <dialog class="definitive-dialog" id="definitiveDialog" aria-labelledby="definitiveTitle">
  <div class="definitive-dialog-header">
@@ -171,6 +165,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
  <ul class="definitive-features">
   <li><strong>Radiant Shiny</strong>I nostri Pokémon shiny custom, con colorazioni personalizzate.<br><a href="https://fari-vii.github.io/radiant-dex-bb2/#249-0" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;display:inline-block;margin-top:6px;text-decoration:underline">Lista Radiant Shiny ↗</a></li>
   <li><strong>Cura automatica con un solo tasto</strong>Cura i Pokémon della squadra utilizzando gli strumenti disponibili nella borsa.</li>
+  <li><strong>Ripristino dei PP</strong>Recupera i Punti Potenza delle mosse.</li>
+  <li><strong>Menu SELECT personalizzato</strong>Premi SELECT per aprire il menu personalizzato.</li>
+  <li><strong>Informazioni nel Pokédex</strong>Consulta le informazioni aggiuntive sui Pokémon.</li>
+  <li><strong>Strumenti lasciati dai Pokémon</strong>I Pokémon possono lasciare strumenti che puoi raccogliere.</li>
   <li><strong>Gestione intelligente degli strumenti</strong>Gestione intelligente degli strumenti presenti nella borsa.</li>
   <li><strong>PC ovunque</strong>Accesso ai Pokémon nel PC da qualsiasi luogo.</li>
   <li><strong>Sfondi 3D</strong>Sfondi di lotta tridimensionali.</li>
@@ -194,13 +192,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 })();
 </script>
 
-<script src="../patch-catalog.js?v=1"></script>
+<script src="../patch-catalog.js?v=3"></script>
 <script>
 const DB_NAME='rom-patcher-test-db', STORE='roms', KEY='boundless-black-2';
 const BASE='https://mancussso.github.io/FariVII_PatcherHub/';
 const FALLBACK_BASE='https://raw.githubusercontent.com/Mancussso/FariVII_PatcherHub/main/';
 const LAST_FALLBACK_BASE='https://cdn.jsdelivr.net/gh/Mancussso/FariVII_PatcherHub@main/';
-const PATCHES={eng:{name:'Boundless ENG'},ita:{name:'Boundless ITA'},def:{name:'Boundless DEFINITIVE'}};
 let savedRom=null,db;
 const $=id=>document.getElementById(id);
 function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
@@ -287,16 +284,16 @@ function makeWorker(){
     if(typeof RomPatcher==='undefined'||typeof BinFile==='undefined')throw new Error('Motore patch non disponibile.');
     ready=true;
    }
-   self.postMessage({type:'working',index:d.index,name:d.name});
+   self.postMessage({type:'working',name:d.name});
    const rom=new BinFile(d.input);rom.fileName=d.romName;
    const pf=new BinFile(d.patch);pf.fileName=d.patchName;
    const patch=RomPatcher.parsePatchFile(pf);
    if(!patch)throw new Error('Formato patch non riconosciuto: '+d.name);
-   if(typeof patch.validateSource==='function'&&!patch.validateSource(rom,0))throw new Error('La ROM risultante non è compatibile con la patch '+d.name+'.');
+   if(typeof patch.validateSource==='function'&&!patch.validateSource(rom,0))throw new Error('La ROM originale non è compatibile con la patch '+d.name+'.');
    const out=RomPatcher.applyPatch(rom,patch,{requireValidation:false,outputSuffix:false});
    const view=out._u8array;
    const result=view.buffer.slice(view.byteOffset,view.byteOffset+view.byteLength);
-   self.postMessage({type:'done',index:d.index,buffer:result},[result]);
+   self.postMessage({type:'done',buffer:result},[result]);
   }catch(err){self.postMessage({type:'error',message:err&&err.message?err.message:String(err)})}
  };
  `;
@@ -305,13 +302,13 @@ function makeWorker(){
  URL.revokeObjectURL(workerUrl);
  return worker;
 }
-async function downloadPatch(info,index,total){
+async function downloadPatch(info){
  const urls=PatchCatalog.targets(info);
  let lastError;
  for(let source=0;source<urls.length;source++){
   const target=urls[source];
   try{
-   setStatus('Download patch '+index+'/'+total+': '+info.name+' · '+target.label+'…');
+   setStatus('Download patch · '+info.name+' · '+target.label+'…');
    const response=await fetch(target.url,{cache:'no-store'});
    if(!response.ok)throw new Error('HTTP '+response.status);
    let buffer;
@@ -324,7 +321,7 @@ async function downloadPatch(info,index,total){
      if(now-lastPaint>250||!lastPaint){
       const mb=(loaded/1048576).toFixed(1),rawLength=Number(response.headers.get('content-length'))||0,totalText=rawLength?(rawLength/1048576).toFixed(1):'?';
       const speed=((loaded-lastBytes)/1048576/Math.max((now-lastTime)/1000,.001)).toFixed(1);
-      setStatus('Download patch '+index+'/'+total+': '+info.name+' · '+mb+' / '+totalText+' MB · '+speed+' MB/s · '+target.label);
+      setStatus('Download patch · '+info.name+' · '+mb+' / '+totalText+' MB · '+speed+' MB/s · '+target.label);
       lastPaint=now;lastTime=now;lastBytes=loaded;
      }
     }
@@ -339,46 +336,40 @@ async function downloadPatch(info,index,total){
  }
  throw new Error('Download non riuscito da GitHub Pages, GitHub Raw e jsDelivr: '+(lastError?.message||'errore sconosciuto'));
 }
-function runWorker(worker,input,patch,info,index,total){
+function runWorker(worker,input,patch,info){
  return new Promise((resolve,reject)=>{
   const cleanup=()=>{worker.removeEventListener('message',onMessage);worker.removeEventListener('error',onError);worker.removeEventListener('messageerror',onMessageError);};
   const onError=e=>{cleanup();reject(new Error(e.message||'Il motore di patch si è interrotto inaspettatamente.'));};
   const onMessageError=()=>{cleanup();reject(new Error('Il browser non è riuscito a leggere la risposta del motore di patch.'));};
   const onMessage=e=>{
    const d=e.data;
-   if(d.type==='working'){setStatus('Applicazione '+info.name+' ('+index+')… Il browser sta elaborando la ROM.')}
+   if(d.type==='working'){setStatus('Applicazione '+info.name+'… Il browser sta elaborando la ROM.')}
    if(d.type==='done'){cleanup();resolve({buffer:d.buffer})}
    if(d.type==='error'){cleanup();reject(new Error(d.message))}
   };
   worker.addEventListener('message',onMessage);
   worker.addEventListener('error',onError);
   worker.addEventListener('messageerror',onMessageError);
-  try{worker.postMessage({type:'apply',input,patch,name:info.name,index,romName:savedRom.name,patchName:info.path.split('/').pop()},[input,patch]);}
+  try{worker.postMessage({type:'apply',input,patch,name:info.name,romName:savedRom.name,patchName:info.path.split('/').pop()},[input,patch]);}
   catch(error){cleanup();reject(error);}
  });
 }
 $('applyBtn').onclick=async()=>{
  if(!savedRom)return;
- const chosen=document.querySelector('input[name="version"]:checked').value;
- const keys=chosen==='eng'?['eng']:chosen==='ita'?['eng','ita']:['eng','ita','def'];
  $('applyBtn').disabled=true;
  let worker;
  try{
-  setStatus('Ricerca delle patch aggiornate…');
+  setStatus('Ricerca della patch DEFINITIVE ITA…');
   const catalog=await PatchCatalog.load();
-  const stages=keys.map(key=>{const p=PatchCatalog.entry(catalog,key);return {...p,...PATCHES[key],ext:p.format};});
+  const patch=PatchCatalog.entry(catalog,'def');
+  const info={...patch,ext:patch.format};
   setStatus('Avvio del motore ottimizzato…');
   worker=makeWorker();
-  let buffer=null;
-  for(let i=0;i<stages.length;i++){
-   const patchBuffer=await downloadPatch(stages[i],i+1,stages.length);
-   if(buffer===null)buffer=await savedRom.blob.arrayBuffer();
-   const result=await runWorker(worker,buffer,patchBuffer,stages[i],i+1,stages.length);
-   buffer=result.buffer;
-   setStatus(stages[i].name+' applicata correttamente. Proseguo con il passaggio successivo…','good');
-  }
+  const patchBuffer=await downloadPatch(info);
+  const input=await savedRom.blob.arrayBuffer();
+  let {buffer}=await runWorker(worker,input,patchBuffer,info);
   worker.terminate();worker=null;
-  const chosenName=stages[stages.length-1].path.split('/').pop().replace(/\.(bps|xdelta)$/i,'');
+  const chosenName=info.name.replace(/\.(bps|xdelta)$/i,'');
   setStatus('Preparazione del download della ROM…');
   const blob=new Blob([buffer],{type:'application/octet-stream'});buffer=null;const url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download=chosenName+'.nds';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
@@ -386,7 +377,7 @@ $('applyBtn').onclick=async()=>{
  }catch(e){console.error(e);setStatus('Errore: '+e.message,'bad')}
  finally{if(worker)worker.terminate();$('applyBtn').disabled=!savedRom}
 };
-(async()=>{try{db=await openDB();const saved=await dbGet();if(saved&&saved.blob){const actual=await calculateFileCrc32(saved.blob);if(actual===EXPECTED_ROM_CRC){savedRom=saved;setRomUI();$('romStatus').textContent='ROM salvata recuperata e verificata. CRC32: '+actual.toUpperCase();$('romStatus').className='status good';setStatus('ROM recuperata dalla memoria locale e verificata. Scegli la versione da applicare.','good');}else{await dbDelete();savedRom=null;setRomUI();$('romStatus').textContent='ROM salvata non compatibile. CRC32 rilevato: '+actual.toUpperCase()+' · CRC32 richiesto: '+EXPECTED_ROM_CRC.toUpperCase();setStatus('ROM salvata rifiutata.\nCRC32 richiesto: '+EXPECTED_ROM_CRC.toUpperCase()+'\nCRC32 della ROM caricata: '+actual.toUpperCase(),'bad');}}else{setRomUI();setStatus('Carica una ROM originale per iniziare.');}}catch(e){$('savedTag').textContent='Memoria non disponibile';setStatus('Il browser non supporta la memoria locale richiesta: '+e.message,'bad')}})();
+(async()=>{try{db=await openDB();const saved=await dbGet();if(saved&&saved.blob){const actual=await calculateFileCrc32(saved.blob);if(actual===EXPECTED_ROM_CRC){savedRom=saved;setRomUI();$('romStatus').textContent='ROM salvata recuperata e verificata. CRC32: '+actual.toUpperCase();$('romStatus').className='status good';setStatus('ROM recuperata dalla memoria locale e verificata. Premi Applica patch.','good');}else{await dbDelete();savedRom=null;setRomUI();$('romStatus').textContent='ROM salvata non compatibile. CRC32 rilevato: '+actual.toUpperCase()+' · CRC32 richiesto: '+EXPECTED_ROM_CRC.toUpperCase();setStatus('ROM salvata rifiutata.\nCRC32 richiesto: '+EXPECTED_ROM_CRC.toUpperCase()+'\nCRC32 della ROM caricata: '+actual.toUpperCase(),'bad');}}else{setRomUI();setStatus('Carica una ROM originale per iniziare.');}}catch(e){$('savedTag').textContent='Memoria non disponibile';setStatus('Il browser non supporta la memoria locale richiesta: '+e.message,'bad')}})();
 </script>
 <script src="../patch-update.js?v=2" defer></script>
 

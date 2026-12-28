@@ -7,7 +7,7 @@ class CatalogTest(unittest.TestCase):
     def test_folder_is_authority(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            folder = root / "boundless-black-2/PATCH/DEFINITIVE"
+            folder = root / "boundless-black-2/PATCH"
             folder.mkdir(parents=True)
             self.assertIn("error", scan(root)["boundless-black-2"]["DEFINITIVE"])
             p = folder / "arbitrary name #1.bps"
@@ -41,7 +41,7 @@ class CatalogTest(unittest.TestCase):
                 target = root / path
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(content, encoding="utf-8")
-            catalog = {"boundless-black-2": {"INGLESE": {"name": "boundless-black-2-v1.2.3.xdelta"}}}
+            catalog = {"boundless-black-2": {"DEFINITIVE": {"name": "boundless-black-2-v1.2.3.xdelta"}}}
             sync_boundless_version(root, catalog)
             for path in fixtures:
                 result = (root / path).read_text(encoding="utf-8")
@@ -49,7 +49,7 @@ class CatalogTest(unittest.TestCase):
                 self.assertNotIn("1.1.0", result)
                 self.assertNotIn("v15", result)
             self.assertIn("'heartfelt-gold':'1.0.15'", (root / "patch-update.js").read_text())
-            catalog["boundless-black-2"]["INGLESE"] = {"name": "arbitrary.xdelta"}
+            catalog["boundless-black-2"]["DEFINITIVE"] = {"name": "arbitrary.xdelta"}
             sync_boundless_version(root, catalog)
             self.assertIn("1.2.3", (root / "patch-update.js").read_text())
 

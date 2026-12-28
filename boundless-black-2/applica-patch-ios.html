@@ -29,7 +29,7 @@ main{width:min(980px,calc(100% - 32px));margin:0 auto;padding:26px 0 34px}
 .hero{padding:30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#142431,#101820);box-shadow:0 18px 48px #0005}.eyebrow{color:var(--accent);font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.hero h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.05;letter-spacing:-.05em;margin:10px 0 12px}.hero p{color:var(--muted);max-width:720px;margin:0;font-size:1.02rem}
 .card{margin:20px 0;padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,var(--panel),var(--panel2));box-shadow:0 14px 35px #0003}
 h2{font-size:1.22rem;margin:0 0 12px}h3{font-size:1rem;margin:0 0 8px}.muted{color:var(--muted)}p{margin:8px 0}.notice{padding:14px 16px;margin:14px 0;border:1px solid #31566a;border-radius:12px;background:#0c1821;color:#c5d8e2}.notice strong{color:var(--text)}
-.downloads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.download{display:flex;flex-direction:column;gap:8px;padding:17px;border:1px solid var(--line);border-radius:14px;background:#0e171f;color:var(--text);text-decoration:none;transition:.18s}.download:hover{transform:translateY(-2px);border-color:var(--accent);background:#10232d}.download strong{font-size:.98rem}.download small{color:var(--muted);line-height:1.45}.download span{margin-top:auto;color:var(--accent);font-weight:800;font-size:.88rem}
+.downloads{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}.download{display:flex;flex-direction:column;gap:8px;padding:17px;border:1px solid var(--line);border-radius:14px;background:#0e171f;color:var(--text);text-decoration:none;transition:.18s}.download:hover{transform:translateY(-2px);border-color:var(--accent);background:#10232d}.download strong{font-size:.98rem}.download small{color:var(--muted);line-height:1.45}.download span{margin-top:auto;color:var(--accent);font-weight:800;font-size:.88rem}
 .steps{display:grid;gap:12px;margin-top:16px}.step{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:17px;border:1px solid var(--line);border-radius:14px;background:#0e171f}.num{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#103344;color:var(--accent);font-weight:900}.step p{color:var(--muted);margin:5px 0 0}
 ul{padding-left:22px}li{margin:6px 0;color:var(--muted)}code{padding:2px 6px;border-radius:6px;background:#263b4a;color:#eafaff}
 footer{text-align:center;color:#8396a3;font-size:.82rem;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
@@ -70,37 +70,33 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid curre
 <header class="hero">
  <div class="eyebrow">Pokémon Boundless Black 2 · Guida iOS</div>
  <h1>iPhone e iPad</h1>
- <p>Segui questi passaggi per applicare le patch con Phosphor Emulator, partendo da una ROM originale pulita.</p>
+<p>Con Phosphor Emulator basta una patch per passare da Pokémon Black 2 originale a Boundless Black 2 DEFINITIVE in italiano.</p>
 </header>
 <section class="card">
  <h2>Prima di iniziare</h2>
  <ul>
-  <li>Una ROM originale pulita e compatibile di Pokémon Nero 2.</li>
+<li>Pokémon Black 2 originale (USA, Europe), file .nds con CRC32 D4427FD1.</li>
   <li>Phosphor Emulator installato sul tuo iPhone o iPad.</li>
-  <li>Le patch di Boundless Black 2 versione 1.1.0, scaricabili qui sotto.</li>
+<li>La patch DEFINITIVE ITA di Boundless Black 2 versione 1.1.0.</li>
  </ul>
- <div class="notice"><strong>Importante:</strong> applica le patch in questo ordine: prima inglese, poi traduzione italiana e infine, solo se la desideri, DEFINITIVE. Ogni patch va applicata alla ROM ottenuta dal passaggio precedente.</div>
+<div class="notice">Anche per aggiornare il gioco, applica la patch alla ROM originale. Prima di iniziare, <a href="tutorial.html">fai una copia del salvataggio</a>.</div>
 </section>
 <section class="card">
- <h2>Scarica le patch</h2>
- <p class="muted">I tre file sono disponibili direttamente sulla Patcher Hub.</p>
+<h2>Scarica la patch</h2>
+<p class="muted">Salva il file nell’app File. La traduzione italiana è già inclusa.</p>
  <div class="downloads">
-  <a class="download" data-patch="eng" aria-disabled="true"><strong>Patch inglese · v1.1.0</strong><small>File: <code data-patch-filename="eng">Verifica in corso…</code><br>Formato <b data-patch-format>…</b></small><span>Scarica patch ↓</span></a>
-  <a class="download" data-patch="ita" aria-disabled="true"><strong>Traduzione italiana · v1.1.0</strong><small>File: <code data-patch-filename="ita">Verifica in corso…</code><br>Formato <b data-patch-format>…</b></small><span>Scarica patch ↓</span></a>
-  <a class="download" data-patch="def" aria-disabled="true"><strong>DEFINITIVE · v1.1.0</strong><small>File: <code data-patch-filename="def">Verifica in corso…</code><br>Formato <b data-patch-format>…</b> · facoltativa</small><span>Scarica patch ↓</span></a>
+  <a class="download" data-patch="def" aria-disabled="true"><strong>DEFINITIVE ITA · v1.1.0</strong><small>File: <code data-patch-filename="def">Verifica in corso…</code><br>Formato <b data-patch-format>…</b></small><span>Scarica patch ↓</span></a>
  </div>
  <div class="definitive-info-row"><button type="button" class="definitive-info-link" id="definitiveInfo" aria-haspopup="dialog" aria-controls="definitiveDialog"><span aria-hidden="true">ⓘ</span> Scopri le funzionalità della DEFINITIVE</button></div>
 </section>
 <section class="card">
- <h2>Applica le patch con Phosphor Emulator</h2>
+ <h2>Applica la patch con Phosphor Emulator</h2>
  <div class="steps">
   <article class="step"><div class="num">1</div><div><h3>Apri Phosphor Emulator</h3><p>Avvia l'applicazione sul tuo iPhone o iPad.</p></div></article>
   <article class="step"><div class="num">2</div><div><h3>Seleziona la ROM originale</h3><p>Premi <strong>Add</strong>, scegli <strong>Patch a Game</strong> e seleziona la ROM originale pulita di Pokémon Nero 2.</p></div></article>
-  <article class="step"><div class="num">3</div><div><h3>Applica la patch inglese</h3><p>Tieni premuto sul gioco, seleziona <strong>Apply ROM Patch</strong>, scegli esattamente <code data-patch-filename="eng">Verifica in corso…</code> e premi <strong>Apply</strong>.</p></div></article>
-  <article class="step"><div class="num">4</div><div><h3>Applica la traduzione italiana</h3><p>Sulla ROM appena ottenuta, ripeti <strong>Apply ROM Patch</strong>, seleziona esattamente <code data-patch-filename="ita">Verifica in corso…</code> e premi <strong>Apply</strong>.</p></div></article>
-  <article class="step"><div class="num">5</div><div><h3>Applica DEFINITIVE (facoltativo)</h3><p>Se vuoi anche questa versione, ripeti <strong>Apply ROM Patch</strong> sulla ROM italiana, seleziona esattamente <code data-patch-filename="def">Verifica in corso…</code> e premi <strong>Apply</strong>. Questo passaggio è opzionale. Verifica che Phosphor supporti il formato indicato nella scheda della patch.</p></div></article>
-  <article class="step"><div class="num">6</div><div><h3>Salva la ROM modificata</h3><p>Apri il menu del gioco, scegli <strong>Condividi</strong> e poi <strong>Salva su File</strong>. Seleziona la cartella in cui vuoi conservare il gioco.</p></div></article>
-  <article class="step"><div class="num">7</div><div><h3>Avvia il gioco</h3><p>Hai terminato! Puoi giocare su Phosphor Emulator oppure trasferire la ROM su un altro emulatore compatibile.</p></div></article>
+  <article class="step"><div class="num">3</div><div><h3>Applica la patch DEFINITIVE ITA</h3><p>Tieni premuto sul gioco, seleziona <strong>Apply ROM Patch</strong>, scegli esattamente <code data-patch-filename="def">Verifica in corso…</code> e premi <strong>Apply</strong>.</p></div></article>
+  <article class="step"><div class="num">4</div><div><h3>Salva la ROM modificata</h3><p>Apri il menu del gioco, scegli <strong>Condividi</strong> e poi <strong>Salva su File</strong>. Seleziona la cartella in cui vuoi conservare il gioco.</p></div></article>
+  <article class="step"><div class="num">5</div><div><h3>Avvia il gioco</h3><p>Hai terminato! Puoi giocare su Phosphor Emulator oppure trasferire la ROM su un altro emulatore compatibile.</p></div></article>
  </div>
 </section>
 <footer><strong>Boundless Black 2</strong> è un hack di Magickappy. Traduzione italiana a cura di Farivii.<br>Pokémon appartiene a Nintendo, Game Freak e The Pokémon Company. Progetto fan-made non ufficiale.</footer>
@@ -135,6 +131,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid curre
 
 
 
-<script src="../patch-catalog.js?v=2" defer></script>
+<script src="../patch-catalog.js?v=3" defer></script>
 </body>
 </html>

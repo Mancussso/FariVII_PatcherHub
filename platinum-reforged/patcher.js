@@ -5,10 +5,10 @@ if(!input||!drop||!button)return;
 const $=id=>document.getElementById(id);
 const DB_NAME='rom-patcher-test-db',STORE='roms',ROM_KEY='platinum-reforged';
 let db=null;
-const languageInputs=[...document.querySelectorAll('input[name="outputLanguage"]')];
-function chosenLanguage(){return languageInputs.find(x=>x.checked)?.value||'ita';}
-function updateButtonLabel(){if(!completed)button.textContent=chosenLanguage()==='eng'?'Applica versione inglese':'Applica traduzione italiana';}
-languageInputs.forEach(x=>x.addEventListener('change',()=>{completed=false;if(resultUrl){URL.revokeObjectURL(resultUrl);resultUrl=null;}updateButtonLabel();button.disabled=!selected;status(chosenLanguage()==='eng'?'Verrà creata la versione inglese.':'Verrà creata la versione italiana.');}));
+
+
+function updateButtonLabel(){if(!completed)button.textContent='Applica patch';}
+
 function openRomDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE)};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
 function readSavedRom(){return new Promise((resolve,reject)=>{const req=db.transaction(STORE).objectStore(STORE).get(ROM_KEY);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);});}
 function writeSavedRom(value){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(value,ROM_KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
@@ -16,7 +16,7 @@ function deleteSavedRom(){return new Promise((resolve,reject)=>{const tx=db.tran
 function setRomStatus(message,kind=''){const el=$('romStatus');el.textContent=message;el.className='status'+(kind?' '+kind:'');}
 function updateMemoryUI(){const tag=$('savedTag'),save=$('saveRomBtn'),remove=$('removeRomBtn');if(!tag)return;tag.textContent=selected&&selected._fromStorage?'ROM verificata':'Nessuna ROM';if(!selected)setRomStatus('La ROM rimane sul dispositivo: non viene caricata su GitHub.');save.disabled=!selected||!db||!!selected._fromStorage||selected.size>512*1024*1024;remove.disabled=!selected||!db;}
 const workerUrl=new URL('./patch-worker.js?v=20261216-originalromonly',document.currentScript.src);let selected=null,resultUrl=null,worker=null,running=false,completed=false;
-const stages=[{key:'eng',name:'Platinum Reforged ENG',sourceName:'ROM originale compatibile'},{key:'ita',name:'Platinum Reforged ITA',sourceName:'ROM inglese già patchata'}];
+
 const status=(m,t='')=>{$('status').textContent=m;$('status').className='status'+(t?' '+t:'');};
 
 async function unwrapRomFile(file){
@@ -103,13 +103,13 @@ openRomDB().then(async opened=>{db=opened;const saved=await readSavedRom();if(sa
 ['dragenter','dragover'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.add('drag');}));
 ['dragleave','drop'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.remove('drag');}));
 drop.addEventListener('drop',e=>choose(e.dataTransfer.files[0]));
-async function getPatch(path,stage,index,total){
+async function getPatch(path,stage){
  const targets=PatchCatalog.targets(stage);
  let lastError;
  for(let source=0;source<targets.length;source++){
   const target=targets[source];
   try{
-   status('Download '+index+'/'+total+': '+stage.name+' · '+target.label+'…');
+   status('Download · '+stage.name+' · '+target.label+'…');
    const response=await fetch(target.url,{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);
    let buffer;
    if(!response.body||typeof response.body.getReader!=='function')buffer=await response.arrayBuffer();
@@ -120,7 +120,7 @@ async function getPatch(path,stage,index,total){
      const now=performance.now();
      if(now-lastPaint>250||!lastPaint){
       const speed=((loaded-lastBytes)/1048576/Math.max((now-lastTime)/1000,.001)).toFixed(1),current=(loaded/1048576).toFixed(1),length=Number(response.headers.get('content-length'))||0,totalMb=length?(length/1048576).toFixed(1):'?';
-      status('Download '+index+'/'+total+': '+stage.name+' · '+current+' / '+totalMb+' MB · '+speed+' MB/s · '+target.label);
+      status('Download · '+stage.name+' · '+current+' / '+totalMb+' MB · '+speed+' MB/s · '+target.label);
       if(length)progress('Download '+stage.name+'…',Math.min(49,Math.floor(loaded/length*49)));
       lastPaint=now;lastTime=now;lastBytes=loaded;
      }
@@ -134,9 +134,9 @@ async function getPatch(path,stage,index,total){
  throw Error('Download non riuscito da GitHub Pages, GitHub Raw e jsDelivr: '+(lastError?.message||'errore sconosciuto'));
 }
 
-function apply(buffer,patch,stage,index){return new Promise((resolve,reject)=>{worker.onmessage=e=>{const d=e.data;if(d.type==='progress')progress(stage.name+' · '+d.text,Math.min(96,Math.round(index*50+d.percent*.48)));else if(d.type==='done')resolve({buffer:d.buffer});else if(d.type==='error')reject(Error(d.message));};worker.onerror=e=>reject(Error(e.message||'Errore nel motore di patch.'));worker.postMessage({source:buffer,patch,format:stage.format,sourceName:stage.sourceName},[buffer,patch]);});}
+function apply(buffer,patch,stage){return new Promise((resolve,reject)=>{worker.onmessage=e=>{const d=e.data;if(d.type==='progress')progress(stage.name+' · '+d.text,Math.min(96,Math.round(50+d.percent*.46)));else if(d.type==='done')resolve({buffer:d.buffer});else if(d.type==='error')reject(Error(d.message));};worker.onerror=e=>reject(Error(e.message||'Errore nel motore di patch.'));worker.postMessage({source:buffer,patch,format:stage.format,sourceName:stage.sourceName},[buffer,patch]);});}
 button.addEventListener('click',async()=>{if(running||!selected)return;running=true;button.disabled=true;button.textContent='Applicazione in corso…';$('progressWrap').style.display='block';worker=new Worker(workerUrl);
-try{let buffer=null;status('Ricerca delle patch aggiornate…');const catalog=await PatchCatalog.load();const selectedStages=(chosenLanguage()==='eng'?stages.slice(0,1):stages).map(stage=>({...stage,...PatchCatalog.entry(catalog,stage.key),name:stage.name}));for(let i=0;i<selectedStages.length;i++){progress('Download '+selectedStages[i].name+'…',i*50+2);const patch=await getPatch(selectedStages[i].path,selectedStages[i],i+1,selectedStages.length);if(buffer===null)buffer=await selected.arrayBuffer();const result=await apply(buffer,patch,selectedStages[i],i);buffer=result.buffer;}worker.terminate();worker=null;status('Preparazione del download della ROM…');resultUrl=URL.createObjectURL(new Blob([buffer],{type:'application/octet-stream'}));buffer=null;completed=true;const downloadLink=document.createElement('a');downloadLink.href=resultUrl;downloadLink.download=selectedStages[selectedStages.length-1].path.split('/').pop().replace(/\.(bps|xdelta)$/i,'.nds');document.body.append(downloadLink);downloadLink.click();downloadLink.remove();progress('Operazione completata.',100);status('Completato! Il download di Platinum Reforged è stato avviato automaticamente.','success');button.textContent='Download avviato';button.disabled=true;}
+try{status('Ricerca della patch italiana…');const stage={...PatchCatalog.entry(await PatchCatalog.load(),'ita'),sourceName:'ROM originale compatibile'};progress('Download della patch…',2);const patch=await getPatch(stage.path,stage);let {buffer}=await apply(await selected.arrayBuffer(),patch,stage);worker.terminate();worker=null;status('Preparazione del download della ROM…');resultUrl=URL.createObjectURL(new Blob([buffer],{type:'application/octet-stream'}));buffer=null;completed=true;const downloadLink=document.createElement('a');downloadLink.href=resultUrl;downloadLink.download=stage.path.split('/').pop().replace(/\.(bps|xdelta)$/i,'.nds');document.body.append(downloadLink);downloadLink.click();downloadLink.remove();progress('Operazione completata.',100);status('Completato! Il download di Platinum Reforged è stato avviato automaticamente.','success');button.textContent='Download avviato';button.disabled=true;}
 catch(e){$('progressWrap').style.display='none';status('ATTENZIONE — '+e.message,'error');button.textContent='Riprova';}
 finally{if(worker)worker.terminate();worker=null;running=false;button.disabled=!selected||selected.size>512*1024*1024;if(completed)button.disabled=true;}
 });

@@ -5,16 +5,16 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-GAMES = {"boundless-black-2": ("INGLESE", "ITALIANO", "DEFINITIVE"),
-         "heartfelt-gold": ("INGLESE", "ITALIANO"),
-         "platinum-reforged": ("INGLESE", "ITALIANO")}
+GAMES = {"boundless-black-2": ("DEFINITIVE",),
+         "heartfelt-gold": ("ITALIANO",),
+         "platinum-reforged": ("ITALIANO",)}
 
 def scan(root=ROOT):
     catalog = {}
     for game, folders in GAMES.items():
         catalog[game] = {}
         for folder in folders:
-            relative = Path(game) / "PATCH" / folder
+            relative = Path(game) / "PATCH"
             directory = root / relative
             candidates = sorted(p for p in directory.iterdir()
                                 if p.is_file() and not p.is_symlink() and p.suffix.lower() in (".bps", ".xdelta")) if directory.is_dir() else []
@@ -40,10 +40,10 @@ def boundless_version(name):
     return match.group(1) if match else None
 
 def sync_boundless_version(root, catalog):
-    english = catalog["boundless-black-2"]["INGLESE"]
-    version = boundless_version(english.get("name", ""))
+    definitive = catalog["boundless-black-2"]["DEFINITIVE"]
+    version = boundless_version(definitive.get("name", ""))
     if not version:
-        print("::warning::Versione Boundless non riconosciuta nella patch inglese; mantengo l'ultima versione visualizzata.")
+        print("::warning::Versione Boundless non riconosciuta nella patch DEFINITIVE; mantengo l'ultima versione visualizzata.")
         return
     number = r"\d+\.\d+\.\d+(?: v\d+)?"
     rules = {
