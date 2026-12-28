@@ -622,7 +622,9 @@ function sprite(src){
 function editArm(){
     const pos=u(32), size=u(44), raw=bytes.subarray(pos,pos+size);
     check(raw.length===size && size>500000 && size<2000000,'ARM9');
-    const extra=u(pos+size-4);
+    // Definitive ITA stores ARM9 uncompressed (SDK compressedStaticEnd is zero).
+    const plain=u(pos+4044)===0xdec00621 && u(pos+4048)===0x2106c0de && u(pos+4036)===0;
+    const extra=plain ? 0 : u(pos+size-4);
     check(extra<1000000,'dimensione ARM9');
     function unpack(src){
       const out=new Uint8Array(size+extra);
@@ -2095,7 +2097,9 @@ function sprite(src){
 function editArm(){
     const pos=u(32), size=u(44), raw=bytes.subarray(pos,pos+size);
     check(raw.length===size && size>500000 && size<2000000,'ARM9');
-    const extra=u(pos+size-4);
+    // Definitive ITA stores ARM9 uncompressed (SDK compressedStaticEnd is zero).
+    const plain=u(pos+4044)===0xdec00621 && u(pos+4048)===0x2106c0de && u(pos+4036)===0;
+    const extra=plain ? 0 : u(pos+size-4);
     check(extra<1000000,'dimensione ARM9');
     function unpack(src){
       const out=new Uint8Array(size+extra);
