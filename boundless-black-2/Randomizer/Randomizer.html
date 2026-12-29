@@ -82,23 +82,23 @@ body[data-page="randomizer"] #config{grid-template-columns:minmax(0,1.55fr) minm
 body[data-page="randomizer"] .preset-description{margin:0 0 14px;padding:14px;border:1px solid var(--ui-line);border-radius:13px;background:var(--ui-inset);color:var(--ui-muted);font-size:.92rem}
 body[data-page="randomizer"] .preset-description strong{display:block;color:var(--ui-accent);margin-bottom:4px}
 body[data-page="randomizer"] .preset-actions{display:flex;flex-wrap:wrap;gap:8px}
-@media(max-width:780px){body[data-page="randomizer"] .hero{grid-template-columns:1fr}body[data-page="randomizer"] .hero-art{height:230px}body[data-page="randomizer"] .hubbar .hub-links{flex-basis:auto;justify-content:flex-start}}</style><style>.settings-heading{margin:26px 0 12px}.settings-heading p{margin:4px 0;color:var(--ui-muted)}.advanced-group{margin:24px 0;border:1px solid var(--ui-line);border-radius:var(--ui-radius);padding:0 16px;background:var(--ui-inset)}.advanced-group>summary{padding:18px 0;font-size:1.15rem;color:var(--ui-accent)}.advanced-group>summary small{display:block;color:var(--ui-muted);font-weight:400}.advanced-inline>summary{font-size:.9rem;color:var(--ui-accent);padding:10px 0}.advanced-inline[open]{padding-bottom:10px}</style></head>
+@media(max-width:780px){body[data-page="randomizer"] .hero{grid-template-columns:1fr}body[data-page="randomizer"] .hero-art{height:230px}body[data-page="randomizer"] .hubbar .hub-links{flex-basis:auto;justify-content:flex-start}}</style><style>.settings-heading{margin:26px 0 12px}.settings-heading p{margin:4px 0;color:var(--ui-muted)}.advanced-group{margin:24px 0;border:1px solid var(--ui-line);border-radius:var(--ui-radius);padding:0 16px;background:var(--ui-inset)}.advanced-group>summary{padding:18px 0;font-size:1.15rem;color:var(--ui-accent)}.advanced-group>summary small{display:block;color:var(--ui-muted);font-weight:400}.advanced-inline>summary{font-size:.9rem;color:var(--ui-accent);padding:10px 0}.advanced-inline[open]{padding-bottom:10px}</style><style>#shareRom{width:100%;margin:10px 0;padding:14px;border:1px solid var(--ui-accent,#41dbe1);border-radius:12px;background:transparent;color:inherit;font:inherit;font-weight:700}#shareRom[hidden]{display:none!important}#rom{max-width:100%;min-width:0}#romCheck,#status{overflow-wrap:anywhere}@media(max-width:720px){input,select,textarea{font-size:16px!important}}</style></head>
 <body data-page="randomizer" data-project="boundless"><a class="skip-to-content" href="#main-content">Vai al contenuto</a><main id="main-content" tabindex="-1">
 <div class="hubbar"><a class="brand" href="../../index.html"><img src="../../images/Favicon%20Boundless%20Black%202%20ITA.png?v=20261216" alt=""><span>Pokémon Boundless Black 2 · ITA</span></a><nav class="hub-links" aria-label="Navigazione del progetto"><a href="../index.html">Home</a><a href="../applica-patch.html">Applica patch</a>
 <a href="../applica-patch-ios.html">iOS</a><a href="../Boundless_Black_2_Wiki_ITA/docs/it/" target="_blank" rel="noopener noreferrer">Wiki ↗</a><a href="../tutorial.html">Tutorial</a><a href="Randomizer.html" aria-current="page">Randomizer</a><a href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a></nav></div><header class="top hero"><div><div class="eyebrow">Boundless Black 2</div><h1>Randomizer.</h1><p>Personalizza la tua avventura: scegli starter, incontri, allenatori e molto altro. Carica una ROM di Boundless Black 2 già tradotta, ottenuta tramite la pagina <a href="../applica-patch.html" style="color:var(--ui-accent);text-decoration:underline;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;display:inline!important;min-height:0!important">Applica patch</a>, e configura la tua partita.</p></div><img class="hero-art" src="../../images/Artwork%20Boundless%20Black%202%20ITA.png" alt="Artwork di Pokémon Boundless Black 2"></header>
-<div class="panel" style="margin-bottom:20px;border-left:3px solid var(--ui-accent)"><p style="margin:0"><strong>Stai usando un iPhone o un iPad?</strong> Prova a generare la ROM più volte. Se non funziona, prova a cambiare browser e, se possibile, utilizza un altro dispositivo.</p></div>
+<div class="panel" style="margin-bottom:20px;border-left:3px solid var(--ui-accent)"><p style="margin:0"><strong>Su iPhone e iPad</strong> apri questa pagina in Safari. Scegli da File la ROM .nds già tradotta, crea la ROM modificata e tocca «Scarica la ROM». Troverai il file in Download. Se parti dalla ROM originale, usa prima il <a href="../applica-patch-ios.html">patcher iOS</a>.</p></div>
 <form id="config">
 <aside><div class="panel"><h2><label for="rom">Scegli la ROM</label></h2>
 <p class="hint">Usa il file .nds di Boundless Black 2 già tradotto, versione 1.1.0 ITA o Definitive.</p>
-<input id="rom" type="file" accept=".nds" required><small>Il file resta sul tuo dispositivo.</small><small id="romCheck" role="status">Compatibilità verificata durante la generazione.</small>
+<input id="rom" type="file" required><small>Il file resta sul tuo dispositivo.</small><small id="romCheck" role="status">Compatibilità verificata durante la generazione.</small>
 </div>
 <div class="end"><div class="panel" style="margin-top:12px"><details><summary>Riepilogo configurazione</summary><p id="configSummary" class="hint"></p></details><p id="total" style="margin-top:0" aria-live="polite"></p>
 <button id="run">Crea la ROM modificata</button>
-<p id="configWarning" role="status" hidden style="color:#f4bd83"></p><p id="status" role="status"></p><a id="save" hidden>Scarica la ROM (.nds)</a><a id="spoiler" hidden>Scarica i dettagli delle modifiche</a>
+<p id="configWarning" role="status" hidden style="color:#f4bd83"></p><p id="status" role="status"></p><a id="save" hidden>Scarica la ROM (.nds)</a><button id="shareRom" type="button" hidden>Condividi o salva su File</button><a id="spoiler" hidden>Scarica i dettagli delle modifiche</a>
 <details id="starterPreview" hidden><summary>Scopri i tre Pokémon iniziali</summary><div id="starterList"></div></details>
 </div>
 <div class="panel" style="margin-top:12px"><h2>Seed e configurazione</h2><p class="hint">Personalizza la tua challenge o condividila con gli amici.</p><div style="border-top:1px solid var(--line);padding-top:12px"><label class="seed" for="seed">Seed della partita</label><div class="line"><input id="seed" required maxlength="64" autocomplete="off" spellcheck="false"><button type="button" id="newShare">Nuovo seed</button></div><p class="hint">Il seed decide quali risultati casuali ottieni. Cambialo per avere una partita diversa senza perdere le impostazioni. Potrebbero cambiare anche starter, selvatici e allenatori.</p></div><div style="border-top:1px solid var(--line);padding-top:12px"><label class="seed" for="shareCode">Codice configurazione</label><p class="hint">Contiene tutte le impostazioni e il seed. Importalo per riprendere una challenge o condividerla con un amico. Dopo l'importazione puoi modificare qualsiasi opzione.</p><textarea id="shareCode" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" style="width:100%;box-sizing:border-box;resize:vertical" placeholder="Incolla qui un codice BB2"></textarea><button type="button" id="copyShare">Copia codice configurazione</button><button type="button" id="loadShare">Importa codice configurazione</button><p id="shareStatus" class="hint" role="status"></p><label class="seed" for="recoverRom">Recupera configurazione dalla ROM</label><p class="hint">Hai dimenticato di salvare il codice? Seleziona una ROM generata con questa funzione: recupererai seed e impostazioni. Per creare una nuova variante usa poi una ROM non randomizzata.</p><input id="recoverRom" type="file" accept=".nds"><p id="recoverStatus" class="hint" role="status"></p></div><details><summary>Come personalizzare una challenge?</summary><p>Importa il codice della challenge. Se vuoi risultati casuali diversi, premi Nuovo seed: le regole restano uguali. Se vuoi scegliere altri starter, apri la sezione Starter e usa Scegli manualmente. Cambiare singole opzioni può influenzare anche altri risultati casuali.</p><p>Quando hai finito, copia il codice aggiornato. Per riprodurre la stessa partita usa la stessa ROM e versione del Randomizer.</p></details></div><details><summary>Salva o carica le tue impostazioni</summary><button type="button" id="export">Salva impostazioni</button><label class="seed" for="import">Apri le impostazioni salvate (.json)</label><input id="import" type="file" accept=".json"></details>
-<details><summary>Prima di giocare e aiuto per melonDS</summary><p>Conserva una copia del salvataggio e inizia una nuova partita. Alcune combinazioni potrebbero impedirti di proseguire. Per creare la ROM servono più di 512 MB di memoria libera.</p><p style="margin-top:10px">Se melonDS segnala un errore di comunicazione, riavvia il gioco e scegli Continua. Rispondi No alla richiesta di collegamento, poi Sì per giocare senza C-Gear.</p></details></div></aside>
+<details><summary>Prima di giocare e aiuto per melonDS</summary><p>Conserva una copia del salvataggio e inizia una nuova partita. Alcune combinazioni potrebbero impedirti di proseguire. Lascia spazio per salvare la ROM da 512 MB.</p><p style="margin-top:10px">Se melonDS segnala un errore di comunicazione, riavvia il gioco e scegli Continua. Rispondi No alla richiesta di collegamento, poi Sì per giocare senza C-Gear.</p></details></div></aside>
 <section><div class="line"><h2>Cosa vuoi modificare?</h2><button type="button" id="clear">Disattiva tutto</button></div>
 <div class="panel" style="margin-top:12px"><h2>Preset di partita</h2><p class="hint">Applica una configurazione completa, poi personalizzala. Sostituisce le opzioni correnti.</p><div class="choice"><label for="preset">Configurazione</label><select id="preset" aria-describedby="presetDescription"><option value="classic">Classic Randomizer</option><option value="balanced">Balanced Adventure</option><option value="nuzlocke">Nuzlocke Challenge</option><option value="competitive">Competitive Challenge</option><option value="chaos">Absolute Chaos</option><option value="bossrush">Boss Rush Challenge</option><option value="shiny">Shiny Challenge</option><option value="custom">Mio preset personalizzato</option></select></div><div class="preset-description" id="presetDescription" aria-live="polite"><strong>Classic Randomizer</strong>Randomizza starter, Pokémon selvatici e squadre degli allenatori.</div><div class="preset-actions"><button type="button" id="applyPreset">Applica preset</button><button type="button" id="savePreset">Salva mio preset</button></div></div><div class="settings-heading"><h2>Impostazioni base</h2><p>Le modifiche principali per iniziare subito.</p></div><details class="section"><summary>Starter<span class="count"></span></summary><label class="row"><span>Pokémon iniziali<small>Sostituisce Snivy, Tepig e Oshawott con tre nuove scelte. Gli sprite nella valigetta sono sperimentali e potrebbero apparire errati.</small></span><input type="checkbox" name="starters"></label><div class="sub" id="starterOptions" hidden><details class="advanced-inline"><summary>Altre opzioni</summary><p class="hint">Senza filtri o restrizioni attivi, possono capitare tutti i 1.025 Pokémon, comprese evoluzioni, leggendari e misteriosi.</p><label class="row"><span>Solo starter classici<small>Limita la scelta a una lista di 16 starter classici invece di usare tutto il Pokédex.</small></span><input type="checkbox" name="classic"></label><select name="starterPool" hidden aria-label="Lista completa"><option value="0">Tutti i 1.025 Pokémon</option></select><label class="row"><span>Escludi leggendari dagli starter<small>Impedisce che tra le tre scelte iniziali compaiano leggendari, misteriosi o Ultracreature.</small></span><input type="checkbox" name="starterBan"></label><label class="row"><span>Solo Pokémon base<small>Permette solo Pokémon che non derivano da un’evoluzione: per esempio Charmander, ma non Charmeleon.</small></span><input type="checkbox" name="starterBase"></label><label class="row"><span>Solo linee a tre stadi<small>Sceglie Pokémon alla prima forma di una linea con almeno tre stadi, come Charmander, Charmeleon e Charizard.</small></span><input type="checkbox" name="starterThree"></label><label class="row"><span>Starter bilanciati<small>I tre starter hanno una forza di base simile: il totale più alto può superare quello più basso al massimo del 15%.</small></span><input type="checkbox" name="starterBalanced"></label><label class="row"><span>Mossa offensiva garantita<small>Garantisce a ciascuno starter una mossa offensiva di potenza moderata entro il livello 5.</small></span><input type="checkbox" name="starterAttack"></label><label class="row"><span>Mossa STAB garantita<small>Garantisce una mossa offensiva dello stesso tipo dello starter, così può sfruttare il bonus di danno STAB.</small></span><input type="checkbox" name="starterStab"></label><label class="row"><span>Scegli manualmente<small>Ti permette di scegliere personalmente i tre starter. Devono essere diversi e rispettare i filtri attivi.</small></span><input type="checkbox" name="starterCustom"></label><div id="customStarters" hidden><p id="starterInfo" class="hint" aria-live="polite"></p><div class="starter-previews"><div><canvas id="starterCanvas1" width="96" height="96" hidden aria-label="Sprite starter 1"></canvas><small id="starterData1"></small></div><div><canvas id="starterCanvas2" width="96" height="96" hidden aria-label="Sprite starter 2"></canvas><small id="starterData2"></small></div><div><canvas id="starterCanvas3" width="96" height="96" hidden aria-label="Sprite starter 3"></canvas><small id="starterData3"></small></div></div><label class="choice">Starter 1<select name="starterPick1" id="starterPick1"><option value="0">Scegli Pokémon</option></select></label><label class="choice">Starter 2<select name="starterPick2" id="starterPick2"><option value="0">Scegli Pokémon</option></select></label><label class="choice">Starter 3<select name="starterPick3" id="starterPick3"><option value="0">Scegli Pokémon</option></select></label></div><small>La lista degli starter classici ha priorità. Senza filtri puoi ottenere qualsiasi specie implementata.</small></details></div></details>
 <details class="section"><summary>Pokémon selvatici<span class="count"></span></summary><label class="row"><span>Pokémon selvatici<small>Cambia le specie incontrate in natura. Per cambiare i livelli, usa la sezione Livelli.</small></span><input type="checkbox" name="wild"></label><div class="sub" id="wildOptions" hidden><details class="advanced-inline"><summary>Altre opzioni</summary><label class="choice">Come sceglierli<select id="balance" name="balance"><option value="0">Completamente casuale</option><option value="5">Bilanciata · ±5%</option><option value="10">Bilanciata · ±10%</option><option value="15">Bilanciata · ±15%</option><option value="20">Bilanciata · ±20%</option></select></label><small id="balanceHelp"></small><label class="row"><span>Sostituzione globale 1:1<small>Se Patrat diventa Riolu, sarà Riolu in tutto il gioco. Specie diverse possono avere lo stesso sostituto.</small></span><input type="checkbox" name="wildGlobal"></label><label class="row"><span>Evoluzioni progressive<small>Rende gli incontri più graduali: sotto il livello 20 favorisce Pokémon base che possono evolversi; dal 20 forme base o intermedie; dal 40 forme finali. Il bilanciamento delle statistiche ha priorità. Con la modalità 1:1 usa il livello più basso della specie originale. Non cambia come si evolvono i tuoi Pokémon.</small></span><input type="checkbox" name="wildProgressive"></label><label class="row"><span>Tutto il Pokédex<small>Permette di scegliere tra tutte le 1.025 specie, anche quelle assenti dagli incontri originali.</small></span><input type="checkbox" name="wildAll"></label><label class="row"><span>Forme alternative selvatiche<small>Permette di incontrare anche forme alternative già presenti negli incontri del gioco. Non include le trasformazioni temporanee in battaglia.</small></span><input type="checkbox" name="wildForms"></label><label class="row"><span>Incontri tematici<small>Cerca di mantenere il tipo del Pokémon originale. Per Surf e pesca favorisce il tipo Acqua. Gli altri filtri hanno priorità.</small></span><input type="checkbox" name="wildTheme"></label><label class="choice">Quota leggendari / misteriosi<select name="wildLegend"><option value="0">Originale / automatica</option><option value="5">5%</option><option value="10">10%</option><option value="20">20%</option><option value="50">50%</option><option value="100">100%</option></select></label><small>Scegli quanto spesso il Randomizer può estrarre leggendari o misteriosi. Per esempio, 10% significa una probabilità del 10% per ogni associazione, non esattamente un incontro su dieci. Non è compatibile con il bilanciamento BST, l’esclusione dei leggendari o le Challenge.</small></details></div></details>
@@ -143,20 +143,14 @@ function configurationError(o){
   if((gen||lo||hi)&&!o.starters&&!o.wild&&!o.trainers&&!c)return 'Attiva almeno starter, selvatici o allenatori per usare i filtri specie.';
   return '';
 }
-function randomize(buffer, options, seed, log=[]) {
-  const configError=configurationError(options);if(configError)throw Error(configError);
-  const view = new DataView(buffer), bytes = new Uint8Array(buffer);
-  const u = i => view.getUint32(i,true), h = i => view.getUint16(i,true);
-  function check(ok, name) {
-    if (!ok) throw Error('Formato non riconosciuto ('+name+'). Nessun file generato.');
-  }
-  check(bytes.length >= 512 && u(12)===0x45574d49,'Black 2 IMWE');
+// Keep absolute NDS offsets while loading only the files used by the engine.
+function romFiles(bytes,u,h,check){
   const root=u(64), fat=u(72), files=new Map();
   function directory(id,path) {
     check(id*8<u(68),'cartella');
     let pos=root+u(root+8*id), index=h(root+8*id+4);
-    while(bytes[pos]) {
-      const tag=bytes[pos++], len=tag&127;
+    while(bytes.at(pos)) {
+      const tag=bytes.at(pos++), len=tag&127;
       check(pos+len<=root+u(68),'nomi file');
       const name=path+String.fromCharCode(...bytes.subarray(pos,pos+len));
       pos+=len;
@@ -168,6 +162,90 @@ function randomize(buffer, options, seed, log=[]) {
     }
   }
   directory(0,'');
+  return files;
+}
+async function openRomParts(file,options){
+ const parts=[],offsets=new WeakMap();
+ let total=0,last;
+ function check(ok,label){if(!ok)throw Error('ROM non compatibile · '+label)}
+ function part(at,size){
+  if(!last||at<last.start||at+size>last.end)last=parts.find(p=>p.start<=at&&at+size<=p.end);
+  check(last&&size>=0,'intervallo '+at);
+  return last;
+ }
+ const view={
+  getUint32(at){const p=part(at,4);return p.dv.getUint32(at-p.start,true)},
+  getUint16(at){const p=part(at,2);return p.dv.getUint16(at-p.start,true)},
+  setUint32(at,v){const p=part(at,4);p.dv.setUint32(at-p.start,v,true)}
+ };
+ const bytes={
+  length:file.size,
+  at(at){const p=part(at,1);return p.data[at-p.start]},
+  subarray(at,end=file.size){const p=part(at,end-at);return p.data.subarray(at-p.start,end-p.start)},
+  set(data,at){const p=part(at,data.length);p.data.set(data,at-p.start)}
+ };
+ async function add(start,size){
+  check(start>=0&&size>0&&start+size<=file.size,'dimensione archivio');
+  const end=start+size;
+  if(parts.some(p=>start>=p.start&&end<=p.end))return;
+  check(!parts.some(p=>start<p.end&&end>p.start),'archivi sovrapposti');
+  total+=size;check(total<110*1024*1024,'archivi troppo grandi');
+  const buf=await file.slice(start,end).arrayBuffer();
+  check(buf.byteLength===size,'lettura incompleta');
+  offsets.set(buf,start);parts.push({start,end,data:new Uint8Array(buf),dv:new DataView(buf)});
+ }
+ const u=view.getUint32,h=view.getUint16;
+ check(file.size===536870912,'dimensione');
+ await add(0,1024);
+ check(u(12)===0x45574d49,'Black 2 IMWE');
+ for(const field of [64,72])await add(u(field),u(field+4));
+ const files=romFiles(bytes,u,h,check);
+ const fat=u(72);
+ async function loadEntry(entry){
+  check(entry>=fat&&entry+8<=fat+u(76),'indice dei file');
+  await add(u(entry),u(entry+4)-u(entry));
+ }
+ const names=['0/1/6','0/1/8','0/1/9','0/2/1','0/5/6','0/9/1','0/9/2','1/2/7','2/8/2'];
+ if(options.starters)names.push('0/0/4','2/0/2','0/0/3');
+ if(options.tm)names.push('0/0/2');
+ for(const name of names)await loadEntry(files.get('a/'+name));
+ if(options.tm||+options.shiny)await add(u(32),u(44));
+ if(options.starters){
+  await add(u(80),u(84));
+  let ov=u(80);
+  while(ov<u(80)+u(84)&&u(ov)!==316)ov+=32;
+  check(ov<u(80)+u(84),'selezione starter');
+  await loadEntry(fat+8*u(ov+24));
+ }
+ const dest=Math.ceil(u(128)/512)*512;
+ const tail=file.size-32768;
+ const room=Math.min(524288,u(0x1c0)-dest,tail-dest);
+ if(room>0)await add(dest,room);
+ await add(tail,32768);
+ return {bytes,view,absolute:row=>offsets.get(row.buffer)+row.byteOffset,
+  exportParts:()=>parts.sort((a,b)=>a.start-b.start).map(p=>({start:p.start,data:p.data}))};
+}
+function assembleRom(file,parts){
+ const chunks=[];let pos=0;
+ for(const {start,data} of parts){
+  if(start<pos||start+data.length>file.size)throw Error('Posizione di archivio non valida.');
+  if(start>pos)chunks.push(file.slice(pos,start));
+  chunks.push(data);pos=start+data.length;
+ }
+ if(pos<file.size)chunks.push(file.slice(pos));
+ const result=new Blob(chunks,{type:'application/octet-stream'});
+ if(result.size!==file.size)throw Error('File incompleto. Riprova.');
+ return result;
+}
+function randomize(buffer, options, seed, log=[]) {
+  const configError=configurationError(options);if(configError)throw Error(configError);
+  const view=buffer.view||new DataView(buffer),bytes=buffer.bytes||new Uint8Array(buffer),absolute=buffer.absolute||(row=>row.byteOffset);
+  const u = i => view.getUint32(i,true), h = i => view.getUint16(i,true);
+  function check(ok, name) {
+    if (!ok) throw Error('Formato non riconosciuto ('+name+'). Nessun file generato.');
+  }
+  check(bytes.length >= 512 && u(12)===0x45574d49,'Black 2 IMWE');
+  const fat=u(72),files=romFiles(bytes,u,h,check);
   function archive(name) {
     const entry=files.get('a/'+name);
     check(entry && entry+8<=fat+u(76),name);
@@ -376,7 +454,7 @@ function sprite(src){
       check(ov<u(80)+u(84),'overlay starter');
       const record=fat+8*u(ov+24),pos=u(record),size=u(record+4)-pos,raw=bytes.subarray(pos,pos+size);
       check(size>5000&&size<50000,'dimensione selezione');
-      const extra=(bytes[ov+31]&1)?u(pos+size-4):0;
+      const extra=(bytes.at(ov+31)&1)?u(pos+size-4):0;
       check(extra<50000,'compressione selezione');
     function unpack(src){
       const out=new Uint8Array(size+extra);
@@ -455,9 +533,9 @@ function sprite(src){
     check(messages && get(messages)===1 && get(messages,2)>=39,'testi di Belle');
     const names=STARTER_NAMES;
     const types='Normale Lotta Volante Veleno Terra Roccia Coleottero Spettro Acciaio Fuoco Acqua Erba Elettro Psico Ghiaccio Drago Buio Folletto'.split(' ');
-    const base=u(messages.byteOffset+12);
+    const base=u(absolute(messages)+12);
     picks.forEach((id,k)=>{
-      const off=base+4+(37-k)*8, start=base+u(messages.byteOffset+off), len=get(messages,off+4);
+      const off=base+4+(37-k)*8, start=base+u(absolute(messages)+off), len=get(messages,off+4);
       check(len>=25&&len<=60&&start+len*2<=messages.length,'testo starter');
       let key=get(messages,start+2*len-2)^65535,old='';
       for(let j=len-1;j>=0;j--){
@@ -775,7 +853,7 @@ function editArm(){
       let pos=start+8;
       [12,12,12,5,5,5,5].forEach((size,method)=>{
         for(let i=0;i<size;i++,pos+=4){
-          if(!area[start+method] || !h(area.byteOffset+pos)) continue;
+          if(!area[start+method] || !h(absolute(area)+pos)) continue;
           check(area[pos+2]>0 && area[pos+2]<=area[pos+3] && area[pos+3]<=100,'livelli selvatici');
           area[pos+2]=clampLevel(scale(area[pos+2],+options.wildLevel),'wild');area[pos+3]=clampLevel(scale(area[pos+3],+options.wildLevel),'wild');
           slots.push(area.subarray(pos,pos+2));slotLevels.push(area[pos+2]);slotMethods.push(method);
@@ -1244,8 +1322,8 @@ function editArm(){
     const moves=[];
     archive('0/1/8').forEach((row,i)=>{
       if(!i || !row.length) return;
-      check(row.length%4===0 && h(row.byteOffset+row.length-2)===65535,'mosse '+i);
-      for(let j=0;j<row.length-4;j+=4) if(h(row.byteOffset+j+2)>1 && h(row.byteOffset+j+2)<=100)
+      check(row.length%4===0 && h(absolute(row)+row.length-2)===65535,'mosse '+i);
+      for(let j=0;j<row.length-4;j+=4) if(h(absolute(row)+j+2)>1 && h(absolute(row)+j+2)<=100)
         moves.push(row.subarray(j,j+2));
     });
     mix('Mosse',moves);
@@ -1375,6 +1453,7 @@ function resetDownload(){
   if(save.hasAttribute('href')) URL.revokeObjectURL(save.href);
   save.removeAttribute('href');
   save.hidden=true;
+  el('shareRom').hidden=true;el('shareRom').onclick=null;
   el('status').textContent='';
 }
 form.oninput=resetDownload;
@@ -1393,7 +1472,8 @@ form.onsubmit=async event=>{
     if(!file||!/\.nds$/i.test(file.name)||file.size!==536870912) throw Error('Scegli il file .nds da 512 MB che hai ottenuto dopo la traduzione.');
     el('status').textContent='Sto preparando la tua ROM…';
     if(await configFromFile(file))throw Error('Questa ROM è già randomizzata. Recupera la configurazione e usa una ROM ITA o Definitive non randomizzata.');
-    const {blob,log,report,embedded}=await randomizeInWorker(file,options,seed);
+    const {parts,log,report,embedded}=await randomizeInWorker(file,options,seed);
+    const blob=assembleRom(file,parts);
     shareField.value=encodeConfig(seed,options);
     const starterNames=STARTER_NAMES;
     if(options.starters){
@@ -1416,7 +1496,19 @@ form.onsubmit=async event=>{
     save.href=URL.createObjectURL(blob);
     save.download=file.name.slice(0,-4)+'_random_'+seed.replace(/[^a-z0-9_-]/gi,'_')+'.nds';
     save.hidden=false;
-    el('status').textContent='La ROM è pronta. Avviala dal menu iniziale del gioco. Evita i salvataggi rapidi di altre ROM.'+(embedded?' Configurazione salvata nella ROM.':' Non è stato trovato spazio sicuro per salvare la configurazione nella ROM: copia il codice separatamente.');
+    const shareRom=el('shareRom');
+    try{
+      const attachment=new File([blob],save.download,{type:'application/octet-stream'});
+      if(navigator.canShare?.({files:[attachment]})){
+        shareRom.hidden=false;
+        shareRom.onclick=async()=>{
+          try{await navigator.share({files:[attachment]})}
+          catch(e){if(e.name!=='AbortError')el('status').textContent='Usa Scarica la ROM per salvare il file .nds.'}
+        };
+      }
+    }catch{}
+    save.scrollIntoView({block:'nearest'});
+    el('status').textContent='La ROM è pronta. Scarica il file .nds e attendi la fine del download prima di chiudere la pagina. Avviala dal menu iniziale del gioco. Evita i salvataggi rapidi di altre ROM.'+(embedded?' Configurazione salvata nella ROM.':' Non è stato trovato spazio sicuro per salvare la configurazione nella ROM: copia il codice separatamente.');
   }catch(error){
     el('status').textContent=error instanceof RangeError?'Controlla la versione della ROM e verifica di avere abbastanza memoria libera.':error.message;
   }finally{controls.forEach(x=>x.disabled=false);}
@@ -1471,7 +1563,7 @@ function readEmbedded(tail){
   return new TextDecoder().decode(data);
 }
 function embedConfig(buffer,seed,options){
-  const bytes=new Uint8Array(buffer),d=new DataView(buffer),start=bytes.length-CONFIG_TAIL;
+  const bytes=buffer.bytes||new Uint8Array(buffer),d=buffer.view||new DataView(buffer),start=bytes.length-CONFIG_TAIL;
   const tail=bytes.subarray(start),fill=tail[0];
   if((fill!==0&&fill!==255)||!tail.every(x=>x===fill))return false;
   const fat=d.getUint32(0x48,true),size=d.getUint32(0x4c,true);
@@ -1618,20 +1710,14 @@ function configurationError(o){
   if((gen||lo||hi)&&!o.starters&&!o.wild&&!o.trainers&&!c)return 'Attiva almeno starter, selvatici o allenatori per usare i filtri specie.';
   return '';
 }
-function randomize(buffer, options, seed, log=[]) {
-  const configError=configurationError(options);if(configError)throw Error(configError);
-  const view = new DataView(buffer), bytes = new Uint8Array(buffer);
-  const u = i => view.getUint32(i,true), h = i => view.getUint16(i,true);
-  function check(ok, name) {
-    if (!ok) throw Error('Formato non riconosciuto ('+name+'). Nessun file generato.');
-  }
-  check(bytes.length >= 512 && u(12)===0x45574d49,'Black 2 IMWE');
+// Keep absolute NDS offsets while loading only the files used by the engine.
+function romFiles(bytes,u,h,check){
   const root=u(64), fat=u(72), files=new Map();
   function directory(id,path) {
     check(id*8<u(68),'cartella');
     let pos=root+u(root+8*id), index=h(root+8*id+4);
-    while(bytes[pos]) {
-      const tag=bytes[pos++], len=tag&127;
+    while(bytes.at(pos)) {
+      const tag=bytes.at(pos++), len=tag&127;
       check(pos+len<=root+u(68),'nomi file');
       const name=path+String.fromCharCode(...bytes.subarray(pos,pos+len));
       pos+=len;
@@ -1643,6 +1729,90 @@ function randomize(buffer, options, seed, log=[]) {
     }
   }
   directory(0,'');
+  return files;
+}
+async function openRomParts(file,options){
+ const parts=[],offsets=new WeakMap();
+ let total=0,last;
+ function check(ok,label){if(!ok)throw Error('ROM non compatibile · '+label)}
+ function part(at,size){
+  if(!last||at<last.start||at+size>last.end)last=parts.find(p=>p.start<=at&&at+size<=p.end);
+  check(last&&size>=0,'intervallo '+at);
+  return last;
+ }
+ const view={
+  getUint32(at){const p=part(at,4);return p.dv.getUint32(at-p.start,true)},
+  getUint16(at){const p=part(at,2);return p.dv.getUint16(at-p.start,true)},
+  setUint32(at,v){const p=part(at,4);p.dv.setUint32(at-p.start,v,true)}
+ };
+ const bytes={
+  length:file.size,
+  at(at){const p=part(at,1);return p.data[at-p.start]},
+  subarray(at,end=file.size){const p=part(at,end-at);return p.data.subarray(at-p.start,end-p.start)},
+  set(data,at){const p=part(at,data.length);p.data.set(data,at-p.start)}
+ };
+ async function add(start,size){
+  check(start>=0&&size>0&&start+size<=file.size,'dimensione archivio');
+  const end=start+size;
+  if(parts.some(p=>start>=p.start&&end<=p.end))return;
+  check(!parts.some(p=>start<p.end&&end>p.start),'archivi sovrapposti');
+  total+=size;check(total<110*1024*1024,'archivi troppo grandi');
+  const buf=await file.slice(start,end).arrayBuffer();
+  check(buf.byteLength===size,'lettura incompleta');
+  offsets.set(buf,start);parts.push({start,end,data:new Uint8Array(buf),dv:new DataView(buf)});
+ }
+ const u=view.getUint32,h=view.getUint16;
+ check(file.size===536870912,'dimensione');
+ await add(0,1024);
+ check(u(12)===0x45574d49,'Black 2 IMWE');
+ for(const field of [64,72])await add(u(field),u(field+4));
+ const files=romFiles(bytes,u,h,check);
+ const fat=u(72);
+ async function loadEntry(entry){
+  check(entry>=fat&&entry+8<=fat+u(76),'indice dei file');
+  await add(u(entry),u(entry+4)-u(entry));
+ }
+ const names=['0/1/6','0/1/8','0/1/9','0/2/1','0/5/6','0/9/1','0/9/2','1/2/7','2/8/2'];
+ if(options.starters)names.push('0/0/4','2/0/2','0/0/3');
+ if(options.tm)names.push('0/0/2');
+ for(const name of names)await loadEntry(files.get('a/'+name));
+ if(options.tm||+options.shiny)await add(u(32),u(44));
+ if(options.starters){
+  await add(u(80),u(84));
+  let ov=u(80);
+  while(ov<u(80)+u(84)&&u(ov)!==316)ov+=32;
+  check(ov<u(80)+u(84),'selezione starter');
+  await loadEntry(fat+8*u(ov+24));
+ }
+ const dest=Math.ceil(u(128)/512)*512;
+ const tail=file.size-32768;
+ const room=Math.min(524288,u(0x1c0)-dest,tail-dest);
+ if(room>0)await add(dest,room);
+ await add(tail,32768);
+ return {bytes,view,absolute:row=>offsets.get(row.buffer)+row.byteOffset,
+  exportParts:()=>parts.sort((a,b)=>a.start-b.start).map(p=>({start:p.start,data:p.data}))};
+}
+function assembleRom(file,parts){
+ const chunks=[];let pos=0;
+ for(const {start,data} of parts){
+  if(start<pos||start+data.length>file.size)throw Error('Posizione di archivio non valida.');
+  if(start>pos)chunks.push(file.slice(pos,start));
+  chunks.push(data);pos=start+data.length;
+ }
+ if(pos<file.size)chunks.push(file.slice(pos));
+ const result=new Blob(chunks,{type:'application/octet-stream'});
+ if(result.size!==file.size)throw Error('File incompleto. Riprova.');
+ return result;
+}
+function randomize(buffer, options, seed, log=[]) {
+  const configError=configurationError(options);if(configError)throw Error(configError);
+  const view=buffer.view||new DataView(buffer),bytes=buffer.bytes||new Uint8Array(buffer),absolute=buffer.absolute||(row=>row.byteOffset);
+  const u = i => view.getUint32(i,true), h = i => view.getUint16(i,true);
+  function check(ok, name) {
+    if (!ok) throw Error('Formato non riconosciuto ('+name+'). Nessun file generato.');
+  }
+  check(bytes.length >= 512 && u(12)===0x45574d49,'Black 2 IMWE');
+  const fat=u(72),files=romFiles(bytes,u,h,check);
   function archive(name) {
     const entry=files.get('a/'+name);
     check(entry && entry+8<=fat+u(76),name);
@@ -1851,7 +2021,7 @@ function sprite(src){
       check(ov<u(80)+u(84),'overlay starter');
       const record=fat+8*u(ov+24),pos=u(record),size=u(record+4)-pos,raw=bytes.subarray(pos,pos+size);
       check(size>5000&&size<50000,'dimensione selezione');
-      const extra=(bytes[ov+31]&1)?u(pos+size-4):0;
+      const extra=(bytes.at(ov+31)&1)?u(pos+size-4):0;
       check(extra<50000,'compressione selezione');
     function unpack(src){
       const out=new Uint8Array(size+extra);
@@ -1930,9 +2100,9 @@ function sprite(src){
     check(messages && get(messages)===1 && get(messages,2)>=39,'testi di Belle');
     const names=STARTER_NAMES;
     const types='Normale Lotta Volante Veleno Terra Roccia Coleottero Spettro Acciaio Fuoco Acqua Erba Elettro Psico Ghiaccio Drago Buio Folletto'.split(' ');
-    const base=u(messages.byteOffset+12);
+    const base=u(absolute(messages)+12);
     picks.forEach((id,k)=>{
-      const off=base+4+(37-k)*8, start=base+u(messages.byteOffset+off), len=get(messages,off+4);
+      const off=base+4+(37-k)*8, start=base+u(absolute(messages)+off), len=get(messages,off+4);
       check(len>=25&&len<=60&&start+len*2<=messages.length,'testo starter');
       let key=get(messages,start+2*len-2)^65535,old='';
       for(let j=len-1;j>=0;j--){
@@ -2250,7 +2420,7 @@ function editArm(){
       let pos=start+8;
       [12,12,12,5,5,5,5].forEach((size,method)=>{
         for(let i=0;i<size;i++,pos+=4){
-          if(!area[start+method] || !h(area.byteOffset+pos)) continue;
+          if(!area[start+method] || !h(absolute(area)+pos)) continue;
           check(area[pos+2]>0 && area[pos+2]<=area[pos+3] && area[pos+3]<=100,'livelli selvatici');
           area[pos+2]=clampLevel(scale(area[pos+2],+options.wildLevel),'wild');area[pos+3]=clampLevel(scale(area[pos+3],+options.wildLevel),'wild');
           slots.push(area.subarray(pos,pos+2));slotLevels.push(area[pos+2]);slotMethods.push(method);
@@ -2719,8 +2889,8 @@ function editArm(){
     const moves=[];
     archive('0/1/8').forEach((row,i)=>{
       if(!i || !row.length) return;
-      check(row.length%4===0 && h(row.byteOffset+row.length-2)===65535,'mosse '+i);
-      for(let j=0;j<row.length-4;j+=4) if(h(row.byteOffset+j+2)>1 && h(row.byteOffset+j+2)<=100)
+      check(row.length%4===0 && h(absolute(row)+row.length-2)===65535,'mosse '+i);
+      for(let j=0;j<row.length-4;j+=4) if(h(absolute(row)+j+2)>1 && h(absolute(row)+j+2)<=100)
         moves.push(row.subarray(j,j+2));
     });
     mix('Mosse',moves);
@@ -2763,7 +2933,7 @@ function readEmbedded(tail){
   return new TextDecoder().decode(data);
 }
 function embedConfig(buffer,seed,options){
-  const bytes=new Uint8Array(buffer),d=new DataView(buffer),start=bytes.length-CONFIG_TAIL;
+  const bytes=buffer.bytes||new Uint8Array(buffer),d=buffer.view||new DataView(buffer),start=bytes.length-CONFIG_TAIL;
   const tail=bytes.subarray(start),fill=tail[0];
   if((fill!==0&&fill!==255)||!tail.every(x=>x===fill))return false;
   const fat=d.getUint32(0x48,true),size=d.getUint32(0x4c,true);
@@ -2782,4 +2952,13 @@ async function configFromFile(file){
   return readEmbedded(new Uint8Array(await file.slice(-CONFIG_TAIL).arrayBuffer()));
 }
 
-self.onmessage=async e=>{try{const {file,options,seed}=e.data;let buffer=await file.arrayBuffer();self.postMessage({phase:'Randomizzazione in corso…'});const log=[],report=randomize(buffer,options,seed,log);const embedded=embedConfig(buffer,seed,options);self.postMessage({phase:'Preparazione del download della ROM…'});const blob=new Blob([buffer],{type:'application/octet-stream'});buffer=null;self.postMessage({blob,log,report,embedded});}catch(error){self.postMessage({error:error.message||String(error)});}};</script></body></html>
+self.onmessage=async e=>{
+ try{
+  const {file,options,seed}=e.data;
+  const buffer=await openRomParts(file,options);
+  self.postMessage({phase:'Randomizzazione in corso…'});
+  const log=[],report=randomize(buffer,options,seed,log);
+  const embedded=embedConfig(buffer,seed,options),parts=buffer.exportParts();
+  self.postMessage({parts,log,report,embedded},parts.map(p=>p.data.buffer));
+ }catch(error){self.postMessage({error:error.message||String(error)})}
+};</script></body></html>

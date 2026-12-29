@@ -81,8 +81,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid curre
 <p role="status" id="ios-status">Seleziona la ROM per iniziare.</p>
 <a id="ios-save" hidden>Scarica ROM .nds</a>
 <button id="ios-share" type="button" hidden>Condividi o salva su File</button>
+<p id="ios-random">Vuoi cambiare starter, incontri o allenatori? Attendi la fine del download, poi <a href="Randomizer/Randomizer.html?v=ios1" style="color:var(--accent)">apri il Randomizer</a> e seleziona la ROM italiana appena salvata.</p>
 </section>
 <style>
+#ios-save[hidden] ~ #ios-random{display:none}
 #ios-online{overflow-wrap:anywhere}#ios-online [hidden]{display:none}
 #ios-online input,#ios-online progress,#ios-online button,#ios-save{display:block;width:100%;margin:12px 0;accent-color:var(--accent);box-sizing:border-box}
 #ios-online input{font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px}

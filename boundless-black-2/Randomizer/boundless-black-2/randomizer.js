@@ -30,20 +30,14 @@ function configurationError(o){
   if((gen||lo||hi)&&!o.starters&&!o.wild&&!o.trainers&&!c)return 'Attiva almeno starter, selvatici o allenatori per usare i filtri specie.';
   return '';
 }
-function randomize(buffer, options, seed, log=[]) {
-  const configError=configurationError(options);if(configError)throw Error(configError);
-  const view = new DataView(buffer), bytes = new Uint8Array(buffer);
-  const u = i => view.getUint32(i,true), h = i => view.getUint16(i,true);
-  function check(ok, name) {
-    if (!ok) throw Error('Formato non riconosciuto ('+name+'). Nessun file generato.');
-  }
-  check(bytes.length >= 512 && u(12)===0x45574d49,'Black 2 IMWE');
+// Keep absolute NDS offsets while loading only the files used by the engine.
+function romFiles(bytes,u,h,check){
   const root=u(64), fat=u(72), files=new Map();
   function directory(id,path) {
     check(id*8<u(68),'cartella');
     let pos=root+u(root+8*id), index=h(root+8*id+4);
-    while(bytes[pos]) {
-      const tag=bytes[pos++], len=tag&127;
+    while(bytes.at(pos)) {
+      const tag=bytes.at(pos++), len=tag&127;
       check(pos+len<=root+u(68),'nomi file');
       const name=path+String.fromCharCode(...bytes.subarray(pos,pos+len));
       pos+=len;
@@ -55,6 +49,90 @@ function randomize(buffer, options, seed, log=[]) {
     }
   }
   directory(0,'');
+  return files;
+}
+async function openRomParts(file,options){
+ const parts=[],offsets=new WeakMap();
+ let total=0,last;
+ function check(ok,label){if(!ok)throw Error('ROM non compatibile · '+label)}
+ function part(at,size){
+  if(!last||at<last.start||at+size>last.end)last=parts.find(p=>p.start<=at&&at+size<=p.end);
+  check(last&&size>=0,'intervallo '+at);
+  return last;
+ }
+ const view={
+  getUint32(at){const p=part(at,4);return p.dv.getUint32(at-p.start,true)},
+  getUint16(at){const p=part(at,2);return p.dv.getUint16(at-p.start,true)},
+  setUint32(at,v){const p=part(at,4);p.dv.setUint32(at-p.start,v,true)}
+ };
+ const bytes={
+  length:file.size,
+  at(at){const p=part(at,1);return p.data[at-p.start]},
+  subarray(at,end=file.size){const p=part(at,end-at);return p.data.subarray(at-p.start,end-p.start)},
+  set(data,at){const p=part(at,data.length);p.data.set(data,at-p.start)}
+ };
+ async function add(start,size){
+  check(start>=0&&size>0&&start+size<=file.size,'dimensione archivio');
+  const end=start+size;
+  if(parts.some(p=>start>=p.start&&end<=p.end))return;
+  check(!parts.some(p=>start<p.end&&end>p.start),'archivi sovrapposti');
+  total+=size;check(total<110*1024*1024,'archivi troppo grandi');
+  const buf=await file.slice(start,end).arrayBuffer();
+  check(buf.byteLength===size,'lettura incompleta');
+  offsets.set(buf,start);parts.push({start,end,data:new Uint8Array(buf),dv:new DataView(buf)});
+ }
+ const u=view.getUint32,h=view.getUint16;
+ check(file.size===536870912,'dimensione');
+ await add(0,1024);
+ check(u(12)===0x45574d49,'Black 2 IMWE');
+ for(const field of [64,72])await add(u(field),u(field+4));
+ const files=romFiles(bytes,u,h,check);
+ const fat=u(72);
+ async function loadEntry(entry){
+  check(entry>=fat&&entry+8<=fat+u(76),'indice dei file');
+  await add(u(entry),u(entry+4)-u(entry));
+ }
+ const names=['0/1/6','0/1/8','0/1/9','0/2/1','0/5/6','0/9/1','0/9/2','1/2/7','2/8/2'];
+ if(options.starters)names.push('0/0/4','2/0/2','0/0/3');
+ if(options.tm)names.push('0/0/2');
+ for(const name of names)await loadEntry(files.get('a/'+name));
+ if(options.tm||+options.shiny)await add(u(32),u(44));
+ if(options.starters){
+  await add(u(80),u(84));
+  let ov=u(80);
+  while(ov<u(80)+u(84)&&u(ov)!==316)ov+=32;
+  check(ov<u(80)+u(84),'selezione starter');
+  await loadEntry(fat+8*u(ov+24));
+ }
+ const dest=Math.ceil(u(128)/512)*512;
+ const tail=file.size-32768;
+ const room=Math.min(524288,u(0x1c0)-dest,tail-dest);
+ if(room>0)await add(dest,room);
+ await add(tail,32768);
+ return {bytes,view,absolute:row=>offsets.get(row.buffer)+row.byteOffset,
+  exportParts:()=>parts.sort((a,b)=>a.start-b.start).map(p=>({start:p.start,data:p.data}))};
+}
+function assembleRom(file,parts){
+ const chunks=[];let pos=0;
+ for(const {start,data} of parts){
+  if(start<pos||start+data.length>file.size)throw Error('Posizione di archivio non valida.');
+  if(start>pos)chunks.push(file.slice(pos,start));
+  chunks.push(data);pos=start+data.length;
+ }
+ if(pos<file.size)chunks.push(file.slice(pos));
+ const result=new Blob(chunks,{type:'application/octet-stream'});
+ if(result.size!==file.size)throw Error('File incompleto. Riprova.');
+ return result;
+}
+function randomize(buffer, options, seed, log=[]) {
+  const configError=configurationError(options);if(configError)throw Error(configError);
+  const view=buffer.view||new DataView(buffer),bytes=buffer.bytes||new Uint8Array(buffer),absolute=buffer.absolute||(row=>row.byteOffset);
+  const u = i => view.getUint32(i,true), h = i => view.getUint16(i,true);
+  function check(ok, name) {
+    if (!ok) throw Error('Formato non riconosciuto ('+name+'). Nessun file generato.');
+  }
+  check(bytes.length >= 512 && u(12)===0x45574d49,'Black 2 IMWE');
+  const fat=u(72),files=romFiles(bytes,u,h,check);
   function archive(name) {
     const entry=files.get('a/'+name);
     check(entry && entry+8<=fat+u(76),name);
@@ -255,7 +333,7 @@ function sprite(src){
       check(ov<u(80)+u(84),'overlay starter');
       const record=fat+8*u(ov+24),pos=u(record),size=u(record+4)-pos,raw=bytes.subarray(pos,pos+size);
       check(size>5000&&size<50000,'dimensione selezione');
-      const extra=(bytes[ov+31]&1)?u(pos+size-4):0;
+      const extra=(bytes.at(ov+31)&1)?u(pos+size-4):0;
       check(extra<50000,'compressione selezione');
     function unpack(src){
       const out=new Uint8Array(size+extra);
@@ -334,9 +412,9 @@ function sprite(src){
     check(messages && get(messages)===1 && get(messages,2)>=39,'testi di Belle');
     const names=STARTER_NAMES;
     const types='Normale Lotta Volante Veleno Terra Roccia Coleottero Spettro Acciaio Fuoco Acqua Erba Elettro Psico Ghiaccio Drago Buio Folletto'.split(' ');
-    const base=u(messages.byteOffset+12);
+    const base=u(absolute(messages)+12);
     picks.forEach((id,k)=>{
-      const off=base+4+(37-k)*8, start=base+u(messages.byteOffset+off), len=get(messages,off+4);
+      const off=base+4+(37-k)*8, start=base+u(absolute(messages)+off), len=get(messages,off+4);
       check(len>=25&&len<=60&&start+len*2<=messages.length,'testo starter');
       let key=get(messages,start+2*len-2)^65535,old='';
       for(let j=len-1;j>=0;j--){
@@ -654,7 +732,7 @@ function editArm(){
       let pos=start+8;
       [12,12,12,5,5,5,5].forEach((size,method)=>{
         for(let i=0;i<size;i++,pos+=4){
-          if(!area[start+method] || !h(area.byteOffset+pos)) continue;
+          if(!area[start+method] || !h(absolute(area)+pos)) continue;
           check(area[pos+2]>0 && area[pos+2]<=area[pos+3] && area[pos+3]<=100,'livelli selvatici');
           area[pos+2]=clampLevel(scale(area[pos+2],+options.wildLevel),'wild');area[pos+3]=clampLevel(scale(area[pos+3],+options.wildLevel),'wild');
           slots.push(area.subarray(pos,pos+2));slotLevels.push(area[pos+2]);slotMethods.push(method);
@@ -1123,8 +1201,8 @@ function editArm(){
     const moves=[];
     archive('0/1/8').forEach((row,i)=>{
       if(!i || !row.length) return;
-      check(row.length%4===0 && h(row.byteOffset+row.length-2)===65535,'mosse '+i);
-      for(let j=0;j<row.length-4;j+=4) if(h(row.byteOffset+j+2)>1 && h(row.byteOffset+j+2)<=100)
+      check(row.length%4===0 && h(absolute(row)+row.length-2)===65535,'mosse '+i);
+      for(let j=0;j<row.length-4;j+=4) if(h(absolute(row)+j+2)>1 && h(absolute(row)+j+2)<=100)
         moves.push(row.subarray(j,j+2));
     });
     mix('Mosse',moves);
@@ -1253,6 +1331,7 @@ function resetDownload(){
   if(save.hasAttribute('href')) URL.revokeObjectURL(save.href);
   save.removeAttribute('href');
   save.hidden=true;
+  el('shareRom').hidden=true;el('shareRom').onclick=null;
   el('status').textContent='';
 }
 form.oninput=resetDownload;
@@ -1274,7 +1353,7 @@ form.onsubmit=async event=>{
     if(!seed || !Object.entries(options).some(([k,v])=>!['classic','exclude','balance','trainerBalance','wildGlobal','wildProgressive','starterPool','starterBan','starterBase','starterThree','starterBalanced','starterCustom','starterPick1','starterPick2','starterPick3','starterAttack','starterStab','wildAll','wildForms','wildTheme','wildLegend','evoBst','challengeType'].includes(k)&&v!=='0')) throw Error('Inserisci un codice e scegli almeno una modifica. Per escludere i leggendari, attiva anche i selvatici, gli incontri fissi o le squadre.');
     if(!/\.nds$/i.test(file.name)||file.size!==536870912) throw Error('Scegli il file .nds da 512 MB che hai ottenuto dopo la traduzione.');
     el('status').textContent='Sto preparando la tua ROM…';
-    const buffer=await file.arrayBuffer();
+    const buffer=await openRomParts(file,options);
     const log=[];
     const report=randomize(buffer, options, seed,log);
     const starterNames=STARTER_NAMES;
@@ -1293,10 +1372,22 @@ form.onsubmit=async event=>{
     spoiler.href=URL.createObjectURL(new Blob(['Boundless Black 2 · Beta 7\n'+file.name+'\nSeed '+seed+'\n'+JSON.stringify(options)+'\n'+report.join('\n')+'\n\nID interni e byte decimali, in ordine di archivio\n'+log.join('\n')],{type:'text/plain;charset=utf-8'}));
     spoiler.download='BB2_spoiler.txt';
     spoiler.hidden=false;
-    save.href=URL.createObjectURL(new Blob([buffer],{type:'application/octet-stream'}));
+    const blob=assembleRom(file,buffer.exportParts());save.href=URL.createObjectURL(blob);
     save.download=file.name.slice(0,-4)+'_random_'+seed.replace(/[^a-z0-9_-]/gi,'_')+'.nds';
     save.hidden=false;
-    el('status').textContent='La ROM è pronta. Avviala dal menu iniziale del gioco. Evita i salvataggi rapidi di altre ROM.';
+    const shareRom=el('shareRom');
+    try{
+      const attachment=new File([blob],save.download,{type:'application/octet-stream'});
+      if(navigator.canShare?.({files:[attachment]})){
+        shareRom.hidden=false;
+        shareRom.onclick=async()=>{
+          try{await navigator.share({files:[attachment]})}
+          catch(e){if(e.name!=='AbortError')el('status').textContent='Usa Scarica la ROM per salvare il file .nds.'}
+        };
+      }
+    }catch{}
+    save.scrollIntoView({block:'nearest'});
+    el('status').textContent='La ROM è pronta. Scarica il file .nds e attendi la fine del download prima di chiudere la pagina. Avviala dal menu iniziale del gioco. Evita i salvataggi rapidi di altre ROM.';
   }catch(error){
     el('status').textContent=error instanceof RangeError?'Controlla la versione della ROM e verifica di avere abbastanza memoria libera.':error.message;
   }finally{controls.forEach(x=>x.disabled=false);}
