@@ -113,3 +113,10 @@ body[data-page=hub] main>header .gradient-title{background:none!important;color:
  .hub-pad .rail button::after{max-height:14px;max-width:14px}
  .hub-pad .hub-actions input{min-width:0}
 }
+
+html:root[data-light] body[data-page=hub] main>header :is(h1,p.intro,.eyebrow,.hub-tag){color:white!important;-webkit-text-fill-color:white!important}
+html:root[data-light] body[data-page=hub] main>header .hub-actions a.hub-btn:not(.primary){background:#152c4b!important;color:white!important;border-color:#8399b9!important}
+html:root[data-light] body .hub-dock a[aria-current] span,html:root[data-light] body .hub-dock a[aria-current]{color:#07415a!important;background:#cbebf7!important}
+html:root[data-light] body .hub-pad .rail button.selected,html:root[data-light] body .hub-pad button.selected *{color:white!important}
+html:root[data-light] body .hub-update{color:#14563e!important}
+html:root[data-light] body .topbar :is(a,span){opacity:1!important;color:#16395b!important}
