@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="it">
 <head>
-  <meta name="description" content="Istruzioni per applicare manualmente la patch italiana di Pokémon Boundless Black 2 su iPhone e iPad con Phosphor Emulator.">
+  <meta name="description" content="Applica direttamente in Safari la patch italiana di Pokémon Boundless Black 2 su iPhone e iPad.">
   <link rel="canonical" href="https://mancussso.github.io/FariVII_PatcherHub/boundless-black-2/applica-patch-ios.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="FariVII PatcherHub">
-  <meta property="og:title" content="Pokémon Boundless Black 2 ITA su iPhone e iPad | Guida patch">
-  <meta property="og:description" content="Istruzioni per applicare manualmente la patch italiana di Pokémon Boundless Black 2 su iPhone e iPad con Phosphor Emulator.">
+  <meta property="og:title" content="Pokémon Boundless Black 2 ITA su iPhone e iPad | Patcher online">
+  <meta property="og:description" content="Applica direttamente in Safari la patch italiana di Pokémon Boundless Black 2 su iPhone e iPad.">
   <meta property="og:image" content="https://mancussso.github.io/FariVII_PatcherHub/images/Artwork%20Boundless%20Black%202%20ITA.png" />
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pokémon Boundless Black 2 ITA su iPhone e iPad | Guida patch">
-  <meta name="twitter:description" content="Istruzioni per applicare manualmente la patch italiana di Pokémon Boundless Black 2 su iPhone e iPad con Phosphor Emulator.">
+  <meta name="twitter:title" content="Pokémon Boundless Black 2 ITA su iPhone e iPad | Patcher online">
+  <meta name="twitter:description" content="Applica direttamente in Safari la patch italiana di Pokémon Boundless Black 2 su iPhone e iPad.">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -19,7 +19,7 @@
 
 <link rel="icon" type="image/png" href="../images/Favicon%20Boundless%20Black%202%20ITA.png?v=20261216">
 <link rel="apple-touch-icon" href="../images/Favicon%20Boundless%20Black%202%20ITA.png?v=20261216">
-<title>Pokémon Boundless Black 2 ITA su iPhone e iPad | Guida patch</title>
+<title>Pokémon Boundless Black 2 ITA su iPhone e iPad | Patcher online</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 :root{color-scheme:dark;--bg:#080b10;--panel:#111820;--panel2:#17232e;--line:#263b4a;--text:#f1f8fc;--muted:#a9bac5;--accent:#00d9ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -68,10 +68,30 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid curre
 <a href="applica-patch-ios.html" aria-current="page">iOS</a><a href="tutorial.html">Tutorial</a><a href="Boundless_Black_2_Wiki_ITA/docs/it/" target="_blank" rel="noopener noreferrer">Wiki ↗</a><a href="Randomizer/Randomizer.html">Randomizer</a><a href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a></nav>
 </div>
 <header class="hero">
- <div class="eyebrow">Pokémon Boundless Black 2 · Guida iOS</div>
- <h1>iPhone e iPad</h1>
-<p>Con Phosphor Emulator basta una patch per passare da Pokémon Black 2 originale a Boundless Black 2 DEFINITIVE in italiano.</p>
-</header>
+ <div class="eyebrow">Pokémon Boundless Black 2 · Patcher iOS</div>
+ <h1>iPhone e iPad</h1><p>Dalla ROM originale alla versione italiana con una sola patch, direttamente nel browser.</p>
+</header><section class="card" id="ios-online">
+<h2>Applica la patch in Safari</h2>
+<p>Seleziona la ROM originale di Pokémon Black 2 (USA, Europe) in formato <strong>.nds</strong> dall’app File. Se è in uno ZIP, toccalo prima in File per estrarlo.</p>
+<p class="muted">La ROM resta sul dispositivo. L’operazione può richiedere alcuni minuti. Tieni aperta questa pagina e lascia circa 2 GB liberi per i file temporanei e il download.</p>
+<label for="ios-rom">ROM originale · CRC32 D4427FD1</label>
+<input id="ios-rom" type="file">
+<button id="ios-apply" data-key="def" type="button" disabled>Applica patch</button>
+<progress hidden id="ios-progress" max="100"></progress>
+<p role="status" id="ios-status">Seleziona la ROM per iniziare.</p>
+<a id="ios-save" hidden>Scarica ROM .nds</a>
+<button id="ios-share" type="button" hidden>Condividi o salva su File</button>
+</section>
+<style>
+#ios-online{overflow-wrap:anywhere}#ios-online [hidden]{display:none}
+#ios-online input,#ios-online progress,#ios-online button,#ios-save{display:block;width:100%;margin:12px 0;accent-color:var(--accent);box-sizing:border-box}
+#ios-online input{font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px}
+#ios-online button,#ios-save{padding:15px;background:var(--accent);color:#080b10;text-align:center;border:0;border-radius:12px;font:inherit;font-weight:800;text-decoration:none}
+#ios-online button:disabled{opacity:.55}
+#ios-status{font-size:.95rem}
+</style>
+<script defer src="../ios.js?v=1"></script>
+<div class="definitive-info-row"><button type="button" class="definitive-info-link" id="definitiveInfo" aria-haspopup="dialog" aria-controls="definitiveDialog"><span aria-hidden="true">ⓘ</span> Scopri le funzionalità della DEFINITIVE</button></div><details><summary style="cursor:pointer;padding:18px 0;font-weight:700;color:var(--accent)">Metodo alternativo con Phosphor Emulator</summary>
 <section class="card">
  <h2>Prima di iniziare</h2>
  <ul>
@@ -87,7 +107,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid curre
  <div class="downloads">
   <a class="download" data-patch="def" aria-disabled="true"><strong>DEFINITIVE ITA · v1.1.0</strong><small>File: <code data-patch-filename="def">Verifica in corso…</code><br>Formato <b data-patch-format>…</b></small><span>Scarica patch ↓</span></a>
  </div>
- <div class="definitive-info-row"><button type="button" class="definitive-info-link" id="definitiveInfo" aria-haspopup="dialog" aria-controls="definitiveDialog"><span aria-hidden="true">ⓘ</span> Scopri le funzionalità della DEFINITIVE</button></div>
+ 
 </section>
 <section class="card">
  <h2>Applica la patch con Phosphor Emulator</h2>
@@ -99,7 +119,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid curre
   <article class="step"><div class="num">5</div><div><h3>Avvia il gioco</h3><p>Hai terminato! Puoi giocare su Phosphor Emulator oppure trasferire la ROM su un altro emulatore compatibile.</p></div></article>
  </div>
 </section>
-<footer><strong>Boundless Black 2</strong> è un hack di Magickappy. Traduzione italiana a cura di Farivii.<br>Pokémon appartiene a Nintendo, Game Freak e The Pokémon Company. Progetto fan-made non ufficiale.</footer>
+</details><footer><strong>Boundless Black 2</strong> è un hack di Magickappy. Traduzione italiana a cura di Farivii.<br>Pokémon appartiene a Nintendo, Game Freak e The Pokémon Company. Progetto fan-made non ufficiale.</footer>
 </main>
 <dialog class="definitive-dialog" id="definitiveDialog" aria-labelledby="definitiveTitle">
  <div class="definitive-dialog-header">
@@ -107,6 +127,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid curre
   <form method="dialog"><button class="definitive-close" type="submit" aria-label="Chiudi" autofocus>✕</button></form>
  </div>
  <ul class="definitive-features">
+  <li><strong>Radiant Shiny</strong>I nostri Pokémon shiny custom, con colorazioni personalizzate.<br><a href="https://fari-vii.github.io/radiant-dex-bb2/#249-0" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;display:inline-block;margin-top:6px;text-decoration:underline">Lista Radiant Shiny ↗</a></li>
+  <li><strong>Cura automatica con un solo tasto</strong>Cura i Pokémon della squadra utilizzando gli strumenti disponibili nella borsa.</li>
+  <li><strong>Ripristino dei PP</strong>Recupera i Punti Potenza delle mosse.</li>
+  <li><strong>Menu SELECT personalizzato</strong>Premi SELECT per aprire il menu personalizzato.</li>
+  <li><strong>Informazioni nel Pokédex</strong>Consulta le informazioni aggiuntive sui Pokémon.</li>
+  <li><strong>Strumenti lasciati dai Pokémon</strong>I Pokémon possono lasciare strumenti che puoi raccogliere.</li>
+  <li><strong>Gestione intelligente degli strumenti</strong>Gestione intelligente degli strumenti presenti nella borsa.</li>
   <li><strong>PC ovunque</strong>Accesso ai Pokémon nel PC da qualsiasi luogo.</li>
   <li><strong>Sfondi 3D</strong>Sfondi di lotta tridimensionali.</li>
   <li><strong>Selvatici visibili</strong>Pokémon selvatici visibili sulla mappa.</li>
