@@ -94,7 +94,7 @@ body[data-page="randomizer"] .preset-actions{display:flex;flex-wrap:wrap;gap:8px
 </div>
 <div class="end"><div class="panel" style="margin-top:12px"><details><summary>Riepilogo configurazione</summary><p id="configSummary" class="hint"></p></details><p id="total" style="margin-top:0" aria-live="polite"></p>
 <progress hidden class="hub-progress" max="100" id="batchBar"></progress><button id="run">Crea la ROM modificata</button>
-<p id="configWarning" role="status" hidden style="color:#f4bd83"></p><p id="status" role="status"></p><details id="completedHub" hidden><summary>Riepilogo della ROM</summary><ul id="completedList"></ul></details><a id="save" hidden>Scarica la ROM (.nds)</a><button id="shareRom" type="button" hidden>Condividi o salva su File</button><a id="spoiler" hidden>Scarica i dettagli delle modifiche</a>
+<p id="configWarning" role="status" hidden style="color:#f4bd83"></p><p id="status" role="status"></p><details id="completedHub" hidden><summary>Riepilogo della ROM</summary><ul id="completedList"></ul></details><a class="hub-btn" id="pairDownload" hidden>Scarica ROM B</a><a id="save" hidden>Scarica la ROM (.nds)</a><button id="shareRom" type="button" hidden>Condividi o salva su File</button><a id="spoiler" hidden>Scarica i dettagli delle modifiche</a>
 <details id="starterPreview" hidden><summary>Scopri i tre Pokémon iniziali</summary><div class="hub-result" id="resultSprites"></div><div id="starterList"></div></details>
 </div>
 <div class="panel" style="margin-top:12px"><h2>Seed e configurazione</h2><p class="hint">Personalizza la tua challenge o condividila con gli amici.</p><div style="border-top:1px solid var(--line);padding-top:12px"><label class="seed" for="seed">Seed della partita</label><div class="line"><input id="seed" required maxlength="64" autocomplete="off" spellcheck="false"><button type="button" id="newShare">Nuovo seed</button></div><p class="hint">Il seed decide quali risultati casuali ottieni. Cambialo per avere una partita diversa senza perdere le impostazioni. Potrebbero cambiare anche starter, selvatici e allenatori.</p></div><div style="border-top:1px solid var(--line);padding-top:12px"><label class="seed" for="shareCode">Codice configurazione</label><p class="hint">Contiene tutte le impostazioni e il seed. Importalo per riprendere una challenge o condividerla con un amico. Dopo l'importazione puoi modificare qualsiasi opzione.</p><textarea id="shareCode" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" style="width:100%;box-sizing:border-box;resize:vertical" placeholder="Incolla qui un codice BB2"></textarea><button type="button" id="copyShare">Copia codice configurazione</button><button type="button" id="loadShare">Importa codice configurazione</button><p id="shareStatus" class="hint" role="status"></p><label class="seed" for="recoverRom">Recupera configurazione dalla ROM</label><p class="hint">Hai dimenticato di salvare il codice? Seleziona una ROM generata con questa funzione: recupererai seed e impostazioni. Per creare una nuova variante usa poi una ROM non randomizzata.</p><input id="recoverRom" type="file" accept=".nds"><p id="recoverStatus" class="hint" role="status"></p></div><details><summary>Come personalizzare una challenge?</summary><p>Importa il codice della challenge. Se vuoi risultati casuali diversi, premi Nuovo seed: le regole restano uguali. Se vuoi scegliere altri starter, apri la sezione Starter e usa Scegli manualmente. Cambiare singole opzioni può influenzare anche altri risultati casuali.</p><p>Quando hai finito, copia il codice aggiornato. Per riprodurre la stessa partita usa la stessa ROM e versione del Randomizer.</p></details></div><details><summary>Salva o carica le tue impostazioni</summary><button type="button" id="export">Salva impostazioni</button><label class="seed" for="import">Apri le impostazioni salvate (.json)</label><input id="import" type="file" accept=".json"></details>
@@ -110,7 +110,14 @@ body[data-page="randomizer"] .preset-actions{display:flex;flex-wrap:wrap;gap:8px
 <details><summary>Preferiti e QR</summary><label>Nome del preferito<input id="favName" maxlength="45" placeholder="La mia partita"></label><div class="hub-actions"><button type="button" id="favAdd">Salva preferito</button><button type="button" id="qrBtn">Crea QR</button></div><small id="favMsg" role="status"></small><div id="favList" class="hub-actions"></div><div id="qrOut"></div><p>Il QR apre il Randomizer con seed e opzioni. La ROM resta sul dispositivo.</p></details>
 <details><summary>Regole Nuzlocke</summary><p>Il preset Nuzlocke configura la ROM. Il diario tiene traccia dei vincoli della partita.</p><label><input id="nzSingle" type="checkbox" checked> Un incontro per zona</label><label><input id="nzDupes" type="checkbox" checked> Niente doppioni</label><label><input id="nzPerma" type="checkbox" checked> KO definitivo</label>
 <div class="hub-actions"><button id="nzApply" type="button">Applica Nuzlocke</button><a class="hub-btn" href="../../strumenti.html#run" target="_blank" rel="noopener">Apri diario ↗</a></div><small id="nzMsg"></small></details>
-<details open><summary>Anteprima impostazioni</summary><p id="summaryText"></p></details></div><div class="settings-heading"><h2>Impostazioni base</h2><p>Le modifiche principali per iniziare subito.</p></div><details class="section"><summary>Starter<span class="count"></span></summary><label class="row"><span>Pokémon iniziali<small>Sostituisce Snivy, Tepig e Oshawott con tre nuove scelte. Gli sprite nella valigetta sono sperimentali e potrebbero apparire errati.</small></span><input type="checkbox" name="starters"></label><div class="sub" id="starterOptions" hidden><details class="advanced-inline"><summary>Altre opzioni</summary><p class="hint">Senza filtri o restrizioni attivi, possono capitare tutti i 1.025 Pokémon, comprese evoluzioni, leggendari e misteriosi.</p><label class="row"><span>Solo starter classici<small>Limita la scelta a una lista di 16 starter classici invece di usare tutto il Pokédex.</small></span><input type="checkbox" name="classic"></label><select name="starterPool" hidden aria-label="Lista completa"><option value="0">Tutti i 1.025 Pokémon</option></select><label class="row"><span>Escludi leggendari dagli starter<small>Impedisce che tra le tre scelte iniziali compaiano leggendari, misteriosi o Ultracreature.</small></span><input type="checkbox" name="starterBan"></label><label class="row"><span>Solo Pokémon base<small>Permette solo Pokémon che non derivano da un’evoluzione: per esempio Charmander, ma non Charmeleon.</small></span><input type="checkbox" name="starterBase"></label><label class="row"><span>Solo linee a tre stadi<small>Sceglie Pokémon alla prima forma di una linea con almeno tre stadi, come Charmander, Charmeleon e Charizard.</small></span><input type="checkbox" name="starterThree"></label><label class="row"><span>Starter bilanciati<small>I tre starter hanno una forza di base simile: il totale più alto può superare quello più basso al massimo del 15%.</small></span><input type="checkbox" name="starterBalanced"></label><label class="row"><span>Mossa offensiva garantita<small>Garantisce a ciascuno starter una mossa offensiva di potenza moderata entro il livello 5.</small></span><input type="checkbox" name="starterAttack"></label><label class="row"><span>Mossa STAB garantita<small>Garantisce una mossa offensiva dello stesso tipo dello starter, così può sfruttare il bonus di danno STAB.</small></span><input type="checkbox" name="starterStab"></label><label class="row"><span>Scegli manualmente<small>Ti permette di scegliere personalmente i tre starter. Devono essere diversi e rispettare i filtri attivi.</small></span><input type="checkbox" name="starterCustom"></label><div id="customStarters" hidden><p id="starterInfo" class="hint" aria-live="polite"></p><div class="starter-previews"><div><canvas id="starterCanvas1" width="96" height="96" hidden aria-label="Sprite starter 1"></canvas><small id="starterData1"></small></div><div><canvas id="starterCanvas2" width="96" height="96" hidden aria-label="Sprite starter 2"></canvas><small id="starterData2"></small></div><div><canvas id="starterCanvas3" width="96" height="96" hidden aria-label="Sprite starter 3"></canvas><small id="starterData3"></small></div></div><label class="choice">Starter 1<select name="starterPick1" id="starterPick1"><option value="0">Scegli Pokémon</option></select></label><label class="choice">Starter 2<select name="starterPick2" id="starterPick2"><option value="0">Scegli Pokémon</option></select></label><label class="choice">Starter 3<select name="starterPick3" id="starterPick3"><option value="0">Scegli Pokémon</option></select></label></div><small>La lista degli starter classici ha priorità. Senza filtri puoi ottenere qualsiasi specie implementata.</small></details></div></details>
+<details open><summary>Anteprima impostazioni</summary><p id="summaryText"></p></details></div><section class="hub-pad hub-box plus"><span class="hub-tag">Sfide e varianti</span><div class="hub-actions"><button type="button" class="primary" id="dayRun">Sfida del giorno</button><button type="button" id="chaosRun">Caos</button><button type="button" id="bossRun">Boss competitivi</button></div><p id="dailyText" role="status">La sfida giornaliera usa la data italiana e le stesse impostazioni per tutti. Usa la stessa versione di gioco senza modificare il preset.</p>
+<label><input name="pairRun" type="checkbox"> Soul Link · genera due ROM, A e B</label><p>Le due ROM hanno seed distinti e gli stessi vincoli. Registra le coppie e i KO nel <a href="../../sfide.html#link">diario Soul Link</a>. Le partite restano indipendenti negli emulatori.</p>
+<label><input name="hue" type="checkbox"> Colori casuali degli sprite di lotta</label>
+<label><input name="everyLevel" type="checkbox"> Evoluzione a ogni livello</label><small>Variante sperimentale. Ogni specie ottiene una destinazione casuale fissa dal livello 2, anche le forme finali. Sostituisce le evoluzioni normali. Non usarla su una partita che vuoi conservare.</small>
+<label><input id="blindMode" type="checkbox" name="noSpoil"> Anti-spoiler · nascondi starter, risultati e registro dettagliato</label>
+<details><summary>Squadre dei Capipalestra</summary><p>Scegli fino a sei specie per palestra. I posti lasciati liberi seguono le altre impostazioni. Le scelte manuali hanno la precedenza sui temi e sui filtri di forza.</p><div id="leaders"></div><input type="hidden" name="leaders" id="leaderData"></details>
+<details><summary>Ultime partite</summary><p>Solo seed e impostazioni vengono conservati su questo dispositivo. Puoi generare di nuovo il file dalla stessa ROM di partenza.</p><div id="runHistory"></div><button type="button" id="forgetRuns">Cancella cronologia</button></details>
+</section><div class="settings-heading"><h2>Impostazioni base</h2><p>Le modifiche principali per iniziare subito.</p></div><details class="section"><summary>Starter<span class="count"></span></summary><label class="row"><span>Pokémon iniziali<small>Sostituisce Snivy, Tepig e Oshawott con tre nuove scelte. Gli sprite nella valigetta sono sperimentali e potrebbero apparire errati.</small></span><input type="checkbox" name="starters"></label><div class="sub" id="starterOptions" hidden><details class="advanced-inline"><summary>Altre opzioni</summary><p class="hint">Senza filtri o restrizioni attivi, possono capitare tutti i 1.025 Pokémon, comprese evoluzioni, leggendari e misteriosi.</p><label class="row"><span>Solo starter classici<small>Limita la scelta a una lista di 16 starter classici invece di usare tutto il Pokédex.</small></span><input type="checkbox" name="classic"></label><select name="starterPool" hidden aria-label="Lista completa"><option value="0">Tutti i 1.025 Pokémon</option></select><label class="row"><span>Escludi leggendari dagli starter<small>Impedisce che tra le tre scelte iniziali compaiano leggendari, misteriosi o Ultracreature.</small></span><input type="checkbox" name="starterBan"></label><label class="row"><span>Solo Pokémon base<small>Permette solo Pokémon che non derivano da un’evoluzione: per esempio Charmander, ma non Charmeleon.</small></span><input type="checkbox" name="starterBase"></label><label class="row"><span>Solo linee a tre stadi<small>Sceglie Pokémon alla prima forma di una linea con almeno tre stadi, come Charmander, Charmeleon e Charizard.</small></span><input type="checkbox" name="starterThree"></label><label class="row"><span>Starter bilanciati<small>I tre starter hanno una forza di base simile: il totale più alto può superare quello più basso al massimo del 15%.</small></span><input type="checkbox" name="starterBalanced"></label><label class="row"><span>Mossa offensiva garantita<small>Garantisce a ciascuno starter una mossa offensiva di potenza moderata entro il livello 5.</small></span><input type="checkbox" name="starterAttack"></label><label class="row"><span>Mossa STAB garantita<small>Garantisce una mossa offensiva dello stesso tipo dello starter, così può sfruttare il bonus di danno STAB.</small></span><input type="checkbox" name="starterStab"></label><label class="row"><span>Scegli manualmente<small>Ti permette di scegliere personalmente i tre starter. Devono essere diversi e rispettare i filtri attivi.</small></span><input type="checkbox" name="starterCustom"></label><div id="customStarters" hidden><p id="starterInfo" class="hint" aria-live="polite"></p><div class="starter-previews"><div><canvas id="starterCanvas1" width="96" height="96" hidden aria-label="Sprite starter 1"></canvas><small id="starterData1"></small></div><div><canvas id="starterCanvas2" width="96" height="96" hidden aria-label="Sprite starter 2"></canvas><small id="starterData2"></small></div><div><canvas id="starterCanvas3" width="96" height="96" hidden aria-label="Sprite starter 3"></canvas><small id="starterData3"></small></div></div><label class="choice">Starter 1<select name="starterPick1" id="starterPick1"><option value="0">Scegli Pokémon</option></select></label><label class="choice">Starter 2<select name="starterPick2" id="starterPick2"><option value="0">Scegli Pokémon</option></select></label><label class="choice">Starter 3<select name="starterPick3" id="starterPick3"><option value="0">Scegli Pokémon</option></select></label></div><small>La lista degli starter classici ha priorità. Senza filtri puoi ottenere qualsiasi specie implementata.</small></details></div></details>
 <details class="section"><summary>Pokémon selvatici<span class="count"></span></summary><label class="row"><span>Pokémon selvatici<small>Cambia le specie incontrate in natura. Per cambiare i livelli, usa la sezione Livelli.</small></span><input type="checkbox" name="wild"></label><div class="sub" id="wildOptions" hidden><details class="advanced-inline"><summary>Altre opzioni</summary><label class="choice">Come sceglierli<select id="balance" name="balance"><option value="0">Completamente casuale</option><option value="5">Bilanciata · ±5%</option><option value="10">Bilanciata · ±10%</option><option value="15">Bilanciata · ±15%</option><option value="20">Bilanciata · ±20%</option></select></label><small id="balanceHelp"></small><label class="row"><span>Sostituzione globale 1:1<small>Se Patrat diventa Riolu, sarà Riolu in tutto il gioco. Specie diverse possono avere lo stesso sostituto.</small></span><input type="checkbox" name="wildGlobal"></label><label class="row"><span>Evoluzioni progressive<small>Rende gli incontri più graduali: sotto il livello 20 favorisce Pokémon base che possono evolversi; dal 20 forme base o intermedie; dal 40 forme finali. Il bilanciamento delle statistiche ha priorità. Con la modalità 1:1 usa il livello più basso della specie originale. Non cambia come si evolvono i tuoi Pokémon.</small></span><input type="checkbox" name="wildProgressive"></label><label class="row"><span>Tutto il Pokédex<small>Permette di scegliere tra tutte le 1.025 specie, anche quelle assenti dagli incontri originali.</small></span><input type="checkbox" name="wildAll"></label><label class="row"><span>Forme alternative selvatiche<small>Permette di incontrare anche forme alternative già presenti negli incontri del gioco. Non include le trasformazioni temporanee in battaglia.</small></span><input type="checkbox" name="wildForms"></label><label class="row"><span>Incontri tematici<small>Cerca di mantenere il tipo del Pokémon originale. Per Surf e pesca favorisce il tipo Acqua. Gli altri filtri hanno priorità.</small></span><input type="checkbox" name="wildTheme"></label><label class="choice">Quota leggendari / misteriosi<select name="wildLegend"><option value="0">Originale / automatica</option><option value="5">5%</option><option value="10">10%</option><option value="20">20%</option><option value="50">50%</option><option value="100">100%</option></select></label><small>Scegli quanto spesso il Randomizer può estrarre leggendari o misteriosi. Per esempio, 10% significa una probabilità del 10% per ogni associazione, non esattamente un incontro su dieci. Non è compatibile con il bilanciamento BST, l’esclusione dei leggendari o le Challenge.</small></details></div></details>
 <details class="section"><summary>Allenatori e boss<span class="count"></span></summary><label class="row"><span>Squadre degli allenatori<small>Cambia i Pokémon delle squadre avversarie, ma non i loro livelli. Per cambiare anche i livelli usa la sezione Livelli.</small></span><input type="checkbox" name="trainers"></label><div class="sub" id="trainerOptions" hidden><details class="advanced-inline"><summary>Altre opzioni</summary><label class="choice">Forza degli avversari<select id="trainerBalance" name="trainerBalance"><option value="0">Completamente casuale</option><option value="5">Bilanciata · ±5%</option><option value="10">Bilanciata · ±10%</option><option value="15">Bilanciata · ±15%</option><option value="20">Bilanciata · ±20%</option></select></label><small id="trainerHelp"></small></details></div></details>
 <details class="section"><summary>Incontri fissi e leggendari<span class="count"></span></summary><label class="row"><span>Incontri fissi<small>Cambia alcuni incontri prestabiliti, come i leggendari che trovi in luoghi specifici. Alcuni incontri necessari alla storia restano invariati.</small></span><input type="checkbox" name="static"></label><label class="row"><span>Escludi i leggendari<small>Esclude leggendari, misteriosi e Ultracreature dalle nuove specie di selvatici, incontri fissi e allenatori. Non elimina quelli degli incontri lasciati originali.</small></span><input type="checkbox" name="exclude"></label></details>
@@ -132,7 +139,17 @@ function generationOf(id){
   if(id>=710&&id<=1085)return MODERN_GENERATIONS[id]||9;
   return 0;
 }
+function validLeaders(k,v){
+ if(k!=='leaders'||typeof v!=='string'||v.length>512)return false;
+ if(!v)return true;
+ try{
+  const data=JSON.parse(v);
+  return !!data&&!Array.isArray(data)&&typeof data==='object'&&Object.entries(data).every(([k,r])=>/^11[2-9]$/.test(k)&&Array.isArray(r)&&r.length===6&&r.every(n=>Number.isInteger(n)&&(n===0||Object.hasOwn(STARTER_NAMES,n))));
+ }catch{return false}
+}
 function configurationError(o){
+ if(o.leaders&&!validLeaders('leaders',o.leaders))return 'Squadre non valide.';
+ if(o.everyLevel&&(o.evo||o.evoAll||o.trade||+o.evoLevel))return 'Per evolvere a ogni livello disattiva le altre modifiche alle evoluzioni.';
   const n=k=>Number(o[k]||0);
   const c=n('challengePool'),gen=n('generation'),lo=n('bstMin'),hi=n('bstMax');
   if(![0,1,2,3,4].includes(c)||gen<0||gen>9||!Number.isInteger(gen))return 'Modalità o generazione non valida.';
@@ -216,7 +233,7 @@ async function openRomParts(file,options){
   await add(u(entry),u(entry+4)-u(entry));
  }
  const names=['0/1/6','0/1/8','0/1/9','0/2/1','0/5/6','0/9/1','0/9/2','1/2/7','2/8/2'];
- if(options.starters)names.push('0/0/4','2/0/2','0/0/3');
+ if(options.starters)names.push('0/0/4','2/0/2','0/0/3');else if(options.hue)names.push('0/0/4');
  if(options.tm)names.push('0/0/2');
  for(const name of names)await loadEntry(files.get('a/'+name));
  if(options.tm||+options.shiny)await add(u(32),u(44));
@@ -954,7 +971,8 @@ function editArm(){
   }
   const species=personal.slice(1).filter(x=>x.length===76 && x[0] && x[24]);
   const restrictTrainers=!!(challenge||speciesFilter&&options.trainers);
-  const customRules=restrictTrainers||['bossLevel','bossSize','partyProgressive','bossAce','bossCompetitive','uniqueItems','hiddenOnly',...Array.from({length:8},(_,i)=>'gymType'+(112+i)),'theme','champion','rival','unique','normalOnly','trainerItems','competitive','partySize','finalAt','ivs','evs'].some(key=>options[key]&&options[key]!=='0');
+  const manual=JSON.parse(options.leaders||'{}');
+  const customRules=!!options.leaders||restrictTrainers||['bossLevel','bossSize','partyProgressive','bossAce','bossCompetitive','uniqueItems','hiddenOnly',...Array.from({length:8},(_,i)=>'gymType'+(112+i)),'theme','champion','rival','unique','normalOnly','trainerItems','competitive','partySize','finalAt','ivs','evs'].some(key=>options[key]&&options[key]!=='0');
   if(options.types&&options.familyTypes){
     const map=Array.from({length:18},(_,i)=>i),roll=rng('Tipi coerenti');
     for(let i=17;i>0;i--){const j=roll(i);[map[i],map[j]]=[map[j],map[i]]}
@@ -1169,7 +1187,8 @@ function editArm(){
       const min=[1,2,3,3][x[2]]||1;
       const teamLevel=Math.max(...Array.from({length:count},(_,j)=>get(original[i],j*oldWidth+2)));
       const progressive=teamLevel<16?2:teamLevel<30?3:teamLevel<45?4:teamLevel<60?5:6;
-      const requested=boss&&+options.bossSize?+options.bossSize:size|| (options.partyProgressive?Math.max(count,progressive):count);
+      const chosen=manual[cls]||[];
+      const requested=Math.max(chosen.reduce((a,id,j)=>id?j+1:a,0),boss&&+options.bossSize?+options.bossSize:size||(options.partyProgressive?Math.max(count,progressive):count));
       check(Number.isInteger(requested)&&requested>=1&&requested<=6,'dimensione squadra');
       const n=Math.max(requested,min);
       if(size&&n!==size)adjusted++;
@@ -1177,6 +1196,7 @@ function editArm(){
       const format=useCompetitive?f|3:(options.trainerItems||options.uniqueItems)?f|2:f,width=8+(format&2)+(format&1)*8;
       const party=new Uint8Array(n*width);
       const reserve=new Map(),used=new Set(),usedItems=new Set();
+      chosen.forEach((id,j)=>{if(!id)return;check(valid(id)&&!blocked.has(id)&&(!options.unique||!used.has(id)),'Capopalestra '+cls+' · scelta incompatibile');reserve.set(j,id);used.add(id)});
       if(rival&&options.rival&&!challenge){
         for(let j=0;j<count;j++){
           const base=get(original[i],oldWidth*j+4);
@@ -1235,7 +1255,7 @@ function editArm(){
         if(iv!==null)row[0]=Math.ceil(iv*255/31);
       }
       let aceSwap=-1;
-      if(boss&&options.bossAce&&n>1){
+      if(!chosen.length&&boss&&options.bossAce&&n>1){
         const scores=Array.from({length:n},(_,j)=>bst(get(party,j*width+4)+(get(party,j*width+6)<<11)));
         const strongest=scores.indexOf(Math.max(...scores));
         if(strongest!==n-1){const data=party.slice(strongest*width,(strongest+1)*width);party.copyWithin(strongest*width,(n-1)*width,n*width);party.set(data,(n-1)*width);aceSwap=strongest;}
@@ -1365,6 +1385,36 @@ function editArm(){
   }
   if(options.types||options.stats||options.abilities||options.held)personal.forEach((x,id)=>{if(x.length===76&&x[0])log.push('Profilo '+id+' · statistiche '+Array.from(x.slice(0,6))+' tipi '+x[6]+','+x[7]+' abilità '+Array.from(x.slice(24,27))+' strumenti '+[get(x,12),get(x,14),get(x,16)])});
   if(starterLabels)starterLabels();
+  if(options.leaders)report.push('Squadre manuali · '+Object.keys(manual).length+' palestre');
+  if(options.everyLevel){
+   const ev=archive('0/1/9'),roll=rng('Ad ogni livello'),can=allIds.filter(n=>!blocked.has(n)&&(!options.exclude||!rare.has(n)));
+   check(can.length>1,'servono almeno due destinazioni evolutive');
+   for(const id of allIds){
+    const row=ev[id];check(row?.length===42,'riga evolutiva');
+    let next=can[roll(can.length)];if(next===id)next=can[(can.indexOf(id)+1)%can.length];
+    row.fill(0);put(row,0,4);put(row,2,2);put(row,4,next);
+    log.push('A ogni livello '+id+' → '+next);
+   }
+   report.push('Evoluzione a ogni livello · '+allIds.length);
+  }
+  if(options.hue){
+   const art=archive('0/0/4'),shift=art[751*20]?.[0]===17?0:45,roll=rng('Tinte'),seen=new Set();
+   let count=0;
+   for(const id of allIds){
+    const rotation=1+roll(2);
+    for(const slot of [18,19]){
+     const p=art[id*20+(id>=751?shift:0)+slot];
+     if(p?.length!==72||p[0]!==82||p[1]!==76||p[2]!==67||p[3]!==78||seen.has(p.byteOffset))continue;
+     seen.add(p.byteOffset);
+     for(let j=42;j<72;j+=2){
+      const c=get(p,j),v=[c&31,(c>>5)&31,(c>>10)&31];
+      put(p,j,(c&32768)|v[rotation]|(v[(rotation+1)%3]<<5)|(v[(rotation+2)%3]<<10));
+     }
+     count++;
+    }
+   }
+   check(count>0,'palette dei Pokémon');report.push('Palette ricolorate · '+count);
+  }
   check(report.length,'seleziona almeno una categoria');
   return report;
 }
@@ -1462,7 +1512,7 @@ async function openPreviewRom(file){
 
 const el=id=>document.getElementById(id);
 const form=el('config'), save=el('save');
-function readOptions(){const o=Object.fromEntries(new FormData(form));if(!o.blocked)delete o.blocked;return o}
+function readOptions(){const o=Object.fromEntries(new FormData(form));if(!o.blocked)delete o.blocked;if(!o.leaders)delete o.leaders;return o}
 const preview=el('starterPreview');
 function resetDownload(){
   if(preview){preview.hidden=true;preview.open=false;}
@@ -1472,7 +1522,8 @@ function resetDownload(){
   spoiler.hidden=true;
   if(save.hasAttribute('href')) URL.revokeObjectURL(save.href);
   save.removeAttribute('href');
-  save.hidden=true;el('completedHub').hidden=true;
+  save.hidden=true;
+  const second=el('pairDownload');if(second.href)URL.revokeObjectURL(second.href);second.hidden=true;second.removeAttribute('href');el('completedHub').hidden=true;
   el('shareRom').hidden=true;el('shareRom').onclick=null;
   el('status').textContent='';
 }
@@ -1488,7 +1539,7 @@ form.onsubmit=async event=>{
   controls.forEach(x=>x.disabled=true);
   try{
     const problem=configurationError(options);if(problem)throw Error(problem);
-    if(!seed || !Object.entries(options).some(([k,v])=>!['blocked','familyTypes','classic','exclude','balance','trainerBalance','wildGlobal','wildProgressive','starterPool','starterBan','starterBase','starterThree','starterBalanced','starterCustom','starterPick1','starterPick2','starterPick3','starterAttack','starterStab','wildAll','wildForms','wildTheme','wildLegend','evoBst','challengeType'].includes(k)&&v!=='0')) throw Error('Inserisci un codice e scegli almeno una modifica. Per escludere i leggendari, attiva anche i selvatici, gli incontri fissi o le squadre.');
+    if(!seed || !Object.entries(options).some(([k,v])=>!['noSpoil','pairRun','blocked','familyTypes','classic','exclude','balance','trainerBalance','wildGlobal','wildProgressive','starterPool','starterBan','starterBase','starterThree','starterBalanced','starterCustom','starterPick1','starterPick2','starterPick3','starterAttack','starterStab','wildAll','wildForms','wildTheme','wildLegend','evoBst','challengeType'].includes(k)&&v!=='0')) throw Error('Inserisci un codice e scegli almeno una modifica. Per escludere i leggendari, attiva anche i selvatici, gli incontri fissi o le squadre.');
     if(!file||!/\.nds$/i.test(file.name)||file.size!==536870912) throw Error('Scegli il file .nds da 512 MB che hai ottenuto dopo la traduzione.');
     el('status').textContent='Sto preparando la tua ROM…';
     el('batchBar').hidden=false;
@@ -1496,6 +1547,14 @@ form.onsubmit=async event=>{
     if(await configFromFile(file))throw Error('Questa ROM è già randomizzata. Recupera la configurazione e usa una ROM ITA o Definitive non randomizzata.');
     const {parts,log,report,embedded}=await randomizeInWorker(file,options,seed);
     const blob=assembleRom(file,parts);
+    let partner=null;
+    if(options.pairRun){
+      el('status').textContent='Soul Link · preparazione della ROM B…';
+      const alt=seed.slice(0,59)+'-B'+(seed.endsWith('-B')?'2':'');
+      const other=await randomizeInWorker(file,options,alt);
+      partner=assembleRom(file,other.parts);
+      report.push('Soul Link · seed B '+alt);
+    }
     shareField.value=encodeConfig(seed,options);
     const starterNames=STARTER_NAMES;
     if(options.starters){
@@ -1505,20 +1564,28 @@ form.onsubmit=async event=>{
       });
       if(preview){
         el('starterList').textContent=picks.join('\n');
-        await drawResult(log);preview.hidden=false;
+        if(!options.noSpoil){
+          try{profileReader=await openPreviewRom(blob)}catch{}
+          await drawResult(log);preview.hidden=false;
+        }
       }
       log.unshift(...picks);
     }
     const spoiler=el('spoiler');
     spoiler.href=URL.createObjectURL(new Blob(['Boundless Black 2 · Beta 7\n'+file.name+'\nSeed '+seed+'\n'+JSON.stringify(options)+'\n'+report.join('\n')+'\n\nID interni e byte decimali, in ordine di archivio\n'+log.join('\n')],{type:'text/plain;charset=utf-8'}));
     spoiler.download='BB2_spoiler.txt';
-    spoiler.hidden=false;
+    spoiler.hidden=!!options.noSpoil;
     el('status').textContent='Preparazione del download della ROM…';
     await new Promise(resolve=>setTimeout(resolve,0));
     save.href=URL.createObjectURL(blob);
     save.download=file.name.slice(0,-4)+'_random_'+seed.replace(/[^a-z0-9_-]/gi,'_')+'.nds';
+    save.textContent=partner?'Scarica ROM A':'Scarica la ROM (.nds)';
+    if(partner){
+     const second=el('pairDownload');second.href=URL.createObjectURL(partner);second.download=save.download.replace(/\.nds$/i,'_B.nds');second.hidden=false;
+    }
+    rememberRun(seed,options);
     save.hidden=false;
-    const items=[(combo?'Patch italiana + Randomizer':'Randomizer')+' · '+Math.round(blob.size/1048576)+' MiB','Seed '+seed,...report];
+    const items=[(combo?'Patch italiana + Randomizer':'Randomizer')+' · '+Math.round(blob.size/1048576)+' MiB','Seed '+seed,...(options.noSpoil?['Anti-spoiler attivo']:report)];
     el('completedList').replaceChildren(...items.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
     el('completedHub').hidden=false;
     const shareRom=el('shareRom');
@@ -1567,7 +1634,7 @@ el('applyPreset').onclick=()=>{
 el('savePreset').onclick=()=>{try{localStorage.setItem('bb2-beta6-preset',JSON.stringify(readOptions()));el('preset').value='custom';el('status').textContent='Preset personalizzato salvato in questo browser.';}catch{el('status').textContent='Memoria del browser non disponibile: usa Salva impostazioni (JSON).';}};
 const checks=[...form.querySelectorAll('input[type=checkbox]')],selects=[...form.querySelectorAll('select[name]')];
 function applySettings(options){
-  el("blocked").value=options.blocked||"";renderBlocked();
+  window.reflectLeaders?.(options.leaders);el("blocked").value=options.blocked||"";renderBlocked();
   resetDownload();
   for(const x of checks)x.checked=options[x.name]==='on';
   for(const x of selects)x.value=x.name==='shiny'?(String(options.shiny??'512')==='0'?'8192':String(options.shiny??'512')):(options[x.name]??'0');
@@ -1628,7 +1695,7 @@ el('loadShare').onclick=()=>{
     if(code.length>24000||!/^BB2-[A-Za-z0-9_-]+$/.test(code))throw Error();
     const raw=Uint8Array.from(atob(code.slice(4).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
     const {version,seed,options}=JSON.parse(new TextDecoder().decode(raw));
-    if(version!==1||typeof seed!=='string'||!seed.trim()||seed.length>64||!options||typeof options!=='object'||Array.isArray(options)||Object.entries(options).some(([k,v])=>!validBlocked(k,v)&&!checks.some(x=>x.name===k&&v==='on')&&!selects.some(x=>x.name===k&&[...x.options].some(o=>o.value===v))))throw Error();
+    if(version!==1||typeof seed!=='string'||!seed.trim()||seed.length>64||!options||typeof options!=='object'||Array.isArray(options)||Object.entries(options).some(([k,v])=>!validBlocked(k,v)&&!validLeaders(k,v)&&!checks.some(x=>x.name===k&&v==='on')&&!selects.some(x=>x.name===k&&[...x.options].some(o=>o.value===v))))throw Error();
     applySettings(options);el('seed').value=seed;
     shareStatus.textContent='Configurazione importata: tutte le impostazioni sono aggiornate.';
   }catch{shareStatus.textContent='Codice non valido o incompatibile con questa versione.';}
@@ -1661,7 +1728,7 @@ el('import').onchange=async e=>{
     const legacyStarterPool=options&&['1','2'].includes(String(options.starterPool));
     if(options)options.starterPool='0';
     if(![2,3,4,5].includes(version)||typeof seed!=='string'||!seed.trim()||seed.length>64||!options||
-       Object.entries(options).some(([k,v])=>!validBlocked(k,v)&&!checks.some(x=>x.name===k&&v==='on')&&!selects.some(x=>x.name===k&&[...x.options].some(o=>o.value===v))))throw Error();
+       Object.entries(options).some(([k,v])=>!validBlocked(k,v)&&!validLeaders(k,v)&&!checks.some(x=>x.name===k&&v==='on')&&!selects.some(x=>x.name===k&&[...x.options].some(o=>o.value===v))))throw Error();
     applySettings(options);
     el('seed').value=seed;
     el('status').textContent=legacyB?'Impostazioni caricate. La vecchia modalità B è stata rimossa. I Pokémon selvatici potrebbero cambiare.':legacyStarterPool?'Impostazioni caricate. Le vecchie liste starter sono state sostituite dal Pokédex completo; gli starter potrebbero cambiare.':'Impostazioni caricate.';
@@ -1716,7 +1783,17 @@ function generationOf(id){
   if(id>=710&&id<=1085)return MODERN_GENERATIONS[id]||9;
   return 0;
 }
+function validLeaders(k,v){
+ if(k!=='leaders'||typeof v!=='string'||v.length>512)return false;
+ if(!v)return true;
+ try{
+  const data=JSON.parse(v);
+  return !!data&&!Array.isArray(data)&&typeof data==='object'&&Object.entries(data).every(([k,r])=>/^11[2-9]$/.test(k)&&Array.isArray(r)&&r.length===6&&r.every(n=>Number.isInteger(n)&&(n===0||Object.hasOwn(STARTER_NAMES,n))));
+ }catch{return false}
+}
 function configurationError(o){
+ if(o.leaders&&!validLeaders('leaders',o.leaders))return 'Squadre non valide.';
+ if(o.everyLevel&&(o.evo||o.evoAll||o.trade||+o.evoLevel))return 'Per evolvere a ogni livello disattiva le altre modifiche alle evoluzioni.';
   const n=k=>Number(o[k]||0);
   const c=n('challengePool'),gen=n('generation'),lo=n('bstMin'),hi=n('bstMax');
   if(![0,1,2,3,4].includes(c)||gen<0||gen>9||!Number.isInteger(gen))return 'Modalità o generazione non valida.';
@@ -1800,7 +1877,7 @@ async function openRomParts(file,options){
   await add(u(entry),u(entry+4)-u(entry));
  }
  const names=['0/1/6','0/1/8','0/1/9','0/2/1','0/5/6','0/9/1','0/9/2','1/2/7','2/8/2'];
- if(options.starters)names.push('0/0/4','2/0/2','0/0/3');
+ if(options.starters)names.push('0/0/4','2/0/2','0/0/3');else if(options.hue)names.push('0/0/4');
  if(options.tm)names.push('0/0/2');
  for(const name of names)await loadEntry(files.get('a/'+name));
  if(options.tm||+options.shiny)await add(u(32),u(44));
@@ -2538,7 +2615,8 @@ function editArm(){
   }
   const species=personal.slice(1).filter(x=>x.length===76 && x[0] && x[24]);
   const restrictTrainers=!!(challenge||speciesFilter&&options.trainers);
-  const customRules=restrictTrainers||['bossLevel','bossSize','partyProgressive','bossAce','bossCompetitive','uniqueItems','hiddenOnly',...Array.from({length:8},(_,i)=>'gymType'+(112+i)),'theme','champion','rival','unique','normalOnly','trainerItems','competitive','partySize','finalAt','ivs','evs'].some(key=>options[key]&&options[key]!=='0');
+  const manual=JSON.parse(options.leaders||'{}');
+  const customRules=!!options.leaders||restrictTrainers||['bossLevel','bossSize','partyProgressive','bossAce','bossCompetitive','uniqueItems','hiddenOnly',...Array.from({length:8},(_,i)=>'gymType'+(112+i)),'theme','champion','rival','unique','normalOnly','trainerItems','competitive','partySize','finalAt','ivs','evs'].some(key=>options[key]&&options[key]!=='0');
   if(options.types&&options.familyTypes){
     const map=Array.from({length:18},(_,i)=>i),roll=rng('Tipi coerenti');
     for(let i=17;i>0;i--){const j=roll(i);[map[i],map[j]]=[map[j],map[i]]}
@@ -2753,7 +2831,8 @@ function editArm(){
       const min=[1,2,3,3][x[2]]||1;
       const teamLevel=Math.max(...Array.from({length:count},(_,j)=>get(original[i],j*oldWidth+2)));
       const progressive=teamLevel<16?2:teamLevel<30?3:teamLevel<45?4:teamLevel<60?5:6;
-      const requested=boss&&+options.bossSize?+options.bossSize:size|| (options.partyProgressive?Math.max(count,progressive):count);
+      const chosen=manual[cls]||[];
+      const requested=Math.max(chosen.reduce((a,id,j)=>id?j+1:a,0),boss&&+options.bossSize?+options.bossSize:size||(options.partyProgressive?Math.max(count,progressive):count));
       check(Number.isInteger(requested)&&requested>=1&&requested<=6,'dimensione squadra');
       const n=Math.max(requested,min);
       if(size&&n!==size)adjusted++;
@@ -2761,6 +2840,7 @@ function editArm(){
       const format=useCompetitive?f|3:(options.trainerItems||options.uniqueItems)?f|2:f,width=8+(format&2)+(format&1)*8;
       const party=new Uint8Array(n*width);
       const reserve=new Map(),used=new Set(),usedItems=new Set();
+      chosen.forEach((id,j)=>{if(!id)return;check(valid(id)&&!blocked.has(id)&&(!options.unique||!used.has(id)),'Capopalestra '+cls+' · scelta incompatibile');reserve.set(j,id);used.add(id)});
       if(rival&&options.rival&&!challenge){
         for(let j=0;j<count;j++){
           const base=get(original[i],oldWidth*j+4);
@@ -2819,7 +2899,7 @@ function editArm(){
         if(iv!==null)row[0]=Math.ceil(iv*255/31);
       }
       let aceSwap=-1;
-      if(boss&&options.bossAce&&n>1){
+      if(!chosen.length&&boss&&options.bossAce&&n>1){
         const scores=Array.from({length:n},(_,j)=>bst(get(party,j*width+4)+(get(party,j*width+6)<<11)));
         const strongest=scores.indexOf(Math.max(...scores));
         if(strongest!==n-1){const data=party.slice(strongest*width,(strongest+1)*width);party.copyWithin(strongest*width,(n-1)*width,n*width);party.set(data,(n-1)*width);aceSwap=strongest;}
@@ -2949,6 +3029,36 @@ function editArm(){
   }
   if(options.types||options.stats||options.abilities||options.held)personal.forEach((x,id)=>{if(x.length===76&&x[0])log.push('Profilo '+id+' · statistiche '+Array.from(x.slice(0,6))+' tipi '+x[6]+','+x[7]+' abilità '+Array.from(x.slice(24,27))+' strumenti '+[get(x,12),get(x,14),get(x,16)])});
   if(starterLabels)starterLabels();
+  if(options.leaders)report.push('Squadre manuali · '+Object.keys(manual).length+' palestre');
+  if(options.everyLevel){
+   const ev=archive('0/1/9'),roll=rng('Ad ogni livello'),can=allIds.filter(n=>!blocked.has(n)&&(!options.exclude||!rare.has(n)));
+   check(can.length>1,'servono almeno due destinazioni evolutive');
+   for(const id of allIds){
+    const row=ev[id];check(row?.length===42,'riga evolutiva');
+    let next=can[roll(can.length)];if(next===id)next=can[(can.indexOf(id)+1)%can.length];
+    row.fill(0);put(row,0,4);put(row,2,2);put(row,4,next);
+    log.push('A ogni livello '+id+' → '+next);
+   }
+   report.push('Evoluzione a ogni livello · '+allIds.length);
+  }
+  if(options.hue){
+   const art=archive('0/0/4'),shift=art[751*20]?.[0]===17?0:45,roll=rng('Tinte'),seen=new Set();
+   let count=0;
+   for(const id of allIds){
+    const rotation=1+roll(2);
+    for(const slot of [18,19]){
+     const p=art[id*20+(id>=751?shift:0)+slot];
+     if(p?.length!==72||p[0]!==82||p[1]!==76||p[2]!==67||p[3]!==78||seen.has(p.byteOffset))continue;
+     seen.add(p.byteOffset);
+     for(let j=42;j<72;j+=2){
+      const c=get(p,j),v=[c&31,(c>>5)&31,(c>>10)&31];
+      put(p,j,(c&32768)|v[rotation]|(v[(rotation+1)%3]<<5)|(v[(rotation+2)%3]<<10));
+     }
+     count++;
+    }
+   }
+   check(count>0,'palette dei Pokémon');report.push('Palette ricolorate · '+count);
+  }
   check(report.length,'seleziona almeno una categoria');
   return report;
 }

@@ -32,27 +32,27 @@ $('detect').onchange=async()=>{
  }catch{r.textContent='Lettura non riuscita. Controlla che il file sia disponibile in locale.'}
  finally{if(token===check)bar.hidden=true}
 };
-const raw=524288,marker='|<--Snip above here to create a raw sav by excluding this DeSmuME savedata footer:',cookie='|-DESMUME SAVE-|';
+const marker='|<--Snip above here to create a raw sav by excluding this DeSmuME savedata footer:',cookie='|-DESMUME SAVE-|';
 $('savFile').onchange=async()=>{
  const f=$('savFile').files[0],a=$('converted'),r=$('savResult');
  a.hidden=true;if(a.hasAttribute('href'))URL.revokeObjectURL(a.href);
  if(!f)return;
  try{
- const sav=/\.sav$/i.test(f.name);
+ const raw=[1048576,1048698].includes(f.size)?1048576:524288;const sav=/\.sav$/i.test(f.name);
  if(!(sav&&f.size===raw||/\.dsv$/i.test(f.name)&&f.size===raw+marker.length+24+cookie.length))throw Error('Dimensione o estensione non supportata.');
  const b=new Uint8Array(await f.arrayBuffer());if(f!==$('savFile').files[0])return;
  const data=b.subarray(0,raw);
  if(data.every(x=>x===255)||data.every(x=>x===0))throw Error('Il salvataggio sembra vuoto.');
  let out;
  if(sav){
- const meta=new DataView(new ArrayBuffer(24));[raw,raw,6,3,raw,0].forEach((v,i)=>meta.setUint32(4*i,v,true));
+ const meta=new DataView(new ArrayBuffer(24));[raw,raw,raw===1048576?7:6,3,raw,0].forEach((v,i)=>meta.setUint32(4*i,v,true));
  out=new Blob([data,marker,meta,cookie]);
  }else{
  const text=new TextDecoder(),d=new DataView(b.buffer,raw+marker.length);
  if(text.decode(b.subarray(raw,raw+marker.length))!==marker||text.decode(b.slice(-16))!==cookie||d.getUint32(4,true)!==raw||d.getUint32(20,true)!==0)throw Error('Intestazione DeSmuME non riconosciuta.');
  out=new Blob([data]);
  }
- a.href=URL.createObjectURL(out);a.download=f.name.slice(0,-4)+(sav?'.dsv':'.sav');a.textContent='Scarica '+a.download;a.hidden=false;r.textContent='Formato riconosciuto · 512 KiB di dati.';
+ a.href=URL.createObjectURL(out);a.download=f.name.slice(0,-4)+(sav?'.dsv':'.sav');a.textContent='Scarica '+a.download;a.hidden=false;r.textContent='Formato riconosciuto · '+(raw===1048576?'1 MiB':'512 KiB')+' di dati.';
  }catch(e){r.textContent=e.message}
 };
 const types='Normale Lotta Volante Veleno Terra Roccia Coleottero Spettro Acciaio Fuoco Acqua Erba Elettro Psico Ghiaccio Drago Buio Folletto'.split(' ');

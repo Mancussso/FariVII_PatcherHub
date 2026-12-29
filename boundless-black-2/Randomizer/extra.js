@@ -121,7 +121,7 @@ el('favAdd').onclick=()=>{try{
  localStorage.setItem(favKey,JSON.stringify(arr));renderFavorites();el('favMsg').textContent='Preferito salvato con il seed.'
 }catch(e){el('favMsg').textContent=e.message}};
 renderFavorites();reflect();
-if(location.hash.startsWith('#BB2-')){shareField.value=location.hash.slice(1);el('loadShare').click();el('status').textContent=shareStatus.textContent}
+
 
 el('nzApply').onclick=()=>{
  const key='diary-'+Hub.games[0],d=Hub.local.read(key,{rows:[]});
@@ -130,3 +130,60 @@ el('nzApply').onclick=()=>{
  el('nzMsg').textContent=Hub.local.write(key,d)?'Preset attivo e regole salvate nel diario.':'Preset attivo. Memoria locale non disponibile.';
 };
 for(const [id,k] of [['nzSingle','single'],['nzDupes','dupes'],['nzPerma','perma']])el(id).checked=Hub.local.read('diary-'+Hub.games[0],{})[k]??true;
+
+;(()=>{
+ const bosses={115:'Komor',116:'Velia',113:'Artemisio',112:'Camelia',117:'Rafan',114:'Anemone',118:'Aristide',119:'Ciprian'};
+ const key='rolls',rows={};
+ for(const n of [115,116,113,112,117,114,118,119]){
+  const d=document.createElement('details'),h=document.createElement('summary');h.textContent=bosses[n];d.append(h);
+  rows[n]=Array.from({length:6},(_,i)=>{
+   const x=document.createElement('input');x.setAttribute('list','blockNames');x.placeholder='Posto '+(i+1);x.setAttribute('aria-label',h.textContent+' '+x.placeholder);
+   x.addEventListener('input',()=>{
+    const options={};
+    for(const [id,ms] of Object.entries(rows)){
+     const picks=ms.map(y=>{
+      const a=speciesList.find(p=>p[1].toLowerCase()===y.value.trim().toLowerCase());
+      y.setCustomValidity(!y.value.trim()||a?'':'Scegli una specie dalla lista.');return a?+a[0]:0
+     });
+     if(picks.some(Boolean))options[id]=picks;
+    }
+    el('leaderData').value=Object.keys(options).length?JSON.stringify(options):'';
+   });
+   d.append(x);return x
+  });el('leaders').append(d)
+ }
+ window.reflectLeaders=value=>{
+  const choices=JSON.parse(value||'{}');
+  el('leaderData').value=value||'';
+  for(const [id,ms] of Object.entries(rows))ms.forEach((y,i)=>{y.value=STARTER_NAMES[choices[id]?.[i]]||'';y.setCustomValidity('')});
+ };
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ function preset(id,text){
+  el('preset').value=id;applySettings(PRESETS[id]);el('preset').dispatchEvent(new Event('change',{bubbles:true}));el('dailyText').textContent=text;
+ }
+ el('dayRun').onclick=()=>{el('seed').value='FariVII-'+today;preset('balanced','Sfida del '+today+' · Balanced Adventure · '+el('seed').value)};
+ el('bossRun').onclick=()=>preset('bossrush','Boss competitivi · sei Pokémon e livelli aumentati.');
+ el('chaosRun').onclick=()=>preset('chaos','Caos attivo. Controlla il riepilogo prima di procedere.');
+ el('blindMode').checked=Hub.local.read('blindRandom',false);
+ el('blindMode').onchange=()=>Hub.local.write('blindRandom',el('blindMode').checked);
+ function list(){
+  const target=el('runHistory');target.replaceChildren();
+  for(const entry of Hub.local.read(key,[])){
+   const b=document.createElement('button');b.type='button';b.textContent=new Date(entry.at).toLocaleString('it-IT')+' · '+entry.seed;
+   b.onclick=()=>{shareField.value=entry.code;el('loadShare').click();el('dailyText').textContent=shareStatus.textContent};
+   target.append(b)
+  }
+  if(!target.children.length)target.textContent='Nessuna partita generata in questo browser.'
+ }
+ window.rememberRun=(seed,options)=>{
+  const code=encodeConfig(seed,options);Hub.local.write(key,[{at:Date.now(),seed,code},...Hub.local.read(key,[]).filter(x=>x.code!==code)].slice(0,20));list()
+ };
+ el('forgetRuns').onclick=()=>{if(confirm('Eliminare le configurazioni recenti?')){Hub.local.write(key,[]);list()}};
+ list();
+})();
+;(()=>{
+const params=new URLSearchParams(location.search),daily=params.get('daily');
+if(daily){el('dayRun').click();if(/^\d{4}-\d{2}-\d{2}$/.test(daily)){el('seed').value='FariVII-'+daily;el('dailyText').textContent='Balanced Adventure · '+el('seed').value}}
+if(params.has('pair')){el('dayRun').click();const x=document.querySelector('[name=pairRun]');x.checked=true;x.dispatchEvent(new Event('change',{bubbles:true}));el('dailyText').textContent='Soul Link · A + B'}
+if(location.hash.startsWith('#BB2-')){shareField.value=location.hash.slice(1);el('loadShare').click();el('status').textContent=shareStatus.textContent}
+})();
