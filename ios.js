@@ -1,7 +1,7 @@
 (()=>{
  const el=id=>document.getElementById('ios-'+id);
  const input=el('rom'),apply=el('apply'),save=el('save'),share=el('share'),bar=el('progress'),status=el('status');
- const key=apply.dataset.key;
+ const key=apply.dataset.key,estimate=Hub.clock();
  let id,worker,url,result,root;
  const prefix='fari-bps-';
  async function cleanup(){
@@ -44,7 +44,7 @@
    worker.onerror=()=>fail('Elaborazione interrotta. Verifica lo spazio libero e riprova in Safari.');
    worker.onmessage=async({data})=>{
     if(data.error){fail(data.error);return}
-    if(!data.done){bar.value=data.percent;status.textContent=data.label+' · '+data.percent+'%';return}
+    if(!data.done){bar.value=data.percent;status.textContent=data.label+' · '+data.percent+'%'+estimate(data.label,data.percent);return}
     try{
      let file=data.file;
      if(!file){
@@ -54,7 +54,7 @@
      const name=info.name.replace(/\.bps$/i,'.nds');
      result=new File([file],name,{type:'application/octet-stream'});
      url=URL.createObjectURL(result);save.href=url;save.download=name;save.hidden=false;
-     finish('ROM verificata. Tocca Scarica ROM .nds e attendi la fine del download prima di chiudere la pagina.');apply.disabled=true;
+     finish('ROM italiana verificata · '+Math.round(result.size/1048576)+' MiB. Tocca Scarica ROM .nds e attendi la fine del download prima di chiudere la pagina.');apply.disabled=true;
      try{if(navigator.canShare?.({files:[result]}))share.hidden=false}catch{}
     }catch{fail('Impossibile preparare il download. Controlla lo spazio libero e riprova.')}
    };
