@@ -1,9 +1,9 @@
 (async()=>{
 const {games,names,url,local}=Hub,area=document.getElementById('history');
-const ids=['1.1.0','1.0.15','0.8.1'],notes=[
+const ids=['1.1.0','1.0.15','0.8.2'],notes=[
  [['28 dicembre 2026','1.1.0','DEFINITIVE ITA in una sola patch. Include ripristino PP, menu SELECT, informazioni Pokédex e strumenti lasciati dai Pokémon.'],['27 dicembre 2026','1.1.0','Aggiornato il file della patch DEFINITIVE.'],['23 dicembre 2026','1.1.0','Passaggio della patch DEFINITIVE dal formato XDelta al BPS.']],
  [['28 dicembre 2026','1.0.15','La patch italiana ora si applica direttamente a HeartGold originale.'],['20 dicembre 2026','1.0.15','Distribuzione delle patch inglese e italiana separate.']],
- [['28 dicembre 2026','0.8.1','Nuova versione italiana in una sola patch BPS per Platino originale.'],['20 dicembre 2026','0.7.3','Versione con patch separate.']]
+ [['30 dicembre 2026','0.8.2','Aggiornata la patch italiana WiiCheat per Pokémon Platinum USA Rev 1.'],['28 dicembre 2026','0.8.1','Nuova versione italiana in una sola patch BPS per Platino originale.'],['20 dicembre 2026','0.7.3','Versione con patch separate.']]
 ];
 let data;try{data=await fetch(url('patch-index.json'),{cache:'no-store'}).then(r=>r.json())}catch{area.textContent='Indice non disponibile. Riprova quando sei online.';return}
 for(const [i,g] of games.entries()){
@@ -12,7 +12,7 @@ for(const [i,g] of games.entries()){
  if(!item?.path||!item?.sha||!item.path.startsWith(g+'/PATCH/')){section.textContent=names[i]+' · patch non disponibile';continue}
  const v=item.name.match(/\d+\.\d+\.\d+/)?.[0]||ids[i];
  const history=notes[i].map(([d,n,t])=>'<li><b>'+d+' · v'+n+'</b><br>'+t+'</li>').join('');
- section.innerHTML='<span class="hub-tag">Versione '+v+'</span><h2>'+names[i]+'</h2><p class="date"></p><p>'+ (v===ids[i]?notes[i][0][2]:'È disponibile un nuovo file di patch.')+'</p><details><summary>Cronologia e modifiche</summary><ol>'+history+'</ol><a href="https://github.com/Mancussso/FariVII_PatcherHub/commits/main/'+g+'/PATCH/">Tutte le revisioni su GitHub ↗</a></details><hr><p><strong>Salvataggi · compatibilità da verificare.</strong> Conserva una copia del salvataggio in gioco. Controlla la partita prima di salvare nella nuova versione. <a href="'+g+'/tutorial.html">Guida al trasferimento</a></p><div class="hub-actions"><a class="hub-btn primary" href="'+g+'/applica-patch-ios.html">Applica patch</a><button type="button"></button></div><p class="note" role="status"></p>';
+ section.innerHTML='<span class="hub-tag">Versione '+v+'</span><h2>'+names[i]+'</h2><p class="date"></p><p>'+ (v===ids[i]?notes[i][0][2]:'È disponibile un nuovo file di patch.')+'</p><details><summary>Cronologia e modifiche</summary><ol>'+history+'</ol><a href="https://github.com/Mancussso/FariVII_PatcherHub/commits/main/'+g+'/PATCH/">Tutte le revisioni su GitHub ↗</a></details><hr><p><strong>Salvataggi · compatibilità da verificare.</strong> Conserva una copia del salvataggio in gioco. Controlla la partita prima di salvare nella nuova versione. <a href="'+g+'/tutorial.html">Guida al trasferimento</a></p><div class="hub-actions"><a class="hub-btn primary" href="'+g+'/applica-patch.html">Applica patch</a><button type="button"></button></div><p class="note" role="status"></p>';
  const date=section.querySelector('.date'),btn=section.querySelector('button'),note=section.querySelector('.note');
  const dateKey='date-'+item.sha;
  date.textContent='Aggiornamento · '+local.read(dateKey,v===ids[i]?notes[i][0][0]:'data da verificare');

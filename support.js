@@ -1,7 +1,8 @@
 (()=>{
  const data=[
  ['Quale ROM devo scegliere?','Usa il file .nds originale per il patcher e Boundless Black 2 ITA o EN per il Randomizer. Con Patch + Randomizer seleziona Black 2 originale.'],
- ['Come uso un iPhone o un iPad?','Estrai lo ZIP in File e apri il patcher iOS in Safari. Tieni la pagina aperta, lascia circa 2 GB liberi e tocca Scarica alla fine della verifica.'],
+ ['Come uso un iPhone o un iPad?','Apri Applica patch in Safari e seleziona il file .nds o .zip. Tieni la pagina aperta, lascia circa 2 GB liberi e tocca Scarica alla fine della verifica.'],
+ ['Come conservo la ROM originale?','Dopo il controllo premi Salva ROM originale. Alla prossima visita nello stesso browser ritrovi la copia per quel gioco. Scarica separatamente la ROM italiana. Se cancelli i dati del sito perdi la copia locale.'],
  ['Come recupero un salvataggio?','Fai una copia del file .sav, .dsv o .srm. Mantieni la stessa estensione e assegna alla copia il nome della nuova ROM. Conserva il vecchio file fino a quando hai controllato la partita.'],
  ['Posso giocare offline?','Apri il Centro aggiornamenti online e salva la patch nel browser che userai. Senza connessione usa Applica patch dal Centro aggiornamenti. Cancellare i dati del browser elimina anche le copie locali.'],
  ['Perché il mio seed dà un risultato diverso?','Servono la stessa ROM di partenza, le stesse impostazioni e la stessa versione del Randomizer. Per condividere tutto usa il QR o il codice della configurazione.'],

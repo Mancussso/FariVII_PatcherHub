@@ -25,7 +25,7 @@ async function prepareItalian(file){
  if(root?.keys)for await(const k of root.keys())if(/^fari-bps-\d+-[a-f0-9]+$/.test(k)&&Date.now()-Number(k.split('-')[2])>86400000)await root.removeEntry(k,{recursive:true}).catch(()=>{});
  const id=root&&'fari-bps-'+Date.now()+'-'+Math.random().toString(16).slice(2);
  tempDir=id;prepFile=file;
- const worker=new Worker('../../ios-worker.js?v=1'),estimate=Hub.clock();
+ const worker=new Worker('../../patch-worker.js?v=7'),estimate=Hub.clock();
  try{
   const data=await new Promise((resolve,reject)=>{
    worker.onmessage=({data})=>{

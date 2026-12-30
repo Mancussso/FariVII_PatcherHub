@@ -120,3 +120,8 @@ html:root[data-light] body .hub-dock a[aria-current] span,html:root[data-light] 
 html:root[data-light] body .hub-pad .rail button.selected,html:root[data-light] body .hub-pad button.selected *{color:white!important}
 html:root[data-light] body .hub-update{color:#14563e!important}
 html:root[data-light] body .topbar :is(a,span){opacity:1!important;color:#16395b!important}
+
+body .base-games{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;padding:12px 6px;margin:12px auto;width:fit-content;max-width:100%;font:500 14px/1.5 system-ui;color:#b4c6de;background:none;box-shadow:none;border:0}
+html:root body main nav.base-games a[href],html:root body nav.base-games a[href]{display:inline!important;background:none!important;box-shadow:none!important;border:none!important;min-height:0!important;padding:0!important;text-decoration:underline!important;text-underline-offset:3px;color:#7ac4ff!important;font:600 14px/1.55 system-ui}
+html:root[data-light] body main nav.base-games a[href],html:root[data-light] body nav.base-games a[href],html:root[data-light] body nav.base-games{color:#0b559f!important}
+#patcher .base-games{justify-content:flex-start;margin:0 0 10px;padding:0}

@@ -50,7 +50,7 @@
    const part=(n)=>{const span=document.createElement('span');span.dataset.creditPart=String(n);span.textContent=copy[lang][n];return span;};
    const link=(href,text)=>{const a=document.createElement('a');a.href=href;a.style.color='inherit';a.textContent=text;return a;};
    footer.replaceChildren(part(0),link('https://magickappy.github.io/boundless-black-2/','magickappy'),part(1),link('https://github.com/metamongame-wq','めたもん'),document.createTextNode(' (metamon, X: '),link('https://x.com/976wp','@976wp'),document.createTextNode(')'),part(2));
-   footer.lang=lang;
+   footer.lang=lang;footer.insertAdjacentHTML('beforeend',' · <a href="https://vimm.net/vault/23668" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Gioco base · Pokémon Black 2 ↗</a>');
   }
  }
  render();
@@ -60,3 +60,5 @@
   window.addEventListener('bb2:ready',render);
  }
 })();
+
+if(!document.querySelector('footer[data-bb2-credits]')){const node=document.createElement('div');node.style.cssText='text-align:center;padding:12px;font:14px system-ui';node.innerHTML='<a href="https://vimm.net/vault/23668" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Gioco base · Pokémon Black 2 ↗</a>';document.body.append(node)}

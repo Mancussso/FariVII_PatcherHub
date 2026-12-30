@@ -28,6 +28,20 @@ if(english){
  const t=document.createElement('script');t.src=url('english.js');document.head.append(t);
 }
 const region=games.find(g=>path.startsWith(g+'/'));
+const bases=['Pokémon Black 2','Pokémon HeartGold','Pokémon Platinum'];
+const vault=[23668,19594,19596];
+function baseLink(i){
+ const a=document.createElement('a');
+ a.href='https://vimm.net/vault/'+vault[i];a.target='_blank';a.rel='noopener noreferrer';
+ a.textContent=bases[i]+' ↗';a.title='Gioco base su Vimm’s Lair';return a
+}
+const baseNav=document.createElement('nav');baseNav.className='base-games';baseNav.setAttribute('aria-label','Giochi base su Vimm’s Lair');
+baseNav.append(region?'Gioco base · ':'Giochi base · ');
+for(const [i,g] of games.entries())if(!region||g===region)baseNav.append(baseLink(i));
+const holder=document.getElementById('baseGame');
+if(holder)holder.append(baseNav);
+else if(region){const head=document.querySelector('main header.hero,main header,main .hubbar');if(head)head.after(baseNav);else nav.after(baseNav)}
+else{const host=document.querySelector('main');if(host)(host.querySelector('footer')||host).append(baseNav);else nav.after(baseNav)}
 function track(el){
  if(!el||!(el instanceof HTMLAnchorElement)||!region||!el.download||!el.href.startsWith('blob:'))return;
  const category=/\.(?:bps|xdelta)$/i.test(el.download)?'patch':/\.nds$/i.test(el.download)?'rom':null;
@@ -72,18 +86,6 @@ if(notify){
    const eta=Math.ceil((now-start)*(100-p)/p/1000);
    return p>=3&&p<100&&eta>1&&isFinite(eta)?' · circa '+(eta>90?Math.ceil(eta/60)+' min':eta+' s')+' per questa fase':'';
   }
- }
- const status=document.getElementById('status');
- if(status&&path.endsWith('/applica-patch.html')){
-  const bar=document.createElement('progress'),eta=document.createElement('small'),estimate=clock();
-  bar.className='hub-progress';bar.hidden=true;bar.max=100;status.after(bar,eta);
-  new MutationObserver(()=>{
-   const t=status.textContent,match=t.match(/([\d.]+)\s*\/\s*([\d.]+) MB/);
-   eta.textContent='';bar.hidden=!/Download|Applicazione|Avvio|Preparazione|Ricerca della patch|Controllo della ROM/i.test(t)||/completato|errore|avviato/i.test(t);
-   if(match&&!bar.hidden){bar.value=Math.min(100,+match[1]*100/+match[2]);eta.textContent=estimate('download',bar.value).slice(3)}
-   else bar.removeAttribute('value');
-   if(/Completato!/i.test(t))status.textContent.includes('File .nds')||status.append(document.createTextNode(' File .nds pronto. Conserva una copia del salvataggio prima di avviare il gioco.'));
-  }).observe(status,{childList:true});
  }
  window.Hub={games,names,url,local,clock,random};
  async function checkUpdates(){
