@@ -5,11 +5,11 @@
  const path=location.pathname.slice(root.pathname.length),random=games[0]+'/Randomizer/Randomizer.html';
  const local={read(k,d){try{return JSON.parse(localStorage.getItem('fv3.'+k))??d}catch{return d}},write(k,v){try{localStorage.setItem('fv3.'+k,JSON.stringify(v));return true}catch{return false}}};
  const nav=document.createElement('nav');nav.className='hub-dock';nav.setAttribute('aria-label','Sezioni della Hub');
- const links=[['index.html','Home','M3 11 12 3 21 11V21H15V14H9V21H3Z'],[random,'Randomizer','M3 6H6C11 6 13 18 18 18H21M18 15L21 18 18 21M3 18H6Q8 18 10 15M14 9Q16 6 18 6H21M18 3L21 6 18 9'],['avventura.html','Avventura','M3 5L9 3 15 6 21 4V19L15 21 9 18 3 20ZM9 3V18M15 6V21'],['strumenti.html','Strumenti','M3 4H10V11H3ZM14 4H21V11H14ZM3 15H10V21H3ZM14 15H21V21H14Z'],['aggiornamenti.html','Novità','M4 10Q4 4 12 4T20 10V15L22 18H2L4 15ZM10 21H14']];
+ const links=[['index.html','Home','M3 11 12 3 21 11V21H15V14H9V21H3Z'],[random,'Randomizer','M3 6H6C11 6 13 18 18 18H21M18 15L21 18 18 21M3 18H6Q8 18 10 15M14 9Q16 6 18 6H21M18 3L21 6 18 9'],['aggiornamenti.html','Novità','M4 10Q4 4 12 4T20 10V15L22 18H2L4 15ZM10 21H14']];
  nav.innerHTML=links.map(([p,t,d])=>'<a href="'+url(p)+'" '+((path||'index.html')===p?'aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'+t+'</a>').join('');
  document.body.prepend(nav);
 const bar=document.createElement('nav');bar.className='fivebar';bar.setAttribute('aria-label','Preferenze e collegamenti');
-bar.innerHTML='<a href="'+url('sfide.html')+'">Sfide</a><a href="'+url('assistenza.html')+'">FAQ e bug</a><button type="button" id="daylight"></button><select id="styleGame" aria-label="Tema grafico"><option value="auto">Tema auto</option><option value="ice">Boundless</option><option value="gold">Heartfelt</option><option value="violet">Platinum</option></select><button id="switchLang" type="button"></button>';
+bar.innerHTML='<a href="'+url('assistenza.html')+'">FAQ e bug</a><button type="button" id="daylight"></button><select id="styleGame" aria-label="Tema grafico"><option value="auto">Tema auto</option><option value="ice">Boundless</option><option value="gold">Heartfelt</option><option value="violet">Platinum</option></select><button id="switchLang" type="button"></button>';
 nav.before(bar);
 const light=bar.querySelector('#daylight'),styleGame=bar.querySelector('#styleGame'),language=bar.querySelector('#switchLang');
 let isLight=local.read('light',false);styleGame.value=local.read('tone','auto');

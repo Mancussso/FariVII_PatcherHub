@@ -11,7 +11,7 @@ if(combo){
  document.getElementById('iosHint').querySelector('p').textContent='Su iPhone e iPad seleziona il file .nds originale dall’app File. Mantieni aperta questa pagina in Safari fino alla fine del download.';
  el('sourceHint').textContent='Seleziona Pokémon Black 2 originale (USA, Europe, CRC32 D4427FD1) in formato .nds. La patch italiana viene applicata prima della randomizzazione. Tieni aperta questa pagina e lascia circa 2 GB liberi.';
  el('run').textContent='Applica patch e randomizza';
- el('modeLink').textContent='Ho già la ROM italiana →';
+ el('modeLink').textContent='Ho già Boundless →';
  el('modeLink').href='Randomizer.html';
  el('modeTitle').textContent='Patch + Randomizer';
  addEventListener('pagehide',e=>{if(!e.persisted)removeTemp()});
@@ -76,15 +76,11 @@ el('banAdd').onclick=()=>{
  el('blocked').value=[...new Set([...blockedList(),hit[0]])].join(',');
  el('banName').value='';el('banHint').textContent='';renderBlocked();el('blocked').dispatchEvent(new Event('change',{bubbles:true}));
 };
-const lvl=form.elements.level,slider=el('difficulty');
-slider.max=lvl.options.length-1;
 function reflect(){
- slider.value=lvl.selectedIndex;
- el('difficultyValue').textContent=lvl.selectedOptions[0]?.textContent||'';
- el('summaryText').textContent=el('configSummary').textContent+(blockedList().length?' · Esclusi '+blockedList().map(i=>STARTER_NAMES[i]).join(', '):'');
+ el('summaryText').textContent=(blockedList().length?' · Esclusi '+blockedList().map(i=>STARTER_NAMES[i]).join(', '):'');
  el('qrOut').replaceChildren();
 }
-slider.oninput=()=>{lvl.selectedIndex=+slider.value;lvl.dispatchEvent(new Event('change',{bubbles:true}))};
+
 form.addEventListener('change',reflect);
 form.elements.familyTypes.addEventListener('change',()=>{if(form.elements.familyTypes.checked)form.elements.types.checked=true});
 form.elements.types.addEventListener('change',()=>{if(!form.elements.types.checked)form.elements.familyTypes.checked=false});
@@ -123,14 +119,6 @@ el('favAdd').onclick=()=>{try{
 renderFavorites();reflect();
 
 
-el('nzApply').onclick=()=>{
- const key='diary-'+Hub.games[0],d=Hub.local.read(key,{rows:[]});
- d.single=el('nzSingle').checked;d.dupes=el('nzDupes').checked;d.perma=el('nzPerma').checked;
- el('preset').value='nuzlocke';el('applyPreset').click();
- el('nzMsg').textContent=Hub.local.write(key,d)?'Preset attivo e regole salvate nel diario.':'Preset attivo. Memoria locale non disponibile.';
-};
-for(const [id,k] of [['nzSingle','single'],['nzDupes','dupes'],['nzPerma','perma']])el(id).checked=Hub.local.read('diary-'+Hub.games[0],{})[k]??true;
-
 ;(()=>{
  const bosses={115:'Komor',116:'Velia',113:'Artemisio',112:'Camelia',117:'Rafan',114:'Anemone',118:'Aristide',119:'Ciprian'};
  const key='rolls',rows={};
@@ -157,13 +145,6 @@ for(const [id,k] of [['nzSingle','single'],['nzDupes','dupes'],['nzPerma','perma
   el('leaderData').value=value||'';
   for(const [id,ms] of Object.entries(rows))ms.forEach((y,i)=>{y.value=STARTER_NAMES[choices[id]?.[i]]||'';y.setCustomValidity('')});
  };
- const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
- function preset(id,text){
-  el('preset').value=id;applySettings(PRESETS[id]);el('preset').dispatchEvent(new Event('change',{bubbles:true}));el('dailyText').textContent=text;
- }
- el('dayRun').onclick=()=>{el('seed').value='FariVII-'+today;preset('balanced','Sfida del '+today+' · Balanced Adventure · '+el('seed').value)};
- el('bossRun').onclick=()=>preset('bossrush','Boss competitivi · sei Pokémon e livelli aumentati.');
- el('chaosRun').onclick=()=>preset('chaos','Caos attivo. Controlla il riepilogo prima di procedere.');
  el('blindMode').checked=Hub.local.read('blindRandom',false);
  el('blindMode').onchange=()=>Hub.local.write('blindRandom',el('blindMode').checked);
  function list(){
@@ -182,8 +163,48 @@ for(const [id,k] of [['nzSingle','single'],['nzDupes','dupes'],['nzPerma','perma
  list();
 })();
 ;(()=>{
-const params=new URLSearchParams(location.search),daily=params.get('daily');
-if(daily){el('dayRun').click();if(/^\d{4}-\d{2}-\d{2}$/.test(daily)){el('seed').value='FariVII-'+daily;el('dailyText').textContent='Balanced Adventure · '+el('seed').value}}
-if(params.has('pair')){el('dayRun').click();const x=document.querySelector('[name=pairRun]');x.checked=true;x.dispatchEvent(new Event('change',{bubbles:true}));el('dailyText').textContent='Soul Link · A + B'}
 if(location.hash.startsWith('#BB2-')){shareField.value=location.hash.slice(1);el('loadShare').click();el('status').textContent=shareStatus.textContent}
+})();
+;(()=>{
+const field=el('findOption'),out=el('found');
+const guides={
+ balance:'Con ±10%, una specie da 400 punti base può essere sostituita da una con 360–440 punti. Con filtri stretti diminuiscono le scelte.',
+ trainerBalance:'Limita la differenza tra la somma delle statistiche base della specie originale e quella nuova. Una percentuale bassa conserva meglio la difficoltà.',
+ wildLegend:'Regola la frequenza dei leggendari tra le sostituzioni. La percentuale non garantisce incontri in ogni zona.',
+ shiny:'1/64 è più frequente di 1/512. Ogni incontro è indipendente e non esiste un numero di tentativi garantito.',
+ level:'Con +20% un avversario di livello 30 passa al 36. I limiti minimo e massimo si applicano alla fine.',
+ wildLevel:'Applica la percentuale ai livelli degli incontri selvatici. Per esempio, +10% porta il livello 20 a 22.',
+ bstMin:'Il BST è la somma delle sei statistiche base. Alzando il minimo escludi le specie più deboli.',
+ bstMax:'Un tetto basso esclude le specie con statistiche base elevate. Lascia margine se usi altri filtri.',
+ bossSize:'Scegli quante posizioni assegnare alle squadre dei boss. Le lotte multiple possono richiedere un numero minimo.',
+ ivs:'Gli IV sono valori individuali da 0 a 31. Valori più alti aumentano le statistiche a parità di livello.',
+ evs:'Gli EV rappresentano l’allenamento. Aumentarli rafforza gli avversari senza cambiare specie o livello.',
+ catchMin:'Alza il valore di cattura delle specie sotto la soglia. Un numero maggiore facilita la cattura senza garantirla.',
+ evoLevel:'Sposta casualmente la soglia delle evoluzioni per livello. Con ±5, una soglia di 30 può diventare da 25 a 35.'
+};
+const rows=[];
+for(const x of form.querySelectorAll('input[name],select[name]')){
+ if(x.type==='hidden'||x.hidden)continue;
+ const l=x.closest('label');if(!l)continue;
+ const c=l.cloneNode(true);c.querySelectorAll('small,select,input').forEach(n=>n.remove());
+ const title=c.textContent.trim()||x.name;
+ let hint=l.querySelector('small')||(l.nextElementSibling?.matches('small,p')?l.nextElementSibling:null);
+ const extra=guides[x.name]||(/^starterPick/.test(x.name)?'Scegli la specie da mostrare in questa posizione nella valigetta.':/^gymType/.test(x.name)?'Scegli il tipo della palestra. Le specie impostate manualmente hanno precedenza.':'');
+ if(!hint&&extra){hint=document.createElement('small');l.after(hint);hint.textContent=extra}
+ if(hint){hint.id ||= 'note-'+x.name;x.setAttribute('aria-describedby',hint.id)}
+ rows.push({title,l,x,detail:hint?.textContent||extra})
+}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();out.querySelector('button')?.click()}};
+field.oninput=()=>{
+ out.replaceChildren();let v=norm(field.value.trim());if(!v)return;
+ const matches=rows.filter(r=>norm(r.title+' '+r.detail).includes(v)).sort((a,b)=>Number(norm(b.title).includes(v))-Number(norm(a.title).includes(v)));
+ if(!matches.length)out.textContent='Nessuna opzione trovata. Prova con un altro termine.';
+ for(const r of matches.slice(0,10)){
+ const b=document.createElement('button');b.type='button';b.textContent=r.title;
+ b.onclick=()=>{for(let p=r.l.parentElement;p&&p!==form;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true}
+ if(r.l.closest('[hidden]')||r.x.disabled){out.textContent='Opzione dipendente. Attiva prima la relativa modifica principale. Per scegliere gli starter abilita Pokémon iniziali e la selezione manuale.';return}
+ field.value='';out.replaceChildren();r.l.classList.add('located');r.l.scrollIntoView({block:'center'});r.x.focus({preventScroll:true});setTimeout(()=>r.l.classList.remove('located'),2600)};
+ out.append(b)}
+};
 })();
