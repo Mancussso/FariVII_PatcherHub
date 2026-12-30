@@ -4,8 +4,8 @@
       "path": "boundless-black-2/PATCH/Boundless-Black-2-v1.1.0-Definitive-ITA.bps",
       "name": "Boundless-Black-2-v1.1.0-Definitive-ITA.bps",
       "format": "bps",
-      "size": 92647702,
-      "sha": "fbd039f092e58764cef80ca2b4303c89d040997a"
+      "size": 92660553,
+      "sha": "321405c2928d798d7eb8cc0c5993253c035aa886"
     }
   },
   "heartfelt-gold": {
@@ -19,11 +19,11 @@
   },
   "platinum-reforged": {
     "ITALIANO": {
-      "path": "platinum-reforged/PATCH/Platinum-Reforged-ITA-v0.8.1.bps",
-      "name": "Platinum-Reforged-ITA-v0.8.1.bps",
+      "path": "platinum-reforged/PATCH/Platinum-Reforged-ITA-v0.8.2-WiiCheat.bps",
+      "name": "Platinum-Reforged-ITA-v0.8.2-WiiCheat.bps",
       "format": "bps",
-      "size": 41064442,
-      "sha": "57f546d50559b5bbb4775ac2f2e24d5b5c57eb10"
+      "size": 41073508,
+      "sha": "060bc2bbf4d786fc4b3b508644eea1436e28d780"
     }
   }
 }
