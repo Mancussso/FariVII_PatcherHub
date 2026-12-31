@@ -5,6 +5,7 @@ async function removeTemp(){
  if(old)await navigator.storage.getDirectory().then(d=>d.removeEntry(old,{recursive:true})).catch(()=>{});
 }
 if(combo){
+ el('fixHelp').hidden=true;
  const hero=document.querySelector('header.hero');
  hero.querySelector('h1').textContent='Patch + Randomizer';
  hero.querySelector('p').textContent='Scegli la ROM originale e personalizza la partita. Otterrai direttamente Boundless Black 2 DEFINITIVE in italiano con le tue impostazioni.';
@@ -59,109 +60,8 @@ async function drawResult(log){
 function validBlocked(k,v){
  return k==='blocked'&&typeof v==='string'&&v.length<=5200&&(!v||v.split(',').every(i=>/^\d+$/.test(i)&&STARTER_NAMES[i]));
 }
-const speciesList=Object.entries(STARTER_NAMES).sort((a,b)=>a[1].localeCompare(b[1]));
-for(const [id,name] of speciesList)el('blockNames').append(new Option(name,name));
-function blockedList(){return el('blocked').value.split(',').filter(Boolean)}
-function renderBlocked(){
- el('bans').replaceChildren();
- for(const id of blockedList()){
-  const b=document.createElement('button');b.type='button';b.textContent=STARTER_NAMES[id]+' ×';
-  b.onclick=()=>{el('blocked').value=blockedList().filter(i=>i!==id).join(',');renderBlocked();el('blocked').dispatchEvent(new Event('change',{bubbles:true}))};
-  el('bans').append(b)
- }
-}
-el('banAdd').onclick=()=>{
- const hit=speciesList.find(([,n])=>n.toLowerCase()===el('banName').value.trim().toLowerCase());
- if(!hit){el('banHint').textContent='Scegli una specie dall’elenco.';return}
- el('blocked').value=[...new Set([...blockedList(),hit[0]])].join(',');
- el('banName').value='';el('banHint').textContent='';renderBlocked();el('blocked').dispatchEvent(new Event('change',{bubbles:true}));
-};
-function reflect(){
- el('summaryText').textContent=(blockedList().length?' · Esclusi '+blockedList().map(i=>STARTER_NAMES[i]).join(', '):'');
- el('qrOut').replaceChildren();
-}
-
-form.addEventListener('change',reflect);
 form.elements.familyTypes.addEventListener('change',()=>{if(form.elements.familyTypes.checked)form.elements.types.checked=true});
 form.elements.types.addEventListener('change',()=>{if(!form.elements.types.checked)form.elements.familyTypes.checked=false});
-el('seed').addEventListener('input',()=>el('qrOut').replaceChildren());
-el('newShare').addEventListener('click',()=>el('qrOut').replaceChildren());
-el('qrBtn').onclick=()=>{
- const out=el('qrOut');out.replaceChildren();
- try{
-  const options=Object.fromEntries(new FormData(form)),seed=el('seed').value.trim();
-  if(!seed){out.textContent='Inserisci un seed.';return}
-  for(const k in options)if((options[k]==='0'&&k!=='shiny')||options[k]==='')delete options[k];
-  const code=encodeConfig(seed,options);const link=new URL('Randomizer.html',location.href);
-  link.hash=code;
-  const qr=qrcode(0,'L');qr.addData(link.href);qr.make();
-  const img=document.createElement('img');img.src=qr.createDataURL(5,20);img.alt='QR della configurazione';img.style='width:100%;max-width:380px;image-rendering:pixelated';out.append(img);
-  const a=document.createElement('a');a.href=img.src;a.download='Boundless-QR.gif';a.textContent='Salva QR';a.className='hub-btn';out.append(a)
- }catch{out.textContent='Configurazione troppo lunga per il QR. Usa Copia codice configurazione.'}
-};
-const favKey='bb2-favorites-1';
-function favorites(){try{return JSON.parse(localStorage.getItem(favKey)||'[]')}catch{return []}}
-function renderFavorites(){
- el('favList').replaceChildren();
- favorites().forEach(({name,code},i)=>{
-  const b=document.createElement('button'),remove=document.createElement('button');
-  b.type=remove.type='button';b.textContent=name;remove.textContent='×';remove.setAttribute('aria-label','Elimina '+name);
-  b.onclick=()=>{shareField.value=code;el('loadShare').click();el('favMsg').textContent=shareStatus.textContent};
-  remove.onclick=()=>{const f=favorites();f.splice(i,1);localStorage.setItem(favKey,JSON.stringify(f));renderFavorites()};
-  el('favList').append(b,remove)
- })
-}
-el('favAdd').onclick=()=>{try{
- const name=el('favName').value.trim();if(!name)throw Error('Inserisci un nome.');
- buildShareCode();const arr=favorites().filter(f=>f.name!==name);arr.push({name,code:shareField.value});
- localStorage.setItem(favKey,JSON.stringify(arr));renderFavorites();el('favMsg').textContent='Preferito salvato con il seed.'
-}catch(e){el('favMsg').textContent=e.message}};
-renderFavorites();reflect();
-
-
-;(()=>{
- const bosses={115:'Komor',116:'Velia',113:'Artemisio',112:'Camelia',117:'Rafan',114:'Anemone',118:'Aristide',119:'Ciprian'};
- const key='rolls',rows={};
- for(const n of [115,116,113,112,117,114,118,119]){
-  const d=document.createElement('details'),h=document.createElement('summary');h.textContent=bosses[n];d.append(h);
-  rows[n]=Array.from({length:6},(_,i)=>{
-   const x=document.createElement('input');x.setAttribute('list','blockNames');x.placeholder='Posto '+(i+1);x.setAttribute('aria-label',h.textContent+' '+x.placeholder);
-   x.addEventListener('input',()=>{
-    const options={};
-    for(const [id,ms] of Object.entries(rows)){
-     const picks=ms.map(y=>{
-      const a=speciesList.find(p=>p[1].toLowerCase()===y.value.trim().toLowerCase());
-      y.setCustomValidity(!y.value.trim()||a?'':'Scegli una specie dalla lista.');return a?+a[0]:0
-     });
-     if(picks.some(Boolean))options[id]=picks;
-    }
-    el('leaderData').value=Object.keys(options).length?JSON.stringify(options):'';
-   });
-   d.append(x);return x
-  });el('leaders').append(d)
- }
- window.reflectLeaders=value=>{
-  const choices=JSON.parse(value||'{}');
-  el('leaderData').value=value||'';
-  for(const [id,ms] of Object.entries(rows))ms.forEach((y,i)=>{y.value=STARTER_NAMES[choices[id]?.[i]]||'';y.setCustomValidity('')});
- };
- el('blindMode').checked=Hub.local.read('blindRandom',false);
- el('blindMode').onchange=()=>Hub.local.write('blindRandom',el('blindMode').checked);
- function list(){
-  const target=el('runHistory');target.replaceChildren();
-  for(const entry of Hub.local.read(key,[])){
-   const b=document.createElement('button');b.type='button';b.textContent=new Date(entry.at).toLocaleString('it-IT')+' · '+entry.seed;
-   b.onclick=()=>{shareField.value=entry.code;el('loadShare').click();el('dailyText').textContent=shareStatus.textContent};
-   target.append(b)
-  }
-  if(!target.children.length)target.textContent='Nessuna partita generata in questo browser.'
- }
- window.rememberRun=(seed,options)=>{
-  const code=encodeConfig(seed,options);Hub.local.write(key,[{at:Date.now(),seed,code},...Hub.local.read(key,[]).filter(x=>x.code!==code)].slice(0,20));list()
- };
- el('forgetRuns').onclick=()=>{if(confirm('Eliminare le configurazioni recenti?')){Hub.local.write(key,[]);list()}};
- list();
-})();
 ;(()=>{
 if(location.hash.startsWith('#BB2-')){shareField.value=location.hash.slice(1);el('loadShare').click();el('status').textContent=shareStatus.textContent}
 })();
