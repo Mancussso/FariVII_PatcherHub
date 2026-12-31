@@ -98,7 +98,7 @@ body[data-page="randomizer"] .preset-actions{display:flex;flex-wrap:wrap;gap:8px
 @media(min-width:781px){#config{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}#config aside{grid-column:2;grid-row:1}#config>section{grid-column:1;grid-row:1}}
 @media(max-width:780px){body[data-page=randomizer] header.hero img.hero-art{display:none!important}body[data-page=randomizer] header.hero{padding:16px!important;margin-bottom:12px!important}body[data-page=randomizer] header.hero p{margin-bottom:0}#config>section{order:2}#config .end{order:3}#config .line{flex-wrap:wrap}}
 #config #found button{font:inherit}#config .finder{background:transparent}
-</style><style>html:root body[data-page=randomizer] #config a#iosPatchLink{display:inline!important;color:#79bcff!important;text-decoration:underline!important;text-underline-offset:3px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-height:0!important;font-size:15px}html:root[data-light] body[data-page=randomizer] #config a#iosPatchLink{color:#095eb8!important}#config #rom{display:block;margin-top:12px;width:100%}</style><style>#fixPanel[hidden],#fixedDownload[hidden],#fixTeam[hidden]{display:none!important}</style></head>
+</style><style>html:root body[data-page=randomizer] #config a#iosPatchLink{display:inline!important;color:#79bcff!important;text-decoration:underline!important;text-underline-offset:3px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-height:0!important;font-size:15px}html:root[data-light] body[data-page=randomizer] #config a#iosPatchLink{color:#095eb8!important}#config #rom{display:block;margin-top:12px;width:100%}</style></head>
 <body data-page="randomizer" data-project="boundless"><a class="skip-to-content" href="#main-content">Vai al contenuto</a><main id="main-content" tabindex="-1">
 <div class="hubbar"><a class="brand" href="../../index.html"><img src="../../images/Favicon%20Boundless%20Black%202%20ITA.png?v=20261216" alt=""><span>Pokémon Boundless Black 2 · ITA</span></a><nav class="hub-links" aria-label="Navigazione del progetto"><a href="../index.html">Home</a>
 <a href="../Boundless_Black_2_Wiki_ITA/docs/it/" target="_blank" rel="noopener noreferrer">Wiki ↗</a><a href="../tutorial.html">Tutorial</a><a href="Randomizer.html" aria-current="page">Randomizer</a><a href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a></nav></div><header class="top hero"><div><div class="eyebrow">Boundless Black 2</div><h1>Randomizer</h1><p>Carica Boundless Black 2, scegli un preset o personalizza le singole opzioni. Il file originale resta intatto.</p></div><img class="hero-art" src="../../images/Artwork%20Boundless%20Black%202%20ITA.png" alt="Artwork di Pokémon Boundless Black 2"></header>
@@ -106,7 +106,7 @@ body[data-page="randomizer"] .preset-actions{display:flex;flex-wrap:wrap;gap:8px
 <form id="config">
 <aside><div class="panel"><h2><label for="rom">1 · Scegli la ROM</label></h2>
 <p class="hint" id="sourceHint">Seleziona Boundless Black 2 in formato .nds da 512 MiB. Il sito controlla gli archivi della versione caricata. Usa una copia senza precedenti randomizzazioni.</p>
-<div class="hub-pad"><span class="hub-tag" id="modeTitle">Boundless · ITA / EN</span><a class="hub-btn" id="modeLink" href="Randomizer.html?patch=1">Parti dalla ROM originale →</a></div><a id="iosPatchLink" href="../applica-patch.html">Applica patch</a><input id="rom" type="file" required><small>Il file resta sul tuo dispositivo.</small><small id="romCheck" role="status">Compatibilità verificata durante la generazione.</small><div id="fixPanel" hidden><button type="button" id="fixTeam">Ripara squadre</button><a id="fixedDownload" class="hub-btn" hidden>Scarica ROM riparata</a></div><details id="fixHelp"><summary>Errore di sistema alla prima lotta?</summary><p>Seleziona qui la ROM già randomizzata. Se le squadre sono in una zona incompatibile, potrai ripararle mantenendo il seed. Conserva una copia del salvataggio, usa lo stesso nome di base per ROM e salvataggio e riparti dal menu del gioco senza caricare stati rapidi.</p></details>
+<div class="hub-pad"><span class="hub-tag" id="modeTitle">Boundless · ITA / EN</span><a class="hub-btn" id="modeLink" href="Randomizer.html?patch=1">Parti dalla ROM originale →</a></div><a id="iosPatchLink" href="../applica-patch.html">Applica patch</a><input id="rom" type="file" required><small>Il file resta sul tuo dispositivo.</small><small id="romCheck" role="status">Compatibilità verificata durante la generazione.</small>
 </div>
 <div class="end"><div class="panel" style="margin-top:12px"><details><summary>3 · Verifica le modifiche</summary><p id="configSummary" class="hint"></p><p id="summaryText"></p></details><p id="total" style="margin-top:0" aria-live="polite"></p>
 <progress hidden class="hub-progress" max="100" id="batchBar"></progress><button id="run">Crea la ROM modificata</button>
@@ -247,11 +247,10 @@ async function openRomParts(file,options){
  let group=null;
  if(teamEntry===fat+439*8&&u(76)>=630*8){
   const first=u(neighbours[0]),end=u(neighbours[2]+4);
-  const original=oldPlacement?(end%512===0?end:Math.ceil(end/512)*512):teamStart;
-  const candidates=oldPlacement?[end,original]:[original];
+  const candidates=[teamStart];
   for(const origin of [...new Set(candidates)]){
    if(origin+76560>ntr||origin<end||origin-end>=512||origin-first<85496||origin-first>87032)continue;
-   if(!oldPlacement&&teamEnd-origin!==76560)continue;
+   if(teamEnd-origin!==76560)continue;
    if(!free(first,origin+76560,[...neighbours,teamEntry]))continue;
    if(!neighbours.every((e,i)=>u(e+4)-u(e)===[81460,3632,404][i]&&u(e+4)<=(i===2?origin:u(neighbours[i+1]))))continue;
    const area=new Uint8Array(await file.slice(first,origin+76560).arrayBuffer()),header=new DataView(area.buffer);
@@ -303,7 +302,7 @@ async function openRomParts(file,options){
   bytes.set(payload,dest);
   view.setUint32(teamEntry,dest);view.setUint32(teamEntry+4,dest+length);
   check(bytes.subarray(dest,dest+length).every((v,k)=>v===payload[k]),'rilettura squadre');
-  if(oldPlacement)bytes.subarray(teamStart,teamEnd).fill(255);
+  
  }
  function checkTeams(){
   const start=u(teamEntry),end=u(teamEntry+4),meta=files.get('a/0/9/1');
@@ -326,13 +325,7 @@ async function openRomParts(file,options){
   }
   return trainers.length
  }
- function repairTeams(){
-  check(oldPlacement&&teamEntry===fat+439*8&&teamStart%512===0&&free(teamStart,teamEnd,[teamEntry]),'posizione originale delle squadre');
-  const before=checkTeams(),payload=bytes.subarray(teamStart,teamEnd).slice();
-  installTeams(payload);
-  check(u(teamEntry+4)<=limit&&checkTeams()===before,'controllo della riparazione');
-  return before
- }
+
  const names=['0/1/6','0/1/8','0/1/9','0/2/1','0/5/6','0/9/1','0/9/2','1/2/7','2/8/2'];
  if(options.starters)names.push('0/0/4','2/0/2','0/0/3');else if(options.hue)names.push('0/0/4');
  if(options.tm)names.push('0/0/2');
@@ -346,7 +339,7 @@ async function openRomParts(file,options){
   await loadEntry(fat+8*u(ov+24));
  }
  await add(tail,32768);
- return {bytes,view,installTeams,oldPlacement,teamEntry,checkTeams,repairTeams,absolute:row=>offsets.get(row.buffer)+row.byteOffset,
+ return {bytes,view,installTeams,oldPlacement,teamEntry,checkTeams,absolute:row=>offsets.get(row.buffer)+row.byteOffset,
   exportParts:()=>parts.sort((a,b)=>a.start-b.start).map(p=>({start:p.start,data:p.data}))};
 }
 function assembleRom(file,parts){
@@ -362,7 +355,7 @@ function assembleRom(file,parts){
  return result;
 }
 function randomize(buffer, options, seed, log=[]) {
-  if(buffer.oldPlacement)throw Error('Archivio squadre esterno alla zona leggibile. Usa Ripara squadre sulla ROM già randomizzata.');
+  if(buffer.oldPlacement)throw Error('Archivio squadre esterno alla zona leggibile. Usa una ROM di partenza non randomizzata.');
   const configError=configurationError(options);if(configError)throw Error(configError);
   const view=buffer.view||new DataView(buffer),bytes=buffer.bytes||new Uint8Array(buffer),absolute=buffer.absolute||(row=>row.byteOffset);
   const u = i => view.getUint32(i,true), h = i => view.getUint16(i,true);
@@ -1724,31 +1717,15 @@ async function refreshStarterPreview(){
   for(let k=1;k<=3;k++){const id=Number(el('starterPick'+k).value),canvas=el('starterCanvas'+k),label=el('starterData'+k);canvas.hidden=true;label.textContent='';if(!id)continue;label.textContent=STARTER_NAMES[id];if(!profileReader)continue;
   try{const p=await profileReader(id);if(version!==previewVersion)return;canvas.getContext('2d').putImageData(new ImageData(p.rgba,96,96),0,0);canvas.hidden=false;label.textContent=STARTER_NAMES[id]+' · '+[...new Set(p.types)].map(t=>types[t]).join('/')+' · BST '+p.stats.reduce((a,b)=>a+b,0)+' · '+p.abilities.map(a=>PREVIEW_ABILITY_NAMES[a]||'ID '+a).join(', ');}catch{if(version!==previewVersion)return;label.textContent=STARTER_NAMES[id]+' · anteprima non disponibile';}}
 }
-let fixedUrl;
-el('fixTeam').onclick=async()=>{
- const input=el('rom'),file=input.files[0],status=el('romCheck'),button=el('fixTeam'),link=el('fixedDownload');
- input.disabled=button.disabled=true;
- try{
-  status.textContent='Verifica delle squadre in corso…';
-  const code=await configFromFile(file),b=await openRomParts(file,{});
-  if(!code||!b.oldPlacement)throw Error('ROM non riparabile.');
-  const count=b.checkTeams();b.repairTeams();
-  const result=assembleRom(file,b.exportParts()),read=await openRomParts(result,{});
-  if(read.oldPlacement||read.checkTeams()!==count||(await configFromFile(result))!==code)throw Error('Verifica fallita. Nessun file generato.');
-  fixedUrl=URL.createObjectURL(result);link.href=fixedUrl;link.download=file.name.replace(/\.nds$/i,'')+'_riparata.nds';
-  link.hidden=false;button.hidden=true;status.textContent='Squadre verificate. Seed e impostazioni conservati.';
- }catch(e){status.textContent=e.message}finally{input.disabled=button.disabled=false}
-};
 el('rom').addEventListener('change',async()=>{
-  if(fixedUrl)URL.revokeObjectURL(fixedUrl);
-  el('fixPanel').hidden=el('fixedDownload').hidden=true;el('fixTeam').hidden=el('run').disabled=false;
+  el('run').disabled=false;
   const file=el('rom').files[0],status=el('romCheck');profileReader=null;++previewVersion;if(!file){status.textContent='Nessun file.';return;}
   try{
     if(combo){await removeTemp();status.textContent='ROM sorgente selezionata. Il CRC sarà verificato durante la preparazione.';return}
     if(await configFromFile(file)){
-      const b=await openRomParts(file,{});if(el('rom').files[0]!==file)return;
-      b.checkTeams();el('run').disabled=true;el('fixPanel').hidden=!b.oldPlacement;
-      status.textContent=b.oldPlacement?'Questa ROM usa la vecchia posizione delle squadre e può bloccarsi in lotta.':'ROM già randomizzata. Nessuna riparazione delle squadre necessaria.';
+      if(el('rom').files[0]!==file)return;
+      el('run').disabled=true;
+      status.textContent='ROM già randomizzata. Seleziona una ROM di partenza non randomizzata.';
       return;
     }
     const reader=await openPreviewRom(file);if(el('rom').files[0]!==file)return;profileReader=reader;
@@ -2031,11 +2008,10 @@ async function openRomParts(file,options){
  let group=null;
  if(teamEntry===fat+439*8&&u(76)>=630*8){
   const first=u(neighbours[0]),end=u(neighbours[2]+4);
-  const original=oldPlacement?(end%512===0?end:Math.ceil(end/512)*512):teamStart;
-  const candidates=oldPlacement?[end,original]:[original];
+  const candidates=[teamStart];
   for(const origin of [...new Set(candidates)]){
    if(origin+76560>ntr||origin<end||origin-end>=512||origin-first<85496||origin-first>87032)continue;
-   if(!oldPlacement&&teamEnd-origin!==76560)continue;
+   if(teamEnd-origin!==76560)continue;
    if(!free(first,origin+76560,[...neighbours,teamEntry]))continue;
    if(!neighbours.every((e,i)=>u(e+4)-u(e)===[81460,3632,404][i]&&u(e+4)<=(i===2?origin:u(neighbours[i+1]))))continue;
    const area=new Uint8Array(await file.slice(first,origin+76560).arrayBuffer()),header=new DataView(area.buffer);
@@ -2087,7 +2063,7 @@ async function openRomParts(file,options){
   bytes.set(payload,dest);
   view.setUint32(teamEntry,dest);view.setUint32(teamEntry+4,dest+length);
   check(bytes.subarray(dest,dest+length).every((v,k)=>v===payload[k]),'rilettura squadre');
-  if(oldPlacement)bytes.subarray(teamStart,teamEnd).fill(255);
+  
  }
  function checkTeams(){
   const start=u(teamEntry),end=u(teamEntry+4),meta=files.get('a/0/9/1');
@@ -2110,13 +2086,7 @@ async function openRomParts(file,options){
   }
   return trainers.length
  }
- function repairTeams(){
-  check(oldPlacement&&teamEntry===fat+439*8&&teamStart%512===0&&free(teamStart,teamEnd,[teamEntry]),'posizione originale delle squadre');
-  const before=checkTeams(),payload=bytes.subarray(teamStart,teamEnd).slice();
-  installTeams(payload);
-  check(u(teamEntry+4)<=limit&&checkTeams()===before,'controllo della riparazione');
-  return before
- }
+
  const names=['0/1/6','0/1/8','0/1/9','0/2/1','0/5/6','0/9/1','0/9/2','1/2/7','2/8/2'];
  if(options.starters)names.push('0/0/4','2/0/2','0/0/3');else if(options.hue)names.push('0/0/4');
  if(options.tm)names.push('0/0/2');
@@ -2130,7 +2100,7 @@ async function openRomParts(file,options){
   await loadEntry(fat+8*u(ov+24));
  }
  await add(tail,32768);
- return {bytes,view,installTeams,oldPlacement,teamEntry,checkTeams,repairTeams,absolute:row=>offsets.get(row.buffer)+row.byteOffset,
+ return {bytes,view,installTeams,oldPlacement,teamEntry,checkTeams,absolute:row=>offsets.get(row.buffer)+row.byteOffset,
   exportParts:()=>parts.sort((a,b)=>a.start-b.start).map(p=>({start:p.start,data:p.data}))};
 }
 function assembleRom(file,parts){
@@ -2146,7 +2116,7 @@ function assembleRom(file,parts){
  return result;
 }
 function randomize(buffer, options, seed, log=[]) {
-  if(buffer.oldPlacement)throw Error('Archivio squadre esterno alla zona leggibile. Usa Ripara squadre sulla ROM già randomizzata.');
+  if(buffer.oldPlacement)throw Error('Archivio squadre esterno alla zona leggibile. Usa una ROM di partenza non randomizzata.');
   const configError=configurationError(options);if(configError)throw Error(configError);
   const view=buffer.view||new DataView(buffer),bytes=buffer.bytes||new Uint8Array(buffer),absolute=buffer.absolute||(row=>row.byteOffset);
   const u = i => view.getUint32(i,true), h = i => view.getUint16(i,true);

@@ -5,7 +5,7 @@ async function removeTemp(){
  if(old)await navigator.storage.getDirectory().then(d=>d.removeEntry(old,{recursive:true})).catch(()=>{});
 }
 if(combo){
- el('fixHelp').hidden=true;
+
  const hero=document.querySelector('header.hero');
  hero.querySelector('h1').textContent='Patch + Randomizer';
  hero.querySelector('p').textContent='Scegli la ROM originale e personalizza la partita. Otterrai direttamente Boundless Black 2 DEFINITIVE in italiano con le tue impostazioni.';
