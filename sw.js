@@ -1,4 +1,4 @@
-const scope=self.registration.scope,cacheName='farivii-hub-v12';
+const scope=self.registration.scope,cacheName='farivii-hub-v13';
 const assets=["valle.jpg","english.js","assistenza.html","support.js",'images/Favicon FariVII.png','images/Favicon Boundless Black 2 ITA.png','images/Artwork Boundless Black 2 ITA.png','images/Artwork Heartfelt Gold ITA.png','images/Artwork Platinum Reforged ITA.png','index.html','aggiornamenti.html','hub.css','hub.js','updates.js','qr.js','patch-index.json','patch-catalog.js','patch-worker.js','patcher.js','patcher.css','ui.css','app.webmanifest','icon-192.png','icon-512.png','boundless-black-2/Randomizer/Randomizer.html','boundless-black-2/Randomizer/extra.js','boundless-black-2/site.css','patch-update.js','images/Favicon Heartfelt Gold ITA.jpeg','images/Favicon Platinum Reforged ITA.jpg',...['boundless-black-2','heartfelt-gold','platinum-reforged'].flatMap(g=>['index.html','applica-patch.html','applica-patch-ios.html','tutorial.html'].map(p=>g+'/'+p))];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(cacheName);
